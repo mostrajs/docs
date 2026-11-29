@@ -1,0 +1,116 @@
+---
+import { Picture } from "astro:assets"
+import fieldMedia from "@/assets/home/field-media.png"
+import fieldRichText from "@/assets/home/field-rich-text.png"
+import { cmsDocsRoute } from "@/lib/shared"
+
+const fieldsRoute = `${cmsDocsRoute}/fields`
+
+/**
+ * The field types that get a large card with a screenshot, as they do the most for an editor. Their
+ * text restates the docs' "Field types at a glance" and the pages each links to.
+ */
+const featuredTypes = [
+  {
+    type: "richtext",
+    text: "A rich text editor, built on Lexical, with the formatting each field allows. Your storefront renders the text with React or as HTML.",
+    url: `${fieldsRoute}#rich-text`,
+    image: fieldRichText,
+    imageAlt:
+      "The rich text editor in the Medusa Admin, with the Shipping and Returns text of every product page",
+  },
+  {
+    type: "media",
+    text: "A picker of the files of your media provider. The demo store keeps them in Medusa's File Module.",
+    url: `${cmsDocsRoute}/media`,
+    image: fieldMedia,
+    imageAlt:
+      "A product page's SEO tab in the Medusa Admin, with the drop zone of its share image highlighted",
+  },
+]
+
+/** The other field types, one line each, from the docs' "Field types at a glance". */
+const otherTypes = [
+  {
+    type: "relationship",
+    text: "Points at a document of another collection, or of the same one.",
+    url: `${fieldsRoute}#relationships`,
+  },
+  { type: "text", text: "A one-line input.", url: fieldsRoute },
+  { type: "textarea", text: "A multi-line input.", url: fieldsRoute },
+  { type: "number", text: "A number input.", url: fieldsRoute },
+  { type: "boolean", text: "A switch.", url: fieldsRoute },
+  { type: "date", text: "A date input.", url: fieldsRoute },
+  {
+    type: "select",
+    text: "A dropdown of the options in your config.",
+    url: `${fieldsRoute}#fields-that-pick-from-options`,
+  },
+  {
+    type: "combobox",
+    text: "A searchable list of options from your config or from a hook.",
+    url: `${fieldsRoute}#fields-that-pick-from-options`,
+  },
+  {
+    type: "text_list",
+    text: "A list of texts, entered as chips.",
+    url: fieldsRoute,
+  },
+  {
+    type: "slug",
+    text: "Fills from another field as the editor types, and stays locked on an existing document.",
+    url: fieldsRoute,
+  },
+  {
+    type: "url",
+    text: "A link input, checked against a link policy.",
+    url: `${fieldsRoute}#text-links-and-safe-output`,
+  },
+]
+---
+
+<section class="mx-auto w-full max-w-6xl px-6 py-20">
+  <div class="max-w-2xl">
+    <h2 class="text-3xl font-semibold tracking-tight">Thirteen field types</h2>
+    <p class="mt-3 text-fd-muted-foreground">
+      A field's type sets what the Admin shows and which column your model
+      needs. When Medusa starts, the plugin checks the column of each field.
+    </p>
+  </div>
+
+  <div class="mt-10 grid gap-6 md:grid-cols-2">
+    {featuredTypes.map((field) => (
+      <a
+        href={field.url}
+        class="group flex flex-col overflow-hidden rounded-xl border border-fd-border bg-fd-card"
+      >
+        <Picture
+          src={field.image}
+          alt={field.imageAlt}
+          widths={[640, 1280]}
+          sizes="(min-width: 768px) 560px, 100vw"
+          formats={["avif", "webp"]}
+          class="h-auto w-full"
+        />
+        <div class="p-5">
+          <code class="text-sm font-semibold">{field.type}</code>
+          <p class="mt-2 text-sm text-fd-muted-foreground">{field.text}</p>
+        </div>
+      </a>
+    ))}
+  </div>
+
+  <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {otherTypes.map((field) => (
+      <li>
+        <a
+          href={field.url}
+          class="block h-full rounded-xl border border-fd-border p-4 transition-colors hover:bg-fd-accent"
+        >
+          <code class="text-sm font-semibold">{field.type}</code>
+          <p class="mt-1 text-sm text-fd-muted-foreground">{field.text}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
