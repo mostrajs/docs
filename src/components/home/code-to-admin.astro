@@ -1,0 +1,74 @@
+---
+import { Picture } from "astro:assets"
+import specificationForm from "@/assets/home/code-to-admin-specification.png"
+import CodePanel from "@/components/home/code-panel.astro"
+import { cmsDocsRoute } from "@/lib/shared"
+
+/**
+ * The specification fields of the demo store's config, `apps/backend/src/cms/config.ts` in
+ * medusa-backend-demo, trimmed to the fields the screenshot shows.
+ */
+const specificationFields = `const PRODUCT_SPEC_FIELDS: Record<string, FieldConfig> = {
+  region: { type: "text", label: translationKey("productPage.fields.region") },
+  producer: {
+    type: "text",
+    label: translationKey("productPage.fields.producer"),
+    admin: { description: translationKey("productPage.fields.producerHint") },
+  },
+  altitude: {
+    type: "number",
+    label: translationKey("productPage.fields.altitude"),
+    serverValidation: z.number().int().min(0).max(5000).nullish(),
+    admin: { description: translationKey("productPage.fields.altitudeHint") },
+  },
+  varieties: {
+    type: "text_list",
+    label: translationKey("productPage.fields.varieties"),
+  },
+  process: {
+    type: "select",
+    label: translationKey("productPage.fields.process"),
+    options: [
+      { value: "washed", label: translationKey("productPage.process.washed") },
+      { value: "natural", label: translationKey("productPage.process.natural") },
+      // ...
+    ],
+  },
+  // ...
+}`
+---
+
+<section class="mx-auto w-full max-w-6xl px-6 py-20">
+  <div class="max-w-2xl">
+    <h2 class="text-3xl font-semibold tracking-tight">
+      Describe it in code, edit it in the Admin
+    </h2>
+    <p class="mt-3 text-fd-muted-foreground">
+      A collection's fields live in a typed config in your project. The plugin
+      draws the Admin's form from it, with tabs, hints, and the options of a
+      select.
+    </p>
+    <a
+      href={`${cmsDocsRoute}/fields`}
+      class="mt-4 inline-block text-sm font-medium underline underline-offset-4"
+    >
+      See every field type
+    </a>
+  </div>
+
+  <div class="mt-10 grid items-start gap-6 lg:grid-cols-2">
+    <CodePanel
+      code={specificationFields}
+      lang="typescript"
+      fileName="src/cms/config.ts"
+    />
+    <Picture
+      src={specificationForm}
+      alt="A coffee's product page in the Medusa Admin, on its Specification tab with the region, producer, altitude, process, and varieties"
+      widths={[640, 1280]}
+      sizes="(min-width: 1024px) 560px, 100vw"
+      formats={["avif", "webp"]}
+      class="h-auto w-full rounded-xl shadow-lg"
+    />
+  </div>
+</section>
