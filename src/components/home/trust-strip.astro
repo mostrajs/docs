@@ -1,0 +1,16 @@
+---
+/** The facts a developer checks first, from the docs' "Compatibility" and the package's license. */
+const facts = [
+  "For Medusa v2, from 2.22.7",
+  "Built into the Medusa Admin",
+  "Open source under MIT",
+]
+---
+
+<section class="border-y border-fd-border">
+  <ul class="mx-auto flex w-full max-w-6xl flex-wrap justify-center gap-x-10 gap-y-3 px-6 py-6 text-sm text-fd-muted-foreground">
+    {facts.map((fact) => (
+      <li>{fact}</li>
+    ))}
+  </ul>
+</section>

@@ -1,0 +1,64 @@
+---
+import { cmsDocsRoute } from "@/lib/shared"
+
+/**
+ * What a developer's own code can do with the CMS, restated from the docs' "Features" and linked to
+ * the page that explains each.
+ */
+const capabilities = [
+  {
+    title: "Validation",
+    text: "Zod schemas check every save on the server, and the Admin shows their messages as the editor types. Your own rules can refuse a write.",
+    url: `${cmsDocsRoute}/validation`,
+  },
+  {
+    title: "Store API",
+    text: "Store routes serve published documents to your storefront, with field selection, filters, and lookup by slug.",
+    url: `${cmsDocsRoute}/store-api`,
+  },
+  {
+    title: "Workflows",
+    text: "The plugin exports its workflows, so your own routes and subscribers read and write documents.",
+    url: `${cmsDocsRoute}/workflows`,
+  },
+  {
+    title: "Admin extensions",
+    text: "Replace a field's input with a component of your own, load options from a hook, and add widgets to the plugin's pages.",
+    url: `${cmsDocsRoute}/field-components`,
+  },
+  {
+    title: "Translations",
+    text: "The Admin comes in English and Polish, and the texts of your config are translatable.",
+    url: `${cmsDocsRoute}/translations`,
+  },
+  {
+    title: "Media providers",
+    text: "Files go through Medusa's File Module, or through a media provider of your own.",
+    url: `${cmsDocsRoute}/media`,
+  },
+]
+---
+
+<section class="mx-auto w-full max-w-6xl px-6 py-20">
+  <div class="max-w-2xl">
+    <h2 class="text-3xl font-semibold tracking-tight">For your own code</h2>
+    <p class="mt-3 text-fd-muted-foreground">
+      Mostra runs inside your Medusa backend, so your code reaches it the way it
+      reaches the rest of Medusa.
+    </p>
+  </div>
+
+  <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {capabilities.map((capability) => (
+      <li>
+        <a
+          href={capability.url}
+          class="block h-full rounded-xl border border-fd-border p-5 transition-colors hover:bg-fd-accent"
+        >
+          <h3 class="font-semibold">{capability.title}</h3>
+          <p class="mt-2 text-sm text-fd-muted-foreground">{capability.text}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

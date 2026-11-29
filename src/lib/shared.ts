@@ -7,13 +7,24 @@ export const homeDescription =
 export const docsRoute = "/docs"
 /** The CMS docs, which every link to the docs opens: `/docs` itself only redirects here. */
 export const cmsDocsRoute = `${docsRoute}/cms`
+/** The setup steps of the CMS docs, which the home page's "Get started" opens. */
+export const cmsSetupRoute = `${cmsDocsRoute}#basic-setup`
 export const docsImageRoute = "/og/docs"
+
+/** The CMS's package on npm. */
+export const cmsPackage = {
+  name: "@mostrajs/cms",
+  url: "https://www.npmjs.com/package/@mostrajs/cms",
+}
 
 /** The repository the CMS docs are written in, and the branch their edits go to. */
 export const cmsRepository = {
   url: "https://github.com/mostrajs/cms",
   editBranch: "develop",
 }
+
+/** The CMS's license file, on the branch the docs are edited on. */
+export const cmsLicenseUrl = `${cmsRepository.url}/blob/${cmsRepository.editBranch}/LICENSE`
 
 const getImageUrl = createGetUrl(docsImageRoute)
 

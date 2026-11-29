@@ -1,0 +1,128 @@
+---
+import type { CodeLanguage } from "astro"
+import CodePanel from "@/components/home/code-panel.astro"
+import { CopyCommand, type CommandOption } from "@/components/home/copy-command"
+import { INSTALL_COMMAND_OPTIONS } from "@/components/home/install-command-options"
+import { cmsDocsRoute, cmsSetupRoute } from "@/lib/shared"
+
+/**
+ * One step of the setup: what the visitor does, and either a command in each package manager or the
+ * code it takes.
+ */
+type SetupStep = { title: string; text: string } & (
+  | { commandOptions: CommandOption[] }
+  | { code: string; lang: CodeLanguage; fileName?: string }
+)
+
+/**
+ * The steps of the docs' "Basic setup", in the same order and with the same code, but the content
+ * module's model, which the docs show in full.
+ */
+const steps: SetupStep[] = [
+  {
+    title: "Install the plugin",
+    text: "Add the package to your Medusa project, with the package manager it uses.",
+    commandOptions: INSTALL_COMMAND_OPTIONS,
+  },
+  {
+    title: "Describe a collection",
+    text: "The config tells the Admin how editors edit each model of your content module, and tells the Store API how to serve it.",
+    fileName: "src/cms/config.ts",
+    lang: "typescript",
+    code: `import { defineConfig } from "@mostrajs/cms"
+import { z } from "@medusajs/framework/zod"
+import { CONTENT_MODULE, ContentPage } from "../modules/content"
+
+export const cmsConfig = defineConfig({
+  module: CONTENT_MODULE,
+  collections: [
+    {
+      slug: "page",
+      model: ContentPage,
+      drafts: true,
+      labels: { singular: "Page", plural: "Pages" },
+      admin: {
+        useAsTitle: "title",
+        sections: [{ key: "page", fields: ["title", "slug"] }],
+      },
+      fields: {
+        title: { type: "text", label: "Title", serverValidation: z.string() },
+        slug: { type: "slug", label: "Slug", from: "title", serverPublishValidation: z.string() },
+      },
+    },
+  ],
+})`,
+  },
+  {
+    title: "Register the module and the plugin",
+    text: "Medusa loads your content module, and the plugin reads your config.",
+    fileName: "medusa-config.ts",
+    lang: "typescript",
+    code: `import { cmsConfig } from "./src/cms/config"
+
+module.exports = defineConfig({
+  // ...
+  modules: [{ resolve: "./src/modules/content" }],
+  plugins: [
+    {
+      resolve: "@mostrajs/cms",
+      options: { config: cmsConfig },
+    },
+  ],
+})`,
+  },
+  {
+    title: "Create the tables",
+    text: "Generate and run the migrations. The pages then appear under Content in the Admin.",
+    lang: "bash",
+    code: `npx medusa db:generate content
+npx medusa db:migrate`,
+  },
+]
+---
+
+<section id="get-started" class="mx-auto w-full max-w-6xl px-6 py-20">
+  <h2 class="text-3xl font-semibold tracking-tight">Get started</h2>
+  <p class="mt-3 max-w-2xl text-fd-muted-foreground">
+    Four steps take you from installing the plugin to your first collection in
+    the Admin.
+  </p>
+
+  <ol class="mt-10 grid gap-10">
+    {steps.map((step, index) => (
+      <li class="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:items-start">
+        <div>
+          <p class="text-sm font-medium text-fd-muted-foreground">
+            Step {index + 1}
+          </p>
+          <h3 class="mt-1 text-xl font-semibold">{step.title}</h3>
+          <p class="mt-2 text-fd-muted-foreground">{step.text}</p>
+        </div>
+        {"commandOptions" in step ? (
+          <CopyCommand client:visible options={step.commandOptions} />
+        ) : (
+          <CodePanel
+            code={step.code}
+            lang={step.lang}
+            fileName={step.fileName}
+          />
+        )}
+      </li>
+    ))}
+  </ol>
+
+  <div class="mt-12 flex flex-wrap gap-3">
+    <a
+      href={cmsSetupRoute}
+      class="rounded-full bg-fd-primary px-5 py-2.5 text-sm font-medium text-fd-primary-foreground"
+    >
+      See the full setup
+    </a>
+    <a
+      href={cmsDocsRoute}
+      class="rounded-full border border-fd-border px-5 py-2.5 text-sm font-medium"
+    >
+      Read the docs
+    </a>
+  </div>
+</section>

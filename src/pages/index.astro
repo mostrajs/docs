@@ -1,9 +1,15 @@
 ---
 import Layout from "@/layouts/Layout.astro"
 import { Home } from "@/components/home"
-import { cmsDocsRoute, homeDescription } from "@/lib/shared"
-
-// A placeholder until the landing page is built.
+import CodeToAdmin from "@/components/home/code-to-admin.astro"
+import Capabilities from "@/components/home/capabilities.astro"
+import Features from "@/components/home/features.astro"
+import FieldTypes from "@/components/home/field-types.astro"
+import GetStarted from "@/components/home/get-started.astro"
+import Hero from "@/components/home/hero.astro"
+import HomeFooter from "@/components/home/home-footer.astro"
+import TrustStrip from "@/components/home/trust-strip.astro"
+import { homeDescription } from "@/lib/shared"
 ---
 
 <Layout
@@ -12,15 +18,16 @@ import { cmsDocsRoute, homeDescription } from "@/lib/shared"
   image="/og/home.webp"
 >
   <Home client:load pathname="/" params={Astro.params}>
-    <div class="p-4 flex flex-col items-center justify-center text-center flex-1">
-      <h1 class="text-xl font-bold mb-2">Mostra</h1>
-      <p class="text-fd-muted-foreground mb-4">CMS for Medusa.js</p>
-      <a
-        class="text-sm bg-fd-primary text-fd-primary-foreground rounded-full font-medium px-4 py-2.5"
-        href={cmsDocsRoute}
-      >
-        Read the docs
-      </a>
+    <!-- HomeLayout draws the page's main element, so the sections sit in a div. -->
+    <div class="flex flex-1 flex-col">
+      <Hero />
+      <TrustStrip />
+      <CodeToAdmin />
+      <Features />
+      <FieldTypes />
+      <Capabilities />
+      <GetStarted />
     </div>
+    <HomeFooter />
   </Home>
 </Layout>

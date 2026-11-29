@@ -1,0 +1,65 @@
+---
+import type { ComponentProps } from "astro/types"
+import featureBlocks from "@/assets/home/feature-blocks.png"
+import featureContent from "@/assets/home/feature-content.png"
+import featureDrafts from "@/assets/home/feature-drafts.png"
+import featureProductPages from "@/assets/home/feature-product-pages.png"
+import FeatureRow from "@/components/home/feature-row.astro"
+import { cmsDocsRoute } from "@/lib/shared"
+
+/**
+ * The main features, restated from the docs' "Features" and linked to the page that explains each.
+ * The screenshots come from the demo store.
+ */
+const rows: ComponentProps<typeof FeatureRow>[] = [
+  {
+    title: "Your content, under Content in the Admin",
+    text: "Each collection gets a table with filters, sorting, and search, and a form in sections and tabs. Routes group your collections into pages of the Admin.",
+    link: {
+      text: "See how the Admin is laid out",
+      url: `${cmsDocsRoute}/admin`,
+    },
+    image: featureContent,
+    imageAlt:
+      "The product pages in the Medusa Admin, and in front of them the same list filtered to its three drafts",
+  },
+  {
+    title: "Pages built from blocks",
+    text: "Editors add blocks to an area of a page, order them, and nest them. You define each block type and its fields in the config, and the Store API returns the blocks in order.",
+    link: { text: "See how blocks work", url: `${cmsDocsRoute}/blocks` },
+    image: featureBlocks,
+    imageAlt:
+      "The homepage's sections in the Medusa Admin, with the menu that adds a Hero, Featured products, Category tiles, Text, or Image with text block",
+  },
+  {
+    title: "Drafts, versions, and publishing",
+    text: "In a collection with drafts, editors save as often as they need and publish when a page is ready. They can unpublish a page, discard changes, and restore a version from the history.",
+    link: { text: "See how drafts work", url: `${cmsDocsRoute}/collections` },
+    image: featureDrafts,
+    imageAlt:
+      "A draft product page with its Publish button, and in front of it a live page with a saved change waiting to be published",
+  },
+  {
+    title: "Product pages next to your products",
+    text: "A field can pick Medusa products through an options hook in your Admin code. The demo store links each coffee's page to its product, with a specification, brewing notes, and SEO.",
+    link: {
+      text: "See how a field picks products",
+      url: `${cmsDocsRoute}/fields#options-from-a-hook`,
+    },
+    image: featureProductPages,
+    imageAlt:
+      "A coffee's product page in the Medusa Admin, on its Specification tab, and in front of it the Brewing tab",
+  },
+]
+---
+
+<section class="mx-auto w-full max-w-6xl px-6 py-20">
+  <h2 class="text-3xl font-semibold tracking-tight">
+    What you get in the Admin
+  </h2>
+  <div class="mt-12 grid gap-20">
+    {rows.map((row, index) => (
+      <FeatureRow {...row} reversed={index % 2 === 1} />
+    ))}
+  </div>
+</section>
