@@ -23,6 +23,9 @@ export const cmsRepository = {
   editBranch: "develop",
 }
 
+/** Codee's site in English, which "Built by Codee" in the footer opens. */
+export const codeeUrl = "https://codee.dev/en/"
+
 /** The CMS's license file, on the branch the docs are edited on. */
 export const cmsLicenseUrl = `${cmsRepository.url}/blob/${cmsRepository.editBranch}/LICENSE`
 
