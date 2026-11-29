@@ -67,8 +67,12 @@ Swaps:
 
 ## Names
 
-- **Mostra** is the product. Its descriptor is "CMS for Medusa.js" in titles and "a CMS for Medusa v2"
-  in prose.
+- **Mostra** is the product. Its descriptor is "CMS for Medusa.js" in titles and "a CMS for Medusa" in
+  prose. The Medusa version appears only where the text states compatibility, such as the trust strip
+  ("For Medusa v2, from 2.22.7") and the docs' "Compatibility", and in a description that search
+  engines show, such as the home page's. The version is written "Medusa v2" everywhere, as in the
+  plugin's README and npm description, which `codee-medusa-plugin-docs` requires for Medusa's
+  listing.
 - **Medusa** is the name in prose. "Medusa.js" appears in the descriptor, and in titles where people
   search for it.
 - **`@mostrajs/cms`** is the package, always in a code span.

@@ -3,6 +3,7 @@ import type { CodeLanguage } from "astro"
 import CodePanel from "@/components/home/code-panel.astro"
 import { CopyCommand, type CommandOption } from "@/components/home/copy-command"
 import { INSTALL_COMMAND_OPTIONS } from "@/components/home/install-command-options"
+import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
 import { cmsDocsRoute, cmsSetupRoute } from "@/lib/shared"
 
 /**
@@ -84,8 +85,9 @@ npx medusa db:migrate`,
 <section id="get-started" class="mx-auto w-full max-w-6xl px-6 py-20">
   <h2 class="text-3xl font-semibold tracking-tight">Get started</h2>
   <p class="mt-3 max-w-2xl text-fd-muted-foreground">
-    Four steps take you from installing the plugin to your first collection in
-    the Admin
+    {formatWithNonBreakingSpaces(
+      "Four steps take you from installing the plugin to your first collection in the Admin"
+    )}
   </p>
 
   <ol class="mt-10 grid gap-10">
@@ -95,8 +97,13 @@ npx medusa db:migrate`,
           <p class="text-sm font-medium text-fd-muted-foreground">
             Step {index + 1}
           </p>
-          <h3 class="mt-1 text-xl font-semibold">{step.title}</h3>
-          <p class="mt-2 text-fd-muted-foreground" set:html={step.text} />
+          <h3 class="mt-1 text-xl font-semibold">
+            {formatWithNonBreakingSpaces(step.title)}
+          </h3>
+          <p
+            class="mt-2 text-fd-muted-foreground"
+            set:html={formatWithNonBreakingSpaces(step.text)}
+          />
         </div>
         {"commandOptions" in step ? (
           <CopyCommand client:visible options={step.commandOptions} />

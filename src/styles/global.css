@@ -1,6 +1,57 @@
-@import 'tailwindcss';
-@import 'fumadocs-ui/css/neutral.css';
-@import 'fumadocs-ui/css/preset.css';
+@import "tailwindcss";
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+
+/* Inter, self-hosted under the SIL Open Font License, in public/fonts/Inter-LICENSE.txt. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/Inter-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/Inter-Medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/Inter-SemiBold.woff2") format("woff2");
+}
+
+/*
+ * Mostra's colors over Fumadocs' neutral theme. The brand blue colors primary buttons, links, and focus
+ * rings. Codee's ink, a near-black with a blue cast, colors dark bands, and a white surface sets
+ * sections apart from the page's light gray. The blue matches brandBlue in src/lib/shared.ts, which
+ * the share images read.
+ */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand: #1d4ed8;
+  --color-brand-ink: #000319;
+  --color-brand-surface: #ffffff;
+
+  --color-fd-primary: #1d4ed8;
+  --color-fd-primary-foreground: #ffffff;
+  --color-fd-ring: #1d4ed8;
+}
+
+.dark {
+  --color-brand-surface: #222431;
+
+  --color-fd-primary: #3b82f6;
+  --color-fd-primary-foreground: #ffffff;
+  --color-fd-ring: #3b82f6;
+}
 
 html {
   scrollbar-gutter: stable;
