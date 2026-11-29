@@ -1,6 +1,8 @@
 import { createGetUrl } from "fumadocs-core/source"
 
 export const appName = "Mostra"
+/** Mostra's blue, the background of the logo and of the share images. */
+export const brandBlue = "#1D4ED8"
 /** The home page's description, the opening sentence of the plugin's README. */
 export const homeDescription =
   "Mostra is a CMS for Medusa v2 that keeps your content in your store's own project."
@@ -22,6 +24,9 @@ export const cmsRepository = {
   url: "https://github.com/mostrajs/cms",
   editBranch: "develop",
 }
+
+/** Codee's site in English, which "Built by Codee" in the footer opens. */
+export const codeeUrl = "https://codee.dev/en/"
 
 /** The CMS's license file, on the branch the docs are edited on. */
 export const cmsLicenseUrl = `${cmsRepository.url}/blob/${cmsRepository.editBranch}/LICENSE`

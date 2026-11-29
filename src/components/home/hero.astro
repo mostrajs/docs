@@ -3,11 +3,13 @@ import { Picture } from "astro:assets"
 import heroEditor from "@/assets/home/hero-editor.png"
 import { CopyCommand } from "@/components/home/copy-command"
 import { INSTALL_COMMAND_OPTIONS } from "@/components/home/install-command-options"
+import MedusaLogo from "@/assets/medusa/logo.svg"
 import { cmsRepository, cmsSetupRoute } from "@/lib/shared"
 ---
 
 <section class="mx-auto flex w-full max-w-6xl flex-col items-center px-6 pt-16 pb-12 text-center md:pt-24">
-  <p class="mb-4 text-sm font-medium text-fd-muted-foreground">
+  <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-fd-border px-3 py-1 text-sm font-medium text-fd-muted-foreground">
+    <MedusaLogo class="size-4 text-fd-foreground" aria-hidden="true" />
     CMS for Medusa.js
   </p>
   <h1 class="max-w-3xl text-4xl font-semibold tracking-tight text-balance md:text-5xl">
@@ -40,7 +42,7 @@ import { cmsRepository, cmsSetupRoute } from "@/lib/shared"
 
   <Picture
     src={heroEditor}
-    alt="The Medusa Admin with Mostra: the sections of the store's homepage, with the Hero block open to its fields"
+    alt="The store's homepage in the Medusa Admin, with its sections and the Hero block open to its fields"
     widths={[1200, 2400]}
     sizes="(min-width: 1200px) 1152px, 100vw"
     formats={["avif", "webp"]}

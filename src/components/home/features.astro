@@ -13,10 +13,10 @@ import { cmsDocsRoute } from "@/lib/shared"
  */
 const rows: ComponentProps<typeof FeatureRow>[] = [
   {
-    title: "Your content, under Content in the Admin",
-    text: "Each collection gets a table with filters, sorting, and search, and a form in sections and tabs. Routes group your collections into pages of the Admin.",
+    title: "A Content section in the Admin",
+    text: "Each collection gets a table with filters and sorting, and a form in sections and tabs, on a page or in a drawer. Routes group your collections into pages of the Admin.",
     link: {
-      text: "See how the Admin is laid out",
+      text: "See how the Content pages work",
       url: `${cmsDocsRoute}/admin`,
     },
     image: featureContent,
@@ -41,7 +41,7 @@ const rows: ComponentProps<typeof FeatureRow>[] = [
   },
   {
     title: "Product pages next to your products",
-    text: "A field can pick Medusa products through an options hook in your Admin code. The demo store links each coffee's page to its product, with a specification, brewing notes, and SEO.",
+    text: "A field can pick Medusa products through an options hook in your Admin code. In the screenshots, an example coffee store gives each coffee's page a specification, brewing notes, and SEO.",
     link: {
       text: "See how a field picks products",
       url: `${cmsDocsRoute}/fields#options-from-a-hook`,
@@ -55,7 +55,7 @@ const rows: ComponentProps<typeof FeatureRow>[] = [
 
 <section class="mx-auto w-full max-w-6xl px-6 py-20">
   <h2 class="text-3xl font-semibold tracking-tight">
-    What you get in the Admin
+    What Mostra adds to your store
   </h2>
   <div class="mt-12 grid gap-20">
     {rows.map((row, index) => (

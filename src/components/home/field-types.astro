@@ -21,7 +21,7 @@ const featuredTypes = [
   },
   {
     type: "media",
-    text: "A picker of the files of your media provider. The demo store keeps them in Medusa's File Module.",
+    text: "Stores files through Medusa's File Module or a media provider of your own. With the File Module, the Admin offers upload only, with no library.",
     url: `${cmsDocsRoute}/media`,
     image: fieldMedia,
     imageAlt:
@@ -33,37 +33,37 @@ const featuredTypes = [
 const otherTypes = [
   {
     type: "relationship",
-    text: "Points at a document of another collection, or of the same one.",
+    text: "Points at a document of another collection, or of the same one",
     url: `${fieldsRoute}#relationships`,
   },
-  { type: "text", text: "A one-line input.", url: fieldsRoute },
-  { type: "textarea", text: "A multi-line input.", url: fieldsRoute },
-  { type: "number", text: "A number input.", url: fieldsRoute },
-  { type: "boolean", text: "A switch.", url: fieldsRoute },
-  { type: "date", text: "A date input.", url: fieldsRoute },
+  { type: "text", text: "A one-line input", url: fieldsRoute },
+  { type: "textarea", text: "A multi-line input", url: fieldsRoute },
+  { type: "number", text: "A number input", url: fieldsRoute },
+  { type: "boolean", text: "A switch", url: fieldsRoute },
+  { type: "date", text: "A date input", url: fieldsRoute },
   {
     type: "select",
-    text: "A dropdown of the options in your config.",
+    text: "A dropdown of the options in your config",
     url: `${fieldsRoute}#fields-that-pick-from-options`,
   },
   {
     type: "combobox",
-    text: "A searchable list of options from your config or from a hook.",
+    text: "A searchable list of options from your config or from a hook",
     url: `${fieldsRoute}#fields-that-pick-from-options`,
   },
   {
     type: "text_list",
-    text: "A list of texts, entered as chips.",
+    text: "A list of texts, entered as chips",
     url: fieldsRoute,
   },
   {
     type: "slug",
-    text: "Fills from another field as the editor types, and stays locked on an existing document.",
+    text: "Fills from another field as the editor types, and stays locked on an existing document until the editor unlocks it",
     url: fieldsRoute,
   },
   {
     type: "url",
-    text: "A link input, checked against a link policy.",
+    text: "A link input, checked against a link policy",
     url: `${fieldsRoute}#text-links-and-safe-output`,
   },
 ]
@@ -71,7 +71,7 @@ const otherTypes = [
 
 <section class="mx-auto w-full max-w-6xl px-6 py-20">
   <div class="max-w-2xl">
-    <h2 class="text-3xl font-semibold tracking-tight">Thirteen field types</h2>
+    <h2 class="text-3xl font-semibold tracking-tight">Field types</h2>
     <p class="mt-3 text-fd-muted-foreground">
       A field's type sets what the Admin shows and which column your model
       needs. When Medusa starts, the plugin checks the column of each field.

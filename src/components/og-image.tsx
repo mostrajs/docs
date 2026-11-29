@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs"
 import path from "node:path"
 import { ImageResponse } from "takumi-js/response"
+import { brandBlue } from "@/lib/shared"
 
-const BRAND_BLUE = "#1D4ED8"
 const OG_WIDTH = 1200
 const OG_HEIGHT = 630
 
@@ -34,7 +34,7 @@ export function OgImage({ eyebrow, title, description }: OgImageProps) {
         width: "100%",
         height: "100%",
         padding: "72px",
-        backgroundColor: BRAND_BLUE,
+        backgroundColor: brandBlue,
         color: "white",
       }}
     >

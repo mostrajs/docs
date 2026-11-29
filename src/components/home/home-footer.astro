@@ -4,6 +4,7 @@ import {
   cmsLicenseUrl,
   cmsPackage,
   cmsRepository,
+  codeeUrl,
 } from "@/lib/shared"
 
 /** The footer's links: the docs and GitHub, as the navigation shows them, then npm and the license. */
@@ -17,7 +18,15 @@ const links = [
 
 <footer class="mt-auto border-t border-fd-border">
   <div class="mx-auto flex w-full max-w-6xl flex-col gap-4 px-6 py-8 text-sm text-fd-muted-foreground md:flex-row md:items-center md:justify-between">
-    <p>Built by Codee</p>
+    <p>
+      Built by{" "}
+      <a
+        href={codeeUrl}
+        class="underline underline-offset-4 transition-colors hover:text-fd-foreground"
+      >
+        Codee
+      </a>
+    </p>
     <ul class="flex flex-wrap gap-x-6 gap-y-2">
       {links.map((link) => (
         <li>
