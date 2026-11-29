@@ -12,9 +12,9 @@
 
 ## Testing
 
-<!-- What was run, and what was checked on the deploy preview. -->
+<!-- What was run, and which pages were checked locally. -->
 
 ## Checklist
 
 - [ ] The gate passes: `yarn lint`, `yarn typecheck`, `yarn format:check`, `yarn build`
-- [ ] The changed pages were checked on the Netlify deploy preview
+- [ ] The changed pages were checked locally (`yarn build`, `yarn preview`)

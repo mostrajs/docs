@@ -25,7 +25,7 @@ merge into `develop` is the release.
 |---|---|---|---|
 | Shaping | An idea is talked through before anything is built. Non-trivial work gets a spec. | A human, `codee-spec-writing` | A decision, or a spec draft |
 | Implement | On a topic branch, make the change and run the validation gate. | `codee-root-cause` for a bug | Gate passes |
-| Verify | Open the PR's Netlify deploy preview and walk through the changed pages. | A human | Works on the preview |
+| Verify | Run `yarn build` and `yarn preview`, and walk through the changed pages locally. | A human | Works locally |
 | Review | Read the diff against [CODE_REVIEW.md](CODE_REVIEW.md) while it is still uncommitted. | A human, or a skill | No blocker left |
 | Land | Commit on the topic branch and merge it into `develop` when asked. | A human | Merged and deployed |
 
@@ -65,10 +65,12 @@ CMS docs, fails on a link to a missing page or heading, and renders every page.
 
 Netlify builds the site with `netlify.toml`:
 
-1. **Every pull request** gets a deploy preview, a URL of its own, which the Verify stage uses.
-2. **Every push to `develop`** - a merged PR - builds and publishes production.
-3. **A release of mostrajs/cms** changes the docs without a change here. Until its release workflow calls
+1. **Every push to `develop`** - a merged PR - builds and publishes production.
+2. **A release of mostrajs/cms** changes the docs without a change here. Until its release workflow calls
    the site's Netlify build hook, the maintainer starts the build by hand in Netlify, "Trigger deploy".
+
+A pull request gets no deploy preview, as previews are turned off in the Netlify settings. CI (`validate`)
+builds the site for it instead.
 
 The docs always come from the latest release tag of mostrajs/cms (`scripts/sync-docs.ts`), so text merged
 into its `develop` reaches the site only with its next release.
