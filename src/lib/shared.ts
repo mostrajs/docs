@@ -3,7 +3,10 @@ import { createGetUrl } from "fumadocs-core/source"
 export const appName = "Mostra"
 /** Mostra's blue, the background of the logo and of the share images. */
 export const brandBlue = "#1D4ED8"
-/** The home page's description, the opening sentence of the plugin's README. */
+/**
+ * The home page's description, the opening sentence of the plugin's README. It names Medusa v2, as
+ * people search for the version and BRAND.md allows it in a description for search engines.
+ */
 export const homeDescription =
   "Mostra is a CMS for Medusa v2 that keeps your content in your store's own project."
 export const docsRoute = "/docs"
@@ -23,6 +26,12 @@ export const cmsPackage = {
 export const cmsRepository = {
   url: "https://github.com/mostrajs/cms",
   editBranch: "develop",
+}
+
+/** The repository's GitHub Discussions, where people propose a feature or ask about the CMS. */
+export const cmsDiscussions = {
+  ideasUrl: `${cmsRepository.url}/discussions/categories/ideas`,
+  questionsUrl: `${cmsRepository.url}/discussions/categories/q-a`,
 }
 
 /** Codee's site in English, which "Built by Codee" in the footer opens. */

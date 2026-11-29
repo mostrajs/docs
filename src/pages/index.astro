@@ -1,14 +1,18 @@
 ---
 import Layout from "@/layouts/Layout.astro"
 import { Home } from "@/components/home"
+import AdminToStorefront from "@/components/home/admin-to-storefront.astro"
 import CodeToAdmin from "@/components/home/code-to-admin.astro"
 import Capabilities from "@/components/home/capabilities.astro"
 import Features from "@/components/home/features.astro"
 import FieldTypes from "@/components/home/field-types.astro"
+import Community from "@/components/home/community.astro"
 import GetStarted from "@/components/home/get-started.astro"
 import Hero from "@/components/home/hero.astro"
+import MoreFeatures from "@/components/home/more-features.astro"
 import HomeFooter from "@/components/home/home-footer.astro"
 import TrustStrip from "@/components/home/trust-strip.astro"
+import WhyMedusa from "@/components/home/why-medusa.astro"
 import { homeDescription } from "@/lib/shared"
 ---
 
@@ -22,11 +26,15 @@ import { homeDescription } from "@/lib/shared"
     <div class="flex flex-1 flex-col">
       <Hero />
       <TrustStrip />
+      <WhyMedusa />
       <CodeToAdmin />
       <Features />
+      <MoreFeatures />
+      <AdminToStorefront />
       <FieldTypes />
       <Capabilities />
       <GetStarted />
+      <Community />
     </div>
     <HomeFooter />
   </Home>

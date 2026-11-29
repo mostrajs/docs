@@ -1,0 +1,53 @@
+---
+import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
+
+/**
+ * Why the content lives in the store's own Medusa project, restated from the opening of the plugin's
+ * README: the content shares the store's database, Admin, and users, so there is no second system to
+ * host or keep in sync. Each reason is two short paragraphs, so a narrow column stays easy to read.
+ */
+const reasons = [
+  {
+    title: "Content in your database",
+    paragraphs: [
+      "You define your content as data models in a module of your own, and it lives in the database your store already uses.",
+      "There is no external service to sync with, and no webhook to keep two systems in step.",
+    ],
+  },
+  {
+    title: "One Admin for the store and its content",
+    paragraphs: [
+      "Your team edits content in the Medusa Admin, next to products and orders, with the accounts it already has.",
+      "The Content screens are built with Medusa's own UI, so they look and work like the rest of the Admin.",
+    ],
+  },
+  {
+    title: "One backend",
+    paragraphs: [
+      "The CMS runs inside your Medusa application, so your deploys, backups, and monitoring stay as they are, with no second bill.",
+      "Your storefront reads the content from the same backend as the products.",
+    ],
+  },
+]
+---
+
+<section class="mx-auto w-full max-w-6xl px-6 py-20">
+  <h2 class="max-w-2xl text-3xl font-semibold tracking-tight text-balance">
+    {formatWithNonBreakingSpaces("One project, one database, one Admin")}
+  </h2>
+
+  <ul class="mt-10 grid gap-10 md:grid-cols-3">
+    {reasons.map((reason) => (
+      <li>
+        <h3 class="font-semibold">
+          {formatWithNonBreakingSpaces(reason.title)}
+        </h3>
+        {reason.paragraphs.map((paragraph) => (
+          <p class="mt-3 text-fd-muted-foreground">
+            {formatWithNonBreakingSpaces(paragraph)}
+          </p>
+        ))}
+      </li>
+    ))}
+  </ul>
+</section>

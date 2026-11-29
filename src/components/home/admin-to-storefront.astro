@@ -1,0 +1,84 @@
+---
+import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
+import CodePanel from "@/components/home/code-panel.astro"
+import { cmsDocsRoute } from "@/lib/shared"
+
+/**
+ * How the demo store's storefront reads its homepage, from `getSiteSettings` and `getCmsPage` in
+ * `apps/storefront/src/lib/data/cms.ts` of medusa-backend-demo, trimmed to the two requests.
+ */
+const storefrontCode = `// The site settings are a singleton: one document, read through the list route
+const { documents } = await sdk.client.fetch<{ documents: CmsSiteSettings[] }>(
+  "/store/cms/site_settings",
+  { query: { limit: 1 } }
+)
+
+// The homepage is the page that the settings' relationship field points at
+const { document: page } = await sdk.client.fetch<{ document: CmsPage }>(
+  \`/store/cms/page/\${documents[0].homepage_id}\`
+)`
+
+/**
+ * The answer for the demo store's homepage, with the content of the demo's seed in
+ * `apps/backend/src/scripts/shared/cms-content/build-pages.ts`. The ids are examples.
+ */
+const storeAnswer = `{
+  "document": {
+    "id": "cntpage_01KB3Z8W6N",
+    "published_at": "2026-11-29T15:18:00.000Z",
+    "updated_at": "2026-11-29T15:19:00.000Z",
+    "title": "Home",
+    "slug": "home",
+    "sections": [
+      {
+        "id": "cnthero_01KB3Z9A2F",
+        "block_type": "hero",
+        "title": "Coffee and tea, roasted to order",
+        "image": {
+          "id": "1795951338637-home-hero.png",
+          "url": "https://cdn.example.com/1795951338637-home-hero.png"
+        },
+        "cta_label": "Shop the store",
+        "cta_href": "/store"
+      },
+      { "id": "cntctile_01KB3Z9C7H", "block_type": "category_tiles", "title": "Shop by category" }
+      // ...
+    ]
+  }
+}`
+---
+
+<section class="bg-brand-surface">
+  <div class="mx-auto w-full max-w-6xl px-6 py-20">
+    <div class="max-w-2xl">
+      <h2 class="text-3xl font-semibold tracking-tight">
+        Read the published content in your storefront
+      </h2>
+      <p
+        class="mt-3 text-fd-muted-foreground"
+        set:html={formatWithNonBreakingSpaces(
+          "Every collection gets read-only routes under <code>/store/cms</code>. They serve published documents only, so a draft never reaches your store. A page comes with its blocks, in the order the editor set."
+        )}
+      />
+      <a
+        href={`${cmsDocsRoute}/store-api`}
+        class="mt-4 inline-block text-sm font-medium underline underline-offset-4"
+      >
+        See how the Store API works
+      </a>
+    </div>
+
+    <div class="mt-10 grid items-start gap-6 lg:grid-cols-2">
+      <CodePanel
+        code={storefrontCode}
+        lang="typescript"
+        fileName="src/lib/data/cms.ts"
+      />
+      <CodePanel
+        code={storeAnswer}
+        lang="jsonc"
+        fileName="GET /store/cms/page/cntpage_01KB3Z8W6N"
+      />
+    </div>
+  </div>
+</section>

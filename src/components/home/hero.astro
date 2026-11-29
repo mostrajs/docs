@@ -4,21 +4,24 @@ import heroEditor from "@/assets/home/hero-editor.png"
 import { CopyCommand } from "@/components/home/copy-command"
 import { INSTALL_COMMAND_OPTIONS } from "@/components/home/install-command-options"
 import MedusaLogo from "@/assets/medusa/logo.svg"
+import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
 import { cmsRepository, cmsSetupRoute } from "@/lib/shared"
 ---
 
 <section class="mx-auto flex w-full max-w-6xl flex-col items-center px-6 pt-16 pb-12 text-center md:pt-24">
-  <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-fd-border px-3 py-1 text-sm font-medium text-fd-muted-foreground">
-    <MedusaLogo class="size-4 text-fd-foreground" aria-hidden="true" />
+  <p class="mb-4 inline-flex items-center gap-2 rounded-full bg-brand-surface px-3 py-1 text-sm font-medium text-fd-primary">
+    <MedusaLogo class="size-4" aria-hidden="true" />
     CMS for Medusa.js
   </p>
   <h1 class="max-w-3xl text-4xl font-semibold tracking-tight text-balance md:text-5xl">
-    Content for your Medusa store, kept in your Medusa project
+    {formatWithNonBreakingSpaces(
+      "Content for your Medusa store, kept in your Medusa project"
+    )}
   </h1>
   <p class="mt-5 max-w-2xl text-lg text-balance text-fd-muted-foreground">
-    Mostra is a CMS for Medusa v2. Your content lives in data models of your
-    own, editors work in the Medusa Admin, and your storefront reads the
-    published content from the Store API.
+    {formatWithNonBreakingSpaces(
+      "Mostra is a CMS that runs inside Medusa. You define content as data models, editors manage it in the Medusa Admin, and your storefront reads what they publish from the Store API."
+    )}
   </p>
 
   <div class="mt-8 flex w-full justify-center">
@@ -34,6 +37,8 @@ import { cmsRepository, cmsSetupRoute } from "@/lib/shared"
     </a>
     <a
       href={cmsRepository.url}
+      target="_blank"
+      rel="noopener noreferrer"
       class="rounded-full border border-fd-border px-5 py-2.5 text-sm font-medium"
     >
       View on GitHub
