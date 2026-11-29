@@ -1,0 +1,49 @@
+---
+import { Code } from "astro:components"
+import type { CodeLanguage } from "astro"
+
+/** The props of the dark panel that shows a snippet of code on the home page. */
+interface Props {
+  /** The code, as it is shown. */
+  code: string
+  /** The language Shiki highlights the code as. */
+  lang: CodeLanguage
+  /** The file the code comes from, shown above it. */
+  fileName?: string
+}
+
+const { code, lang, fileName } = Astro.props
+---
+
+<figure class="code-panel overflow-hidden rounded-xl border border-white/10 bg-[#0d1117] text-left shadow-lg">
+  {fileName && (
+    <figcaption class="border-b border-white/10 px-4 py-2 font-mono text-xs text-white/60">
+      {fileName}
+    </figcaption>
+  )}
+  <Code code={code} lang={lang} theme="github-dark-default" />
+</figure>
+
+<style>
+  /* The panel stays dark in both of the site's themes, as Payload's and Medusa's do. */
+  .code-panel :global(pre) {
+    margin: 0;
+    padding: 1rem 0;
+    overflow-x: auto;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    background: transparent !important;
+    counter-reset: line;
+  }
+
+  .code-panel :global(.line)::before {
+    counter-increment: line;
+    content: counter(line);
+    display: inline-block;
+    width: 2.5rem;
+    margin-right: 1rem;
+    text-align: right;
+    color: rgb(255 255 255 / 0.3);
+    user-select: none;
+  }
+</style>
