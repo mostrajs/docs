@@ -19,7 +19,7 @@ export function MostraWordmark() {
         display: "inline-flex",
         alignItems: "center",
         padding: "6px 9px",
-        borderRadius: 6,
+        borderRadius: 3,
         backgroundColor: brandBlue,
       }}
     >
