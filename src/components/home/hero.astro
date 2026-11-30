@@ -1,16 +1,16 @@
 ---
-import { getImage, Picture } from "astro:assets"
+import { getImage } from "astro:assets"
 import heroVideoPoster from "@/assets/home/hero-video-poster.png"
 import { CopyCommand } from "@/components/home/copy-command"
 import { INSTALL_COMMAND_OPTIONS } from "@/components/home/install-command-options"
 import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
 import { cmsRepository, cmsSetupRoute } from "@/lib/shared"
 
-/** What the hero's video shows, for screen readers and as the still's text. */
+/** What the hero's video shows, for screen readers. */
 const heroVideoLabel =
   "An editor in the Medusa Admin opens Content, creates a page whose slug fills itself from the title, adds a Text block, saves, and publishes it"
 
-// The video's first frame, shown until it plays, and in its place for a visitor who asks for less motion.
+// The video's first frame, shown until it plays, and while it waits for the play button.
 const poster = await getImage({
   src: heroVideoPoster,
   format: "webp",
@@ -53,10 +53,10 @@ const poster = await getImage({
 
   <!--
     The demo store's recording, from the marketing tools of medusa-backend-demo (the montage
-    create-and-publish-page-site). It plays muted in a loop, with no script; a visitor who asks for
-    less motion sees its first frame instead.
+    create-and-publish-page-site). It plays muted in a loop. When it has not started after a moment,
+    as when a browser saves power or the visitor asks for less motion, a play button shows over it.
   -->
-  <div class="mt-14 w-full">
+  <div class="relative mt-14 w-full" data-hero-video>
     <video
       autoplay
       muted
@@ -67,19 +67,81 @@ const poster = await getImage({
       height="1080"
       poster={poster.src}
       aria-label={heroVideoLabel}
-      class="h-auto w-full rounded-xl shadow-2xl motion-reduce:hidden"
+      class="h-auto w-full rounded-xl shadow-2xl"
     >
       <source src="/videos/hero-create-and-publish.webm" type="video/webm" />
       <source src="/videos/hero-create-and-publish.mp4" type="video/mp4" />
     </video>
-    <Picture
-      src={heroVideoPoster}
-      alt={heroVideoLabel}
-      widths={[1200, 2400]}
-      sizes="(min-width: 1200px) 1152px, 100vw"
-      formats={["avif", "webp"]}
-      loading="eager"
-      class="hidden h-auto w-full rounded-xl shadow-2xl motion-reduce:block"
-    />
+    <button
+      type="button"
+      aria-label="Play the video"
+      class="absolute inset-0 m-auto hidden size-20 items-center justify-center rounded-full bg-fd-primary text-fd-primary-foreground shadow-xl transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fd-primary"
+      data-hero-play
+    >
+      <svg
+        viewBox="0 0 24 24"
+        class="ml-1 size-9"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.8-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"></path>
+      </svg>
+    </button>
   </div>
 </section>
+
+<script>
+  /** How long the video may stay still once it has the data to play, before the play button shows. */
+  const PLAY_BUTTON_DELAY_MS = 1500
+  /**
+   * The longest the button waits in all, for a browser that saves power by loading no more than the
+   * video's first frame, so the video never has the data to play.
+   */
+  const PLAY_BUTTON_MAX_WAIT_MS = 6000
+
+  /**
+   * Shows the play button over the hero's video when the video has not started on its own: the
+   * browser may block autoplay to save power, and a visitor who asks for less motion gets the video
+   * paused. The button starts it and hides; the video playing hides it too.
+   */
+  const watchHeroVideo = () => {
+    const container = document.querySelector("[data-hero-video]")
+    const video = container?.querySelector("video")
+    const button = container?.querySelector("[data-hero-play]")
+    if (!video || !button) {
+      return
+    }
+    const setButtonShown = (shown: boolean) => {
+      button.classList.toggle("hidden", !shown)
+      button.classList.toggle("flex", shown)
+    }
+    button.addEventListener("click", () => {
+      video.play().catch(() => setButtonShown(true))
+    })
+    video.addEventListener("playing", () => setButtonShown(false))
+    video.addEventListener("pause", () => setButtonShown(true))
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.pause()
+      setButtonShown(true)
+      return
+    }
+    // A video still loading is not blocked: the browser starts it once it has the data to play, so
+    // the wait counts from then, not from the page's load.
+    const showIfStillPaused = () => setButtonShown(video.paused)
+    if (video.readyState >= HTMLMediaElement.HAVE_ENOUGH_DATA) {
+      window.setTimeout(showIfStillPaused, PLAY_BUTTON_DELAY_MS)
+    } else {
+      video.addEventListener(
+        "canplaythrough",
+        () => window.setTimeout(showIfStillPaused, PLAY_BUTTON_DELAY_MS),
+        { once: true }
+      )
+    }
+    window.setTimeout(showIfStillPaused, PLAY_BUTTON_MAX_WAIT_MS)
+  }
+
+  // Runs on the first load and after every page change, as the site moves between pages without a
+  // reload.
+  document.addEventListener("astro:page-load", watchHeroVideo)
+</script>
