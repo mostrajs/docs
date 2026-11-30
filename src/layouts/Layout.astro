@@ -1,7 +1,7 @@
 ---
 import { ClientRouter } from "astro:transitions"
 import "@/styles/global.css"
-import { appName, gtmContainerId } from "@/lib/shared"
+import { appName, cloudflareAnalyticsToken } from "@/lib/shared"
 
 interface Props {
   title: string
@@ -17,9 +17,9 @@ const pageUrl = new URL(
 ).href
 const imageUrl = image && new URL(image, Astro.site).href
 // Netlify sets CONTEXT to "production" only for the build that goes live, so `yarn dev`, `yarn preview`
-// and CI send nothing to Google Tag Manager.
-const loadsTagManager = process.env.CONTEXT === "production"
-const tagManagerUrl = `https://www.googletagmanager.com/gtm.js?id=${gtmContainerId}`
+// and CI send nothing to Cloudflare Web Analytics.
+const loadsAnalytics = process.env.CONTEXT === "production"
+const analyticsBeacon = JSON.stringify({ token: cloudflareAnalyticsToken })
 ---
 
 <html lang="en" transition:animate="none">
@@ -39,26 +39,17 @@ const tagManagerUrl = `https://www.googletagmanager.com/gtm.js?id=${gtmContainer
     {description && <meta property="og:description" content={description} />}
     {imageUrl && <meta property="og:image" content={imageUrl} />}
     <meta name="twitter:card" content="summary_large_image" />
-    {loadsTagManager && (
-      <>
-        {/* Consent Mode: storage stays denied until the banner set up in GTM updates it. */}
-        <script is:inline>
-          window.dataLayer = window.dataLayer || []
-          function gtag() {
-            dataLayer.push(arguments)
-          }
-          gtag("consent", "default", {
-            ad_storage: "denied",
-            ad_user_data: "denied",
-            ad_personalization: "denied",
-            analytics_storage: "denied",
-            wait_for_update: 500,
-          })
-          gtag("js", new Date())
-        </script>
-        <script is:inline async src={tagManagerUrl} />
-      </>
-    )}
+    {
+      // The beacon counts the page changes of ClientRouter too, through the history API.
+      loadsAnalytics && (
+        <script
+          is:inline
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={analyticsBeacon}
+        />
+      )
+    }
     <ClientRouter />
   </head>
   <body class="flex flex-col min-h-screen">
