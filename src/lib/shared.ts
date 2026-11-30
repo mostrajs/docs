@@ -35,10 +35,10 @@ export const cmsDiscussions = {
 }
 
 /**
- * The Google Tag Manager container of mostrajs.com. GA4 and the consent banner are set up in it, not
- * in the site's code. The id is public, as every visitor's browser loads it.
+ * The token of mostrajs.com in Cloudflare Web Analytics, which counts visits without cookies, so the
+ * site needs no consent banner. The token is public, as every visitor's browser reads it.
  */
-export const gtmContainerId = "GTM-PK585TFN"
+export const cloudflareAnalyticsToken = "1f83c950a9b3472ba55b0afb24c75ce6"
 
 /** Codee's site in English, which "Built by Codee" in the footer opens. */
 export const codeeUrl = "https://codee.dev/en/"
