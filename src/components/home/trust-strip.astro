@@ -1,14 +1,30 @@
 ---
-/** The facts a developer checks first, from the docs' "Compatibility" and the package's license. */
-const facts = [
-  "For Medusa v2, from 2.22.7",
-  "Built into the Medusa Admin",
-  "Open source under MIT",
-]
+import MedusaWordmark from "@/assets/medusa/wordmark.svg"
+import { medusaUrl } from "@/lib/shared"
+
+/** The facts after the compatibility, from the docs' "Compatibility" and the package's license. */
+const facts = ["Built into the Medusa Admin", "Open source under MIT"]
 ---
 
 <section class="border-y border-fd-border">
-  <ul class="mx-auto flex w-full max-w-6xl flex-wrap justify-center gap-x-10 gap-y-3 px-6 py-6 text-sm text-fd-muted-foreground">
+  <ul class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-center gap-x-10 gap-y-3 px-6 py-6 text-sm text-fd-muted-foreground">
+    <!--
+      The compatibility carries Medusa's wordmark, in the text color as Medusa draws it. It sits here,
+      beside the version, so it reads as "works with" rather than as Medusa's own page.
+    -->
+    <li class="inline-flex items-center gap-1.5">
+      For
+      <a
+        href={medusaUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-fd-foreground transition-opacity hover:opacity-70"
+      >
+        <MedusaWordmark class="h-5 w-auto" aria-hidden="true" />
+        <span class="sr-only">Medusa</span>
+      </a>
+      from 2.22.7
+    </li>
     {facts.map((fact) => (
       <li>{fact}</li>
     ))}
