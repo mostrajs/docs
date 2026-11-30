@@ -1,8 +1,6 @@
 ---
 import { getImage } from "astro:assets"
 import heroVideoPoster from "@/assets/home/hero-video-poster.png"
-import { CopyCommand } from "@/components/home/copy-command"
-import { INSTALL_COMMAND_OPTIONS } from "@/components/home/install-command-options"
 import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
 import { cmsRepository, cmsSetupRoute } from "@/lib/shared"
 
@@ -18,23 +16,19 @@ const poster = await getImage({
 })
 ---
 
-<section class="mx-auto flex w-full max-w-6xl flex-col items-center px-6 pt-16 pb-12 text-center md:pt-24">
-  <h1 class="max-w-3xl text-4xl font-semibold tracking-tight text-balance md:text-5xl">
+<section class="mx-auto flex w-full max-w-6xl flex-col items-center px-6 pt-10 pb-10 text-center md:pt-24 md:pb-12">
+  <h1 class="max-w-3xl text-3xl font-semibold tracking-tight text-balance md:text-5xl">
     {formatWithNonBreakingSpaces(
       "Content for your Medusa store, kept in your Medusa project"
     )}
   </h1>
-  <p class="mt-5 max-w-2xl text-lg text-balance text-fd-muted-foreground">
+  <p class="mt-4 max-w-2xl text-base text-balance text-fd-muted-foreground md:mt-5 md:text-lg">
     {formatWithNonBreakingSpaces(
       "Mostra is a CMS that runs inside Medusa. You define content as data models, editors manage it in the Medusa Admin, and your storefront reads what they publish from the Store API."
     )}
   </p>
 
-  <div class="mt-8 flex w-full justify-center">
-    <CopyCommand client:visible options={INSTALL_COMMAND_OPTIONS} />
-  </div>
-
-  <div class="mt-6 flex flex-wrap justify-center gap-3">
+  <div class="mt-6 flex flex-wrap justify-center gap-3 md:mt-8">
     <a
       href={cmsSetupRoute}
       class="rounded-full bg-fd-primary px-5 py-2.5 text-sm font-medium text-fd-primary-foreground"
@@ -56,7 +50,7 @@ const poster = await getImage({
     create-and-publish-page-site). It plays muted in a loop. When it has not started after a moment,
     as when a browser saves power or the visitor asks for less motion, a play button shows over it.
   -->
-  <div class="relative mt-14 w-full" data-hero-video>
+  <div class="relative mt-10 w-full md:mt-14" data-hero-video>
     <video
       autoplay
       muted
@@ -76,12 +70,12 @@ const poster = await getImage({
     <button
       type="button"
       aria-label="Play the video"
-      class="absolute inset-0 m-auto hidden size-20 items-center justify-center rounded-full bg-fd-primary text-fd-primary-foreground shadow-xl transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fd-primary"
+      class="absolute inset-0 m-auto hidden size-14 items-center justify-center rounded-full bg-fd-primary text-fd-primary-foreground shadow-xl transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fd-primary sm:size-20"
       data-hero-play
     >
       <svg
         viewBox="0 0 24 24"
-        class="ml-1 size-9"
+        class="ml-1 size-7 sm:size-9"
         fill="currentColor"
         aria-hidden="true"
       >
