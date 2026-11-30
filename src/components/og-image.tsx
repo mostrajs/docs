@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs"
 import path from "node:path"
 import { ImageResponse } from "takumi-js/response"
+import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
 import { brandBlue } from "@/lib/shared"
 
 const OG_WIDTH = 1200
@@ -114,7 +115,7 @@ export function OgImage({
           lineHeight: 1.05,
         }}
       >
-        {title}
+        {formatWithNonBreakingSpaces(title)}
       </p>
       {description && (
         <p
@@ -127,7 +128,7 @@ export function OgImage({
             color: "rgba(255,255,255,0.85)",
           }}
         >
-          {description}
+          {formatWithNonBreakingSpaces(description)}
         </p>
       )}
     </div>

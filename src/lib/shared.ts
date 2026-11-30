@@ -4,11 +4,17 @@ export const appName = "Mostra"
 /** Mostra's blue, the background of the logo and of the share images. */
 export const brandBlue = "#1D4ED8"
 /**
- * The home page's description, the opening sentence of the plugin's README. It names Medusa v2, as
- * people search for the version and BRAND.md allows it in a description for search engines.
+ * The home page's description, the opening sentence of the plugin's README without the Medusa version,
+ * which BRAND.md keeps to the texts that state compatibility.
  */
 export const homeDescription =
-  "Mostra is a CMS for Medusa v2 that keeps your content in your store's own project."
+  "Mostra is a CMS for Medusa that keeps your content in your store's own project."
+/**
+ * The line of the share images of the home page and the docs' overview: the hero's heading. The
+ * overview's own description, the README's opening sentence, names the Medusa version.
+ */
+export const shareImageTagline =
+  "Content for your Medusa store, kept in your Medusa project."
 export const docsRoute = "/docs"
 /** The CMS docs, which every link to the docs opens: `/docs` itself only redirects here. */
 export const cmsDocsRoute = `${docsRoute}/cms`
@@ -39,6 +45,9 @@ export const cmsDiscussions = {
  * site needs no consent banner. The token is public, as every visitor's browser reads it.
  */
 export const cloudflareAnalyticsToken = "1f83c950a9b3472ba55b0afb24c75ce6"
+
+/** Medusa's site, which the wordmark in the trust strip opens. */
+export const medusaUrl = "https://medusajs.com"
 
 /** Codee's site in English, which "Built by Codee" in the footer opens. */
 export const codeeUrl = "https://codee.dev/en/"

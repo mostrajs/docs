@@ -1,5 +1,6 @@
 import type { APIRoute, GetStaticPaths, InferGetStaticPropsType } from "astro"
 import { buildOgImageResponse } from "@/components/og-image"
+import { cmsDocsRoute, shareImageTagline } from "@/lib/shared"
 import { source } from "@/lib/source"
 
 export const prerender = true
@@ -17,5 +18,8 @@ export const GET: APIRoute<InferGetStaticPropsType<typeof getStaticPaths>> = ({
   buildOgImageResponse({
     eyebrow: "Documentation",
     title: page.data.title,
-    description: page.data.description,
+    // The overview's description is the README's opening sentence, with the Medusa version: its image
+    // takes the home page's line instead, as the overview is as often shared as the home page.
+    description:
+      page.url === cmsDocsRoute ? shareImageTagline : page.data.description,
   })
