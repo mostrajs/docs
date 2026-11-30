@@ -38,7 +38,7 @@ export const cmsDiscussions = {
  * The Google Tag Manager container of mostrajs.com. GA4 and the consent banner are set up in it, not
  * in the site's code. The id is public, as every visitor's browser loads it.
  */
-export const gtmContainerId = "GTM-KCRKKC7N"
+export const gtmContainerId = "GTM-PK585TFN"
 
 /** Codee's site in English, which "Built by Codee" in the footer opens. */
 export const codeeUrl = "https://codee.dev/en/"
