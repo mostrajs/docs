@@ -1,10 +1,21 @@
 ---
-import { Picture } from "astro:assets"
-import heroEditor from "@/assets/home/hero-editor.png"
+import { getImage, Picture } from "astro:assets"
+import heroVideoPoster from "@/assets/home/hero-video-poster.png"
 import { CopyCommand } from "@/components/home/copy-command"
 import { INSTALL_COMMAND_OPTIONS } from "@/components/home/install-command-options"
 import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
 import { cmsRepository, cmsSetupRoute } from "@/lib/shared"
+
+/** What the hero's video shows, for screen readers and as the still's text. */
+const heroVideoLabel =
+  "An editor in the Medusa Admin opens Content, creates a page whose slug fills itself from the title, adds a Text block, saves, and publishes it"
+
+// The video's first frame, shown until it plays, and in its place for a visitor who asks for less motion.
+const poster = await getImage({
+  src: heroVideoPoster,
+  format: "webp",
+  width: 1920,
+})
 ---
 
 <section class="mx-auto flex w-full max-w-6xl flex-col items-center px-6 pt-16 pb-12 text-center md:pt-24">
@@ -40,13 +51,35 @@ import { cmsRepository, cmsSetupRoute } from "@/lib/shared"
     </a>
   </div>
 
-  <Picture
-    src={heroEditor}
-    alt="The store's homepage in the Medusa Admin, with its sections and the Hero block open to its fields"
-    widths={[1200, 2400]}
-    sizes="(min-width: 1200px) 1152px, 100vw"
-    formats={["avif", "webp"]}
-    loading="eager"
-    class="mt-14 h-auto w-full rounded-xl shadow-2xl"
-  />
+  <!--
+    The demo store's recording, from the marketing tools of medusa-backend-demo (the montage
+    create-and-publish-page-site). It plays muted in a loop, with no script; a visitor who asks for
+    less motion sees its first frame instead.
+  -->
+  <div class="mt-14 w-full">
+    <video
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      width="1920"
+      height="1080"
+      poster={poster.src}
+      aria-label={heroVideoLabel}
+      class="h-auto w-full rounded-xl shadow-2xl motion-reduce:hidden"
+    >
+      <source src="/videos/hero-create-and-publish.webm" type="video/webm" />
+      <source src="/videos/hero-create-and-publish.mp4" type="video/mp4" />
+    </video>
+    <Picture
+      src={heroVideoPoster}
+      alt={heroVideoLabel}
+      widths={[1200, 2400]}
+      sizes="(min-width: 1200px) 1152px, 100vw"
+      formats={["avif", "webp"]}
+      loading="eager"
+      class="hidden h-auto w-full rounded-xl shadow-2xl motion-reduce:block"
+    />
+  </div>
 </section>
