@@ -69,8 +69,9 @@ const poster = await getImage({
       aria-label={heroVideoLabel}
       class="h-auto w-full rounded-xl shadow-2xl"
     >
-      <source src="/videos/hero-create-and-publish.webm" type="video/webm" />
+      <!-- MP4 first: every common browser plays H.264, and a browser keeps the first source it takes. -->
       <source src="/videos/hero-create-and-publish.mp4" type="video/mp4" />
+      <source src="/videos/hero-create-and-publish.webm" type="video/webm" />
     </video>
     <button
       type="button"
