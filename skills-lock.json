@@ -1,89 +1,96 @@
 {
-  "version": 2,
   "skills": {
-    "codee-generate-pr-description": {
+    "codee-code-review": {
+      "commit": "3b0759bb8f7560c60d76dac960e621a2b949510d",
+      "computedHash": "4d0a9cc2dbf184c77125c3677084bfcd0de94aec44ad518745d307f5fa8e76f8",
+      "skillPath": "general/codee-code-review/SKILL.md",
       "source": "codee-sh/codee-skills",
+      "sourceType": "github"
+    },
+    "codee-generate-pr-description": {
       "commit": "c5de89ed450d9901652f21b923b0c940c904ce61",
-      "sourceType": "github",
-      "skillPath": "general/codee-generate-pr-description/SKILL.md",
       "computedHash": "4002d39308aed807a5fa367c81262bf9928349e841ec6f3b85c33272780adfcf",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "general/codee-generate-pr-description/SKILL.md",
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-lessons": {
-      "source": "codee-sh/codee-skills",
       "commit": "c5de89ed450d9901652f21b923b0c940c904ce61",
-      "sourceType": "github",
-      "skillPath": "general/codee-lessons/SKILL.md",
       "computedHash": "68e6a32cc310f08f5815b1273c200c482fe57295ae25237689d2976edb09ab2b",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "general/codee-lessons/SKILL.md",
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-medusa-plugin-docs": {
-      "source": "codee-sh/codee-skills",
-      "commit": "c5de89ed450d9901652f21b923b0c940c904ce61",
-      "sourceType": "github",
+      "commit": "3b0759bb8f7560c60d76dac960e621a2b949510d",
+      "computedHash": "5a786071ac8eb2eee93d8c82171d55416b2d53007f61e8c723cffd7f86ab41ed",
+      "installMode": "copy",
       "skillPath": "frameworks/medusa/codee-medusa-plugin-docs/SKILL.md",
-      "computedHash": "ea9b662912180a4c4bfcdb620a789c6d4bdeedf8032835fb21f41d83f8ab8ca1",
-      "installMode": "copy"
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-root-cause": {
-      "source": "codee-sh/codee-skills",
       "commit": "dcaaeeea07696e02a3055299e9cb0ca1066f3a08",
-      "sourceType": "github",
+      "computedHash": "66b847f4252f224b4aa6d04f34a83f784ca0ee81be07f4d295c56c86b1ff01d2",
       "skillPath": "general/codee-root-cause/SKILL.md",
-      "computedHash": "66b847f4252f224b4aa6d04f34a83f784ca0ee81be07f4d295c56c86b1ff01d2"
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-skill-creator": {
-      "source": "codee-sh/codee-skills",
       "commit": "dcaaeeea07696e02a3055299e9cb0ca1066f3a08",
-      "sourceType": "github",
+      "computedHash": "f082aa6b610fc8fd44eba1f4ff64e2697dddfbf711e7d3305cb67285443e9c48",
       "skillPath": "general/codee-skill-creator/SKILL.md",
-      "computedHash": "f082aa6b610fc8fd44eba1f4ff64e2697dddfbf711e7d3305cb67285443e9c48"
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-spec-notes": {
-      "source": "codee-sh/codee-skills",
       "commit": "c5de89ed450d9901652f21b923b0c940c904ce61",
-      "sourceType": "github",
-      "skillPath": "general/codee-spec-notes/SKILL.md",
       "computedHash": "fad931531202f4cdcd8af5b6816e985a41d244bf427fdb1e86535a5c61390552",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "general/codee-spec-notes/SKILL.md",
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-spec-writing": {
-      "source": "codee-sh/codee-skills",
       "commit": "c5de89ed450d9901652f21b923b0c940c904ce61",
-      "sourceType": "github",
-      "skillPath": "general/codee-spec-writing/SKILL.md",
       "computedHash": "58b5697c0119401e6aa89722b5179b2da3cc29aea84eeb91551d071c57485855",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "general/codee-spec-writing/SKILL.md",
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-technical-writing": {
-      "source": "codee-sh/codee-skills",
       "commit": "c5de89ed450d9901652f21b923b0c940c904ce61",
-      "sourceType": "github",
-      "skillPath": "general/codee-technical-writing/SKILL.md",
       "computedHash": "4da9ba5f326994160dcfe1e670dc22e2331cfd68a788c6d4a9e5e6a0c7ab719b",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "general/codee-technical-writing/SKILL.md",
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-ts-code-conventions": {
-      "source": "codee-sh/codee-skills",
       "commit": "9081aede091c84e18948eb9b52549edfd5961413",
-      "sourceType": "github",
+      "computedHash": "62b85f01820a9ffe3933d0c1a1ae3aace05be5da5d4dbe8e285172053eccc0bd",
       "skillPath": "general/codee-ts-code-conventions/SKILL.md",
-      "computedHash": "62b85f01820a9ffe3933d0c1a1ae3aace05be5da5d4dbe8e285172053eccc0bd"
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-ui-copy": {
-      "source": "codee-sh/codee-skills",
       "commit": "dcaaeeea07696e02a3055299e9cb0ca1066f3a08",
-      "sourceType": "github",
+      "computedHash": "986488e643cdabeed9741fdd1cf27a02123727df48e28f3dc6cf09b9754df739",
       "skillPath": "general/codee-ui-copy/SKILL.md",
-      "computedHash": "986488e643cdabeed9741fdd1cf27a02123727df48e28f3dc6cf09b9754df739"
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-writing-style": {
-      "source": "codee-sh/codee-skills",
-      "commit": "c5de89ed450d9901652f21b923b0c940c904ce61",
-      "sourceType": "github",
+      "commit": "3b0759bb8f7560c60d76dac960e621a2b949510d",
+      "computedHash": "a80daa1f40e5b9d543598aaa3156e4aab0acc4033bd17cfa0e8c6ee2e78cbd85",
+      "installMode": "copy",
       "skillPath": "general/codee-writing-style/SKILL.md",
-      "computedHash": "6b7f6fbebcc13d659ee902e8d73cd11988720b5480fc99098c507a3d70c85e1e",
-      "installMode": "copy"
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
