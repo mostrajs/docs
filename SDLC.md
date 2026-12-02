@@ -66,8 +66,9 @@ CMS docs, fails on a link to a missing page or heading, and renders every page.
 Netlify builds the site with `netlify.toml`:
 
 1. **Every push to `develop`** - a merged PR - builds and publishes production.
-2. **A release of mostrajs/cms** changes the docs without a change here. Until its release workflow calls
-   the site's Netlify build hook, the maintainer starts the build by hand in Netlify, "Trigger deploy".
+2. **A release of mostrajs/cms** changes the docs without a change here. Its release workflow calls the
+   site's Netlify build hook once the package is published (secret `NETLIFY_BUILD_HOOK` in
+   mostrajs/cms). When that step fails, start the build by hand in Netlify, "Trigger deploy".
 
 A pull request gets no deploy preview, as previews are turned off in the Netlify settings. CI (`validate`)
 builds the site for it instead.

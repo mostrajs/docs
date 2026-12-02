@@ -16,8 +16,14 @@ explicit approval, `Never` has no exception. How a change lands and is deployed 
 ## Always
 
 - **MUST check `git status`** before editing, and preserve existing user changes.
-- **MUST match the task against every applicable row in the Skill Router.** A single task often maps to
-  multiple rows; load them all and report any unavailable skill.
+- **MUST match the task against every applicable row in the Skill Router,** by the task and by every file
+  it changes or reviews, through the router's `Files` column. A single task often maps to multiple rows;
+  load them all, and report any unavailable skill and any file no row matches.
+- **MUST report a proposed skill change** at the end of the task whenever a skill stood in the way of the
+  work: the user overrode one of its rules, the work filled a gap it leaves, or the code or an installed
+  package proved one of its statements wrong. Name the skill, the file, the change and why. A change that
+  holds for every project goes to the skill, in codee-skills. A change for this repository only goes to
+  this file or a lesson. Never edit an installed skill under `.agents/skills/`.
 - **MUST write everything in English**: code, comments, variable names, documentation and the site's text.
 - **MUST fix the text of a CMS docs page in mostrajs/cms**, in its README or `docs/`, following
   `codee-medusa-plugin-docs`. The pages under `content/docs/cms/` and the media under
@@ -81,17 +87,19 @@ checkout> yarn sync:docs` syncs them from a local checkout instead, to preview d
 
 ## Skill Router
 
-Match every applicable row before acting. Use all listed skills; report any unavailable skill.
+Match every applicable row before acting, by the task and by every file you change or review. Use all
+listed skills. Report any unavailable skill, and any file no row matches.
 
-| Task | Skills |
-|------|--------|
-| Bug report, before proposing or writing a fix | `codee-root-cause` |
-| TypeScript implementation or review, naming a function or a file, placing a helper | `codee-ts-code-conventions` |
-| User-facing text on the site | `codee-ui-copy`, and [BRAND.md](BRAND.md) for marketing text |
-| The text of a CMS docs page, in mostrajs/cms | `codee-medusa-plugin-docs`, `codee-technical-writing`, `codee-writing-style` |
-| Any other English prose: a spec, a note, a lesson, a PR description, the site's marketing text, BRAND.md | `codee-writing-style` |
-| Write or restructure specifications | `codee-spec-writing` |
-| Working notes | `codee-spec-notes` |
-| Non-obvious finding worth recording, or looking one up | `codee-lessons` |
-| Pull request description | `codee-generate-pr-description` |
-| New agent skill | `codee-skill-creator` |
+| Task | Files | Skills |
+|------|-------|--------|
+| Bug report, before proposing or writing a fix | | `codee-root-cause` |
+| TypeScript implementation or review, naming a function or a file, placing a helper | `**/*.ts`, `**/*.tsx`, `**/*.astro` | `codee-ts-code-conventions` |
+| User-facing text on the site | `src/pages/**`, `src/components/**`, `src/layouts/**` | `codee-ui-copy`, and [BRAND.md](BRAND.md) for marketing text |
+| The text of a CMS docs page, in mostrajs/cms | `content/docs/cms/**` | `codee-medusa-plugin-docs`, `codee-technical-writing`, `codee-writing-style` |
+| Any other English prose: a spec, a note, a lesson, a PR description, the site's marketing text, BRAND.md | `.ai/**/*.md`, `AGENTS.md`, `CODE_REVIEW.md`, `SDLC.md`, `README.md`, `BRAND.md` | `codee-writing-style` |
+| Write or restructure specifications | `.ai/specs/**` | `codee-spec-writing` |
+| Working notes | `.ai/notes/**` | `codee-spec-notes` |
+| Non-obvious finding worth recording, or looking one up | `.ai/lessons/**`, `.ai/lessons.md` | `codee-lessons` |
+| Code review of any scope: a change, the code a spec built, a domain, files, or a folder | the scope the user names | `codee-code-review` |
+| Pull request description | `.ai/pr-description.md` | `codee-generate-pr-description` |
+| New agent skill | | `codee-skill-creator` |
