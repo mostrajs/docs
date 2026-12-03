@@ -15,7 +15,7 @@ const featuredTypes = [
   {
     type: "richtext",
     text: "A rich text editor, built on Lexical, with the formatting each field allows. Here it edits a singleton, the Shipping and returns text of every product page, in a drawer. Your storefront renders the text with React or as HTML.",
-    url: `${fieldsRoute}#rich-text`,
+    url: `${cmsDocsRoute}/rich-text`,
     image: fieldRichText,
     imageAlt:
       "The product page settings in the Medusa Admin, open in a drawer, with the rich text editor of the Shipping and returns text",
@@ -35,7 +35,7 @@ const otherTypes = [
   {
     type: "relationship",
     text: "Points at a document of another collection, or of the same one",
-    url: `${fieldsRoute}#relationships`,
+    url: `${cmsDocsRoute}/relationships`,
   },
   { type: "text", text: "A one-line input", url: fieldsRoute },
   { type: "textarea", text: "A multi-line input", url: fieldsRoute },
@@ -45,12 +45,12 @@ const otherTypes = [
   {
     type: "select",
     text: "A dropdown of the options in your config",
-    url: `${fieldsRoute}#fields-that-pick-from-options`,
+    url: `${cmsDocsRoute}/options`,
   },
   {
     type: "combobox",
     text: "A searchable list of options from your config or from a hook",
-    url: `${fieldsRoute}#fields-that-pick-from-options`,
+    url: `${cmsDocsRoute}/options`,
   },
   {
     type: "text_list",
@@ -60,12 +60,12 @@ const otherTypes = [
   {
     type: "slug",
     text: "Fills from another field as the editor types, and stays locked on an existing document until the editor unlocks it",
-    url: fieldsRoute,
+    url: `${cmsDocsRoute}/text-and-links#slugs`,
   },
   {
     type: "url",
     text: "A link input, checked against a link policy",
-    url: `${fieldsRoute}#text-links-and-safe-output`,
+    url: `${cmsDocsRoute}/text-and-links#url-fields`,
   },
 ]
 ---
