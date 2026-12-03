@@ -31,7 +31,11 @@ explicit approval, `Never` has no exception. How a change lands and is deployed 
   to this repository. What the sync reads is [README.md](README.md), "What the sync reads".
 - **MUST add a new page of `docs/` to the `meta.json` of its folder**, and a new folder of `docs/` to its
   parent's, with a `meta.json` of its own for its title. A page no `meta.json` names is built but left
-  out of the sidebar; `yarn sync:docs` warns about it.
+  out of the sidebar; `yarn sync:docs` warns about it. A `meta.json` with `"root": true` lists `"index"`
+  in its `pages` too: [a-fumadocs-root-folder-takes-no-index-page-by-itself](.ai/lessons/a-fumadocs-root-folder-takes-no-index-page-by-itself.md).
+- **MUST merge a change that follows a new CMS docs map after the mostrajs/cms release that carries
+  it**, as the site syncs the latest release:
+  [a-change-to-the-cms-docs-map-lands-after-its-release](.ai/lessons/a-change-to-the-cms-docs-map-lands-after-its-release.md).
 - **MUST check the Fumadocs docs before using its APIs.** They may differ from what you remember:
   - Writing pages: https://fumadocs.dev/docs/astro/markdown.md
   - Organizing pages and folders: https://fumadocs.dev/docs/astro/page-conventions.md
