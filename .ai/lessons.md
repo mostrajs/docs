@@ -12,3 +12,11 @@ records whose areas or topics match the work.
 Add a lesson as one kebab-case record in `.ai/lessons/` plus one row here. Hard safety and
 workflow rules belong in `AGENTS.md`; a lesson carries the evidence, the failure mode, and the
 durable rule.
+
+## site
+
+- [A Fumadocs root folder takes no index page by itself](lessons/a-fumadocs-root-folder-takes-no-index-page-by-itself.md) - area:site; topic:fumadocs
+
+## docs-sync
+
+- [A change to the CMS docs map lands after its release](lessons/a-change-to-the-cms-docs-map-lands-after-its-release.md) - area:docs-sync; topic:netlify
