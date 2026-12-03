@@ -18,8 +18,8 @@ export const shareImageTagline =
 export const docsRoute = "/docs"
 /** The CMS docs, which every link to the docs opens: `/docs` itself only redirects here. */
 export const cmsDocsRoute = `${docsRoute}/cms`
-/** The setup steps of the CMS docs, which the home page's "Get started" opens. */
-export const cmsSetupRoute = `${cmsDocsRoute}#basic-setup`
+/** The CMS docs' Getting started page, which the home page's "Get started" opens. */
+export const cmsSetupRoute = `${cmsDocsRoute}/getting-started`
 export const docsImageRoute = "/og/docs"
 
 /** The CMS's package on npm. */

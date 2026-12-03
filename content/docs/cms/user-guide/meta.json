@@ -1,0 +1,14 @@
+{
+  "title": "CMS user guide",
+  "description": "For the people who edit content",
+  "root": true,
+  "pages": [
+    "index",
+    "documents",
+    "blocks",
+    "rich-text-editor",
+    "media",
+    "---Developers---",
+    "[Developer docs](/docs/cms)"
+  ]
+}

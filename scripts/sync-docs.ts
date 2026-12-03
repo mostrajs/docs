@@ -1,7 +1,7 @@
 /**
  * Copies the CMS documentation from mostrajs/cms into content/docs/cms as MDX pages.
  *
- * The plugin's README and docs/ stay the one source of the text, written as GitHub Markdown. This
+ * The plugin's docs/ stays the one source of the text, written as GitHub Markdown. This
  * script turns each file into a page - the H1 becomes the title, the first sentence the description, a
  * folder of docs/ a folder of the sidebar - and carries what GitHub renders over to the site:
  * - relative links become site routes, or GitHub pages for files that are not docs pages;
@@ -39,7 +39,6 @@ const EDIT_BRANCH = "develop"
 const DOCS_ROUTE = "/docs/cms"
 const ASSETS_ROUTE = "/docs-assets/cms"
 const RELEASE_TAG_PATTERN = /^v(\d+)\.(\d+)\.(\d+)$/
-const README_DROPPED_SECTIONS = ["License", "Author"]
 const GIT_TIMEOUT_MS = 60_000
 const GIT_MAX_ATTEMPTS = 3
 const GIT_RETRY_DELAY_MS = 2_000
@@ -135,10 +134,6 @@ type SourcePage = {
   sourcePath: string
   /** The page's file under content/docs/cms without its extension, such as `guides/caching`. */
   pagePath: string
-  /** The page's title when its H1 is not the one to show. */
-  title?: string
-  /** The `## ` sections left out of the page. */
-  droppedSections: string[]
   markdown: string
 }
 
@@ -292,11 +287,11 @@ async function fetchSourceDir(): Promise<{
 }
 
 /**
- * Reads the README and every Markdown file of docs/, its subfolders included, from the source
- * directory.
+ * Reads every Markdown file of docs/, its subfolders included, from the source directory. The README
+ * is the package's page on npm and GitHub, and docs/index.md is the docs' own first page.
  *
  * @param sourceDir - The root of a mostrajs/cms checkout.
- * @returns The pages, the README first.
+ * @returns The pages.
  */
 async function fetchSourcePages(sourceDir: string): Promise<SourcePage[]> {
   const docsDir = path.join(sourceDir, "docs")
@@ -305,24 +300,13 @@ async function fetchSourcePages(sourceDir: string): Promise<SourcePage[]> {
     .filter((filePath) => filePath.endsWith(".md"))
     .sort()
 
-  const readme: SourcePage = {
-    sourcePath: "README.md",
-    pagePath: "index",
-    title: "Overview",
-    droppedSections: README_DROPPED_SECTIONS,
-    markdown: await readFile(path.join(sourceDir, "README.md"), "utf8"),
-  }
-
-  const docs = await Promise.all(
+  return Promise.all(
     docFiles.map(async (filePath) => ({
       sourcePath: `docs/${filePath}`,
       pagePath: filePath.replace(/\.md$/, ""),
-      droppedSections: [],
       markdown: await readFile(path.join(docsDir, filePath), "utf8"),
     }))
   )
-
-  return [readme, ...docs]
 }
 
 /**
@@ -1004,7 +988,7 @@ function prepareBody(
 }
 
 /**
- * Splits a page into the text of its H1 and its other lines, without the sections it drops.
+ * Splits a page into the text of its H1 and its other lines.
  *
  * @param page - The source page.
  * @returns The H1's text, empty when there is none, and the remaining lines.
@@ -1015,19 +999,13 @@ function splitTitle(page: SourcePage): {
 } {
   const lines: MarkdownLine[] = []
   let heading = ""
-  let dropping = false
 
   for (const line of listMarkdownLines(page.markdown)) {
     if (!line.inFence && !heading && /^#\s+/.test(line.text)) {
       heading = formatPlainText(line.text.replace(/^#\s+/, ""))
       continue
     }
-    if (!line.inFence && /^##\s+/.test(line.text)) {
-      dropping = page.droppedSections.includes(
-        formatPlainText(line.text.replace(/^##\s+/, ""))
-      )
-    }
-    if (!dropping) lines.push(line)
+    lines.push(line)
   }
 
   return { heading, lines }
@@ -1078,7 +1056,7 @@ function preparePageFile(
 
   const frontMatter = [
     "---",
-    `title: ${JSON.stringify(page.title ?? heading)}`,
+    `title: ${JSON.stringify(heading)}`,
     ...(description ? [`description: ${JSON.stringify(description)}`] : []),
     `source: ${JSON.stringify(page.sourcePath)}`,
     "---",
@@ -1101,7 +1079,7 @@ function findPageProblems(
   pageIndex: PageIndex,
   existingPaths: Set<string>
 ): string[] {
-  const missingTitle = !page.title && !splitTitle(page).heading
+  const missingTitle = !splitTitle(page).heading
   return [
     ...(missingTitle
       ? [`${page.sourcePath}: has no H1 to take the title from`]

@@ -3,13 +3,13 @@ import {
   useFumadocsLoader,
 } from "fumadocs-core/source/client"
 import type { TOCItemType } from "fumadocs-core/toc"
-import { DocsLayout } from "fumadocs-ui/layouts/docs"
+import { DocsLayout } from "fumadocs-ui/layouts/spacious"
 import {
   DocsPage,
   DocsTitle,
   MarkdownCopyButton,
   ViewOptionsPopover,
-} from "fumadocs-ui/layouts/docs/page"
+} from "fumadocs-ui/layouts/spacious/page"
 import { Provider, type ProviderProps } from "@/components/provider"
 import { baseOptions } from "@/lib/layout.shared"
 
@@ -42,10 +42,29 @@ export function Docs({
 
   return (
     <Provider {...props}>
-      <DocsLayout {...baseOptions()} tree={data.tree}>
+      <DocsLayout
+        {...baseOptions()}
+        // The "Docs" link leads home-page visitors here; inside the docs it would only repeat the tree.
+        links={[]}
+        tree={data.tree}
+        // Every tab is a Mostra package, so each one shows Mostra's sign, the favicon's "M".
+        tabs={{
+          transform: (tab) => ({
+            ...tab,
+            icon: (
+              <img
+                src="/icon-192.png"
+                alt=""
+                className="size-4 rounded-[3px]"
+              />
+            ),
+          }),
+        }}
+      >
         <DocsPage toc={toc}>
-          <DocsTitle>{title}</DocsTitle>
-          <div className="flex flex-row gap-2 items-center border-b -mt-4 pb-6">
+          {/* 26px instead of Fumadocs' 28px, in step with the 15px docs text. */}
+          <DocsTitle className="text-[1.625em]">{title}</DocsTitle>
+          <div className="flex flex-row gap-2 items-center border-b pb-6">
             <MarkdownCopyButton markdownUrl={markdownUrl} />
             <ViewOptionsPopover
               markdownUrl={markdownUrl}
