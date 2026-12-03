@@ -9,6 +9,7 @@
     "collections",
     "blocks",
     "fields",
+    "rich-text",
     "media",
     "validation",
     "---Admin---",
