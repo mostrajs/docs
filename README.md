@@ -5,7 +5,7 @@ The website of Mostra: the landing page and the documentation of the Mostra pack
 
 ## Where the docs come from
 
-The text of the CMS docs is written in the README and `docs/` of
+The text of the CMS docs is written in the `docs/` of
 [mostrajs/cms](https://github.com/mostrajs/cms). `scripts/sync-docs.ts` copies it into
 `content/docs/cms/` as MDX pages before every `yarn dev` and `yarn build`:
 
@@ -22,7 +22,7 @@ The docs are GitHub Markdown, so they read the same on GitHub and on the site. T
 
 | In mostrajs/cms | On the site |
 |---|---|
-| `README.md` | The Overview page, without its License and Author sections |
+| `docs/index.md` | The Overview page, `/docs/cms` |
 | `docs/<page>.md` | `/docs/cms/<page>` |
 | `docs/<folder>/<page>.md` | `/docs/cms/<folder>/<page>`, in a sidebar folder; `docs/<folder>/index.md` is the folder's own page |
 | The H1 | The page's title |
@@ -31,6 +31,7 @@ The docs are GitHub Markdown, so they read the same on GitHub and on the site. T
 | A relative link to an image or a video (`.png`, `.jpg`, `.gif`, `.webp`, `.avif`, `.svg`, `.mp4`, `.webm`, `.mov`) | A copy of the file under `/docs-assets/cms/` |
 | A relative link to any other file of the repository | The file on GitHub, at the synced tag |
 | A GitHub alert, `> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]` | A callout |
+| Code blocks in a row with `tab="<label>"` in their info string, such as ```` ```ts tab="JS SDK" ```` | One block with a tab per label |
 | An HTML comment | Nothing, as on GitHub |
 | HTML: `a`, `br`, `details`, `div`, `img`, `kbd`, `p`, `picture`, `source`, `sub`, `summary`, `sup`, `video`, with quoted attribute values | The same HTML |
 

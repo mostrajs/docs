@@ -25,7 +25,7 @@ explicit approval, `Never` has no exception. How a change lands and is deployed 
   holds for every project goes to the skill, in codee-skills. A change for this repository only goes to
   this file or a lesson. Never edit an installed skill under `.agents/skills/`.
 - **MUST write everything in English**: code, comments, variable names, documentation and the site's text.
-- **MUST fix the text of a CMS docs page in mostrajs/cms**, in its README or `docs/`, following
+- **MUST fix the text of a CMS docs page in mostrajs/cms**, in its `docs/`, following
   `codee-medusa-plugin-docs`. The pages under `content/docs/cms/` and the media under
   `public/docs-assets/` are generated; only the `meta.json` files, the sidebar's order and groups, belong
   to this repository. What the sync reads is [README.md](README.md), "What the sync reads".
