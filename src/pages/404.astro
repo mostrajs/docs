@@ -1,8 +1,29 @@
 ---
-import Layout from "@/layouts/Layout.astro"
-import { NotFound } from "@/components/home"
+import MarketingLayout from "@/layouts/MarketingLayout.astro"
+import { cmsDocsRoute } from "@/lib/shared"
 ---
 
-<Layout title="Page not found | Mostra">
-  <NotFound client:load pathname={Astro.url.pathname} params={Astro.params} />
-</Layout>
+<MarketingLayout title="Page not found | Mostra">
+  <section class="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-6 py-24 text-center">
+    <h1 class="text-3xl font-semibold tracking-tight md:text-4xl">
+      Page not found
+    </h1>
+    <p class="mt-3 text-fd-muted-foreground">
+      The page you are looking for does not exist or has moved.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a
+        href="/"
+        class="rounded-full bg-fd-primary px-5 py-2.5 text-sm font-medium text-fd-primary-foreground"
+      >
+        Go to the home page
+      </a>
+      <a
+        href={cmsDocsRoute}
+        class="rounded-full border border-fd-border bg-fd-background px-5 py-2.5 text-sm font-medium"
+      >
+        Read the docs
+      </a>
+    </div>
+  </section>
+</MarketingLayout>

@@ -21,7 +21,7 @@ type SetupStep = { title: string; text: string } & (
  */
 const steps: SetupStep[] = [
   {
-    title: "Install the plugin",
+    title: "Install Mostra",
     text: "Add the package to your Medusa project, with the package manager it uses",
     commandOptions: INSTALL_COMMAND_OPTIONS,
   },
@@ -55,8 +55,8 @@ export const cmsConfig = defineConfig({
 })`,
   },
   {
-    title: "Register the module and the plugin",
-    text: "Medusa loads your content module, and the plugin reads your config",
+    title: "Register Mostra and your content module",
+    text: "Medusa loads your content module, and Mostra reads your config",
     fileName: "medusa-config.ts",
     lang: "typescript",
     code: `import { cmsConfig } from "./src/cms/config"
@@ -86,7 +86,7 @@ npx medusa db:migrate`,
   <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">Get started</h2>
   <p class="mt-3 max-w-2xl text-fd-muted-foreground">
     {formatWithNonBreakingSpaces(
-      "Four steps take you from installing the plugin to your first collection in the Admin"
+      "Four steps take you from installing Mostra to your first collection in the Admin"
     )}
   </p>
 

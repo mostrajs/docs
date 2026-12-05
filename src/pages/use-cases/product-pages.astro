@@ -1,0 +1,119 @@
+---
+import type { ComponentProps } from "astro/types"
+import customizationTabs from "@/assets/features/customization-tabs.png"
+import featureProductPages from "@/assets/home/feature-product-pages.png"
+import productPagesHeader from "@/assets/use-cases/product-pages-header.png"
+import FeatureRow from "@/components/features/feature-row.astro"
+import ProductPage from "@/components/product-page.astro"
+import BuiltFrom from "@/components/use-cases/built-from.astro"
+import { cmsDocsRoute } from "@/lib/shared"
+import { getUseCase } from "@/lib/use-cases/get-use-case"
+
+const useCase = getUseCase("product-pages")
+
+/**
+ * The steps from the model to the storefront, with the demo store's code, trimmed from its
+ * `cms/config.ts` and the product page of its storefront.
+ */
+const steps: ComponentProps<typeof FeatureRow>[] = [
+  {
+    eyebrow: "Step 1",
+    title: "Model the page of a product",
+    text: "A product page is a data model with the fields your products need, such as a coffee's region and altitude. A link to Medusa's product module ties each page to its product.",
+    link: { text: "See how models work", url: `${cmsDocsRoute}/models` },
+    code: `// src/cms/config.ts
+{
+  slug: "product_page",
+  model: ContentProductPage,
+  drafts: true,
+  fields: {
+    product_id: {
+      type: "combobox",
+      label: "Product",
+      // A hook of your own Admin code, registered with
+      // defineOptionsHook("products", useProductOptions)
+      options: { hook: "products" },
+    },
+    region: { type: "text", label: "Region" },
+    altitude: { type: "number", label: "Altitude" },
+    // ...the brewing notes and the SEO
+  },
+}`,
+    lang: "ts",
+  },
+  {
+    eyebrow: "Step 2",
+    title: "Pick the product",
+    text: "The editor picks the product the page describes. The list of products comes from an options hook you register in your Admin code. Ready-made fields for Medusa's products and categories are coming.",
+    link: {
+      text: "See how a field picks products",
+      url: `${cmsDocsRoute}/options#options-from-a-hook`,
+    },
+    image: featureProductPages,
+    imageAlt:
+      "A coffee's product page in the Medusa Admin, on its Product tab, with the list of the store's products open",
+  },
+  {
+    eyebrow: "Step 3",
+    title: "Fill in the page, tab by tab",
+    text: "Tabs split a long page into parts: the specification, the brewing notes, and the SEO each have their own, and blocks follow below.",
+    link: { text: "See how forms are laid out", url: `${cmsDocsRoute}/forms` },
+    image: customizationTabs,
+    imageAlt:
+      "A coffee's product page on its Specification tab, and in front of it the same page on its Brewing tab, with the water temperature, the brewing time, and the dose",
+  },
+  {
+    eyebrow: "Step 4",
+    title: "Your storefront reads it with the product",
+    text: "The product's route returns the id of its page through the link, and the Store API returns the published page.",
+    link: { text: "See the Store API", url: `${cmsDocsRoute}/store-api` },
+    code: `const { product } = await sdk.store.product.retrieve(id, {
+  fields: "+content_product_page.id",
+})
+
+const { document: productPage } = await sdk.client.fetch(
+  \`/store/cms/product_page/\${product.content_product_page.id}\`
+)`,
+    lang: "ts",
+  },
+]
+---
+
+<ProductPage
+  title={useCase.title}
+  summary={useCase.summary}
+  route={useCase.route}
+  image={`/og/use-cases/${useCase.slug}.webp`}
+  headerImage={{
+    src: productPagesHeader,
+    alt: "A coffee's product page in the Medusa Admin, on its Product tab, with the list of the store's products open",
+  }}
+>
+  <section class="mx-auto w-full max-w-6xl px-6 py-14 md:py-20">
+    <div class="grid gap-20">
+      {steps.map((step, index) => (
+        <FeatureRow {...step} reversed={index % 2 === 1} />
+      ))}
+    </div>
+  </section>
+  <section class="border-t border-fd-border">
+    <div class="mx-auto w-full max-w-6xl px-6 py-12">
+      <p class="mb-3 w-fit rounded-full bg-fd-primary/10 px-2.5 py-0.5 text-xs font-medium text-fd-primary">
+        Coming soon
+      </p>
+      <p class="max-w-2xl text-fd-muted-foreground">
+        A document for each product, category, and collection, edited on its own
+        page in the Admin, next to Medusa's fields.
+      </p>
+    </div>
+  </section>
+  <BuiltFrom
+    slugs={[
+      "options-from-a-hook",
+      "sections-and-tabs",
+      "media",
+      "drafts-and-history",
+      "read-content",
+    ]}
+  />
+</ProductPage>

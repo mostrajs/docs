@@ -21,6 +21,12 @@ export const cmsDocsRoute = `${docsRoute}/cms`
 /** The CMS docs' Getting started page, which the home page's "Get started" opens. */
 export const cmsSetupRoute = `${cmsDocsRoute}/getting-started`
 export const docsImageRoute = "/og/docs"
+/** The pages of the feature areas, one under this route for each area. */
+export const featuresRoute = "/features"
+/** The use cases' pages, one under this route for each thing you build with Mostra. */
+export const useCasesRoute = "/use-cases"
+/** The page for developers: what their own code can do with the CMS. */
+export const developersRoute = "/developers"
 
 /** The CMS's package on npm. */
 export const cmsPackage = {
@@ -33,6 +39,9 @@ export const cmsRepository = {
   url: "https://github.com/mostrajs/cms",
   editBranch: "develop",
 }
+
+/** The CMS's releases on GitHub, with the notes of each version. */
+export const cmsReleasesUrl = `${cmsRepository.url}/releases`
 
 /** The repository's GitHub Discussions, where people propose a feature or ask about the CMS. */
 export const cmsDiscussions = {

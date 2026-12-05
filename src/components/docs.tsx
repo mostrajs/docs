@@ -44,8 +44,6 @@ export function Docs({
     <Provider {...props}>
       <DocsLayout
         {...baseOptions()}
-        // The "Docs" link leads home-page visitors here; inside the docs it would only repeat the tree.
-        links={[]}
         tree={data.tree}
         // Every tab is a Mostra package, so each one shows Mostra's sign, the favicon's "M".
         tabs={{
