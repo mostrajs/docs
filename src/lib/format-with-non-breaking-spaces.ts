@@ -8,6 +8,9 @@ const NON_BREAKING_SPACE = " "
  * short word, such as "a", "the", "in" or "and", so no line ends with one, and between the last two
  * words, so the last line never holds one word alone.
  *
+ * The text is trimmed first, so a fragment of a sentence loses the space at its edges: format a
+ * whole sentence, not the parts around inline code.
+ *
  * @param text - The text, such as a heading.
  * @returns The text with non-breaking spaces at those places, and single spaces everywhere else.
  */
