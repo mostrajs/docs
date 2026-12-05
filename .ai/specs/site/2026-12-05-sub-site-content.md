@@ -1,7 +1,7 @@
 # The home page, the feature pages, and the use cases, told as a product
 
 **Date:** 2026-12-05
-**Status:** active
+**Status:** done
 **Area:** frontend
 **Related:** [main-spec](./2026-12-05-main-spec.md)
 
@@ -578,46 +578,15 @@ reviews the copy. Lint, typecheck, and format pass.
 
 ## Short Tracker
 
-- `done` - the spec's Phase 1 first, at the user's word on 2026-12-05.
-- `done` - Phase 1 / P1.1 to P1.3 built: `MarketingLayout`, `site-header.astro`, `siteMenus`, the theme
-  script, `site-footer.astro`, and the 404 page. The `Home` island and `MenuPanel` are gone. Lint,
-  typecheck, and format pass.
-- `done` - Phase 1's exit gate: the user accepted the new layout and header (2026-12-05).
-- `done` - Phase 2 / P2.1 to P2.4 built: `features.ts` with 12 features, 41 capabilities of today and 9 coming,
-  `FeatureGrid`, `/features` with its image and sitemap entry, "All features" in the menu and the
-  footer, the roadmap gone from the code and the docs, the area pages ending on their grid, the word
-  "plugin" gone from the site's text, and the rule in BRAND.md and SDLC.md. Lint, typecheck, and format
-  pass.
-- `done` - Phase 2's exit gate: the user walked through `/features`, the area pages, and the menus, and
-  shaped the features' copy, areas, and grid with the author (2026-12-05).
-- `done` - Phase 3 built with the demo's compositions of today: a screenshot under the header of
-  Editing, Publishing, and Customization; new rows on Editing (adding a block as a clip, search,
-  images), Customization (a form in tabs), and Storefront (rich text in React, as code). `FeatureRow`
-  shows an image, a clip that plays muted in a loop and pauses for reduced motion, or code. What is
-  missing is listed in "Visuals to generate later". Lint, typecheck, and format pass.
-- `done` - Phase 4 built: `/use-cases/pages`, `/use-cases/product-pages`, and `/use-cases/settings`,
-  four steps each with the demo's code and screenshots, "Built from" linking each feature on
-  `/features`, the Product menu's "Use cases" column, the footer, the share images, and the sitemap.
-  A step is a `FeatureRow` with an eyebrow, in place of a `UseCaseStep` of its own. Lint, typecheck,
-  and format pass.
-- `done` - the exit gates of Phases 3 and 4, and `yarn build` and `yarn preview` passed for the user
-  (2026-12-05). The work is committed in `f8d738d`, `63e5028`, and `077b2a5`.
-- `done` - Phase 5 built: the install command in the hero, "What you build with Mostra" with the three
-  use cases and their screenshots, Code to Admin's second row with the Store API's answer, and "See all
-  features" under the areas. Two changes from the plan: the area cards stay text until Storefront has a
-  screenshot, and `ScreenshotCardGrid` stays in `components/features/`, as the home page reads it one
-  way only. Lint, typecheck, and format pass.
-- `done` - Get started becomes a closing section, "Start in four steps": a sentence, the install
-  command, Get started, and Read the docs on the left, and the four steps of the docs' "First collection" in a card on the
-  right, in the same order and in the home page's own words (user). The license stays in the trust strip and the footer. The steps' code stays
-  on the docs' Getting started page (user, 2026-12-05).
-- `in_progress` - Phase 5's exit gate: the user's walk through the home page.
-- `pending` - the footer's Roadmap link, once the user's roadmap on GitHub has an address.
-- `pending` - from sub-site-structure: the user's walk through the site, the review of its copy, and
-  its commits. Its moves stay staged with their import fixes alone, for a commit of their own.
+- `done` - Phases 1 to 5, built and committed on `feat/site-structure`, and walked through by the user
+  with `yarn build` and `yarn preview` passing (2026-12-05).
+- `done` - closed by the user on 2026-12-05. The footer's Roadmap link waits for the address of the
+  user's roadmap on GitHub, and "Visuals to generate later" waits for the user's new media generator.
+  Both carry on in the main spec.
 
 ## Short Changelog
 
+- 2026-12-05 - Closed by the user, and moved to `.ai/specs/site/ended/`.
 - 2026-12-05 - Get started on the home page is a short closing section, as Payload's and Sanity's are,
   and the code of its steps stays in the docs (user).
 - 2026-12-05 - Phase 5: the home page shows the install command, the use cases, and the Store API's answer
