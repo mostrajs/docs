@@ -3,7 +3,7 @@
 **Date:** 2026-12-05
 **Status:** done
 **Area:** frontend
-**Related:** [main-spec](./2026-12-05-main-spec.md)
+**Related:** [main-spec](../2026-12-05-main-spec.md)
 
 ## TLDR
 
@@ -71,7 +71,7 @@ The user decided these on 2026-12-05:
 
 ## Current State and Evidence
 
-- [sub-site-structure](./ended/2026-12-05-sub-site-structure.md) - the pages, the menus, and the
+- [sub-site-structure](./2026-12-05-sub-site-structure.md) - the pages, the menus, and the
   branch this work builds on. Its walk through `yarn build` and `yarn preview`, its copy review, and its
   commits move here.
 - `src/pages/index.astro` - the home page: hero, trust strip, why Medusa, code to Admin, the four area
@@ -363,7 +363,7 @@ can land in `develop` on its own, when the user asks, and the merge deploys it.
 
 ## Dependencies
 
-- [BRAND.md](../../../BRAND.md) and `codee-ui-copy` for every text.
+- [BRAND.md](../../../../BRAND.md) and `codee-ui-copy` for every text.
 - The demo's compositions in `.marketing/formats/`.
 - The address of the user's roadmap on GitHub, for the footer.
 
