@@ -2,6 +2,7 @@
 import { listFeatures } from "@/lib/features/list-features"
 import type { FeatureAreaSlug } from "@/lib/features/types/feature-area"
 import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
+import { splitCode } from "@/lib/split-code"
 
 /** The props of an area's grid of features. Astro types a component's props by this name. */
 interface Props {
@@ -17,20 +18,6 @@ const areaFeatures = listFeatures(Astro.props.area)
  */
 const wideColumns =
   areaFeatures.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-2"
-
-/**
- * Splits a capability's title into plain text and code, so a part written in backticks, such as
- * `##`, shows as code.
- *
- * @param title - The title, with code between backticks.
- * @returns The parts, in order, each marked as code or not.
- */
-function splitCode(title: string): { text: string; isCode: boolean }[] {
-  return title
-    .split("`")
-    .map((text, index) => ({ text, isCode: index % 2 === 1 }))
-    .filter((part) => part.text !== "")
-}
 ---
 
 <!-- Each card is a feature, with what it lets you do: a check for today, "Coming soon" for what comes.

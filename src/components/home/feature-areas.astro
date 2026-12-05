@@ -1,6 +1,7 @@
 ---
 import LinkCardGrid from "@/components/link-card-grid.astro"
 import { featureAreas } from "@/lib/features/constants/feature-areas"
+import { featuresRoute } from "@/lib/shared"
 
 const cards = featureAreas.map((area) => ({
   title: area.title,
@@ -11,4 +12,9 @@ const cards = featureAreas.map((area) => ({
 
 <!-- Get started below has the page's background, so this section takes the surface to stand apart
      from it, as the capabilities it replaces did. -->
-<LinkCardGrid heading="What Mostra adds to your store" cards={cards} surface />
+<LinkCardGrid
+  heading="What Mostra adds to your store"
+  cards={cards}
+  surface
+  link={{ text: "See all features", url: featuresRoute }}
+/>

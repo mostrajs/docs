@@ -16,24 +16,40 @@ interface ScreenshotCard {
 interface Props {
   heading: string
   cards: ScreenshotCard[]
+  /** A link under the cards, such as to every feature. */
+  link?: { text: string; url: string }
+  /**
+   * Sets the section on a background of its own, for a page where the sections around it share the
+   * same one or draw a line of their own. Without it, a line marks where the section starts.
+   */
+  surface?: boolean
 }
 
-const { heading, cards } = Astro.props
+const { heading, cards, link, surface = false } = Astro.props
+
+/**
+ * The grid's columns on a wide screen: three in a row for three cards, two otherwise, so no row is
+ * left with one card. The classes are written out in full, as Tailwind finds a class only as a whole
+ * word in the source.
+ */
+const wideColumns = cards.length % 3 === 0 ? "lg:grid-cols-3" : ""
 ---
 
-<!-- The rows above share this background, so a line marks where this section starts. -->
-<section class="border-t border-fd-border">
+<section class={surface ? "bg-brand-surface" : "border-t border-fd-border"}>
   <div class="mx-auto w-full max-w-6xl px-6 py-14 md:py-20">
     <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-balance">
       {formatWithNonBreakingSpaces(heading)}
     </h2>
 
-    <ul class="mt-10 grid gap-6 md:grid-cols-2">
+    <ul class:list={["mt-10 grid gap-6 md:grid-cols-2", wideColumns]}>
       {cards.map((card) => (
         <li>
           <a
             href={card.url}
-            class="flex h-full flex-col overflow-hidden rounded-xl border border-fd-border bg-fd-card transition-colors hover:border-fd-primary"
+            class:list={[
+              "flex h-full flex-col overflow-hidden rounded-xl border border-fd-border transition-colors hover:border-fd-primary",
+              surface ? "bg-fd-background" : "bg-fd-card",
+            ]}
           >
             <Picture
               src={card.image}
@@ -55,5 +71,13 @@ const { heading, cards } = Astro.props
         </li>
       ))}
     </ul>
+    {link && (
+      <a
+        href={link.url}
+        class="mt-8 inline-block text-sm font-medium underline underline-offset-4"
+      >
+        {link.text}
+      </a>
+    )}
   </div>
 </section>

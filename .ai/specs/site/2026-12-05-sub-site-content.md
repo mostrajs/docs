@@ -276,6 +276,7 @@ generator makes these later. Each replaces its file under the same name, with no
 | `/use-cases/product-pages` | The product's page on the storefront, next to its document | `src/assets/use-cases/product-pages-storefront.png` |
 | `/use-cases/settings` | Picking the homepage in the relationship field | `src/assets/use-cases/settings-homepage.png` |
 | The coming features | Media library, Storefront menus, Draft preview, and the table's own components, once they work | one file each, when each ships |
+| The home page's areas | A screenshot for each area's card, the Storefront one first, so the cards can show them as the use cases do | `src/assets/features/storefront-header.png`, then the cards through `ScreenshotCardGrid` |
 
 ## Proposed Solution
 
@@ -599,14 +600,28 @@ reviews the copy. Lint, typecheck, and format pass.
   `/features`, the Product menu's "Use cases" column, the footer, the share images, and the sitemap.
   A step is a `FeatureRow` with an eyebrow, in place of a `UseCaseStep` of its own. Lint, typecheck,
   and format pass.
-- `in_progress` - the exit gates of Phases 3 and 4: the user's walk through the area pages and the use
-  cases.
-- `pending` - Phase 5, the home page.
+- `done` - the exit gates of Phases 3 and 4, and `yarn build` and `yarn preview` passed for the user
+  (2026-12-05). The work is committed in `f8d738d`, `63e5028`, and `077b2a5`.
+- `done` - Phase 5 built: the install command in the hero, "What you build with Mostra" with the three
+  use cases and their screenshots, Code to Admin's second row with the Store API's answer, and "See all
+  features" under the areas. Two changes from the plan: the area cards stay text until Storefront has a
+  screenshot, and `ScreenshotCardGrid` stays in `components/features/`, as the home page reads it one
+  way only. Lint, typecheck, and format pass.
+- `done` - Get started becomes a closing section, "Start in four steps": a sentence, the install
+  command, Get started, and Read the docs on the left, and the four steps of the docs' "First collection" in a card on the
+  right, in the same order and in the home page's own words (user). The license stays in the trust strip and the footer. The steps' code stays
+  on the docs' Getting started page (user, 2026-12-05).
+- `in_progress` - Phase 5's exit gate: the user's walk through the home page.
+- `pending` - the footer's Roadmap link, once the user's roadmap on GitHub has an address.
 - `pending` - from sub-site-structure: the user's walk through the site, the review of its copy, and
   its commits. Its moves stay staged with their import fixes alone, for a commit of their own.
 
 ## Short Changelog
 
+- 2026-12-05 - Get started on the home page is a short closing section, as Payload's and Sanity's are,
+  and the code of its steps stays in the docs (user).
+- 2026-12-05 - Phase 5: the home page shows the install command, the use cases, and the Store API's answer
+  (user).
 - 2026-12-05 - "Drawer" comes back in place of "side panel", as Medusa UI, the docs, and the config's
   `edit: "drawer"` name it, and BRAND.md lists the word (user).
 - 2026-12-05 - A review of the copy against BRAND.md, `codee-ui-copy`, and the writing rules: one name for

@@ -19,9 +19,11 @@ interface Props {
    * same one. Without it, a line marks where the section starts.
    */
   surface?: boolean
+  /** A link under the cards, such as to every feature. */
+  link?: { text: string; url: string }
 }
 
-const { heading, text, cards, surface = false } = Astro.props
+const { heading, text, cards, surface = false, link } = Astro.props
 ---
 
 <section class={surface ? "bg-brand-surface" : "border-t border-fd-border"}>
@@ -63,5 +65,13 @@ const { heading, text, cards, surface = false } = Astro.props
         </li>
       ))}
     </ul>
+    {link && (
+      <a
+        href={link.url}
+        class="mt-8 inline-block text-sm font-medium underline underline-offset-4"
+      >
+        {link.text}
+      </a>
+    )}
   </div>
 </section>
