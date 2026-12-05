@@ -16,7 +16,12 @@ durable rule.
 ## site
 
 - [A Fumadocs root folder takes no index page by itself](lessons/a-fumadocs-root-folder-takes-no-index-page-by-itself.md) - area:site; topic:fumadocs
+- [Fumadocs menus open under the whole navigation](lessons/fumadocs-menus-open-under-the-whole-navigation.md) - area:site; module:site; topic:fumadocs,ui
 
 ## docs-sync
 
 - [A change to the CMS docs map lands after its release](lessons/a-change-to-the-cms-docs-map-lands-after-its-release.md) - area:docs-sync; topic:netlify
+
+## tooling
+
+- [yarn typecheck skips .astro files](lessons/yarn-typecheck-skips-astro-files.md) - area:tooling; topic:astro,tooling
