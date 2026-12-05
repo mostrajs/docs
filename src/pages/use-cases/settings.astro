@@ -1,7 +1,7 @@
 ---
 import type { ComponentProps } from "astro/types"
 import moreSingletons from "@/assets/home/more-singletons.png"
-import settingsHeader from "@/assets/use-cases/settings-header.png"
+import chooseHomepagePoster from "@/assets/use-cases/choose-homepage-poster.png"
 import settingsSeo from "@/assets/use-cases/settings-seo.png"
 import FeatureRow from "@/components/features/feature-row.astro"
 import ProductPage from "@/components/product-page.astro"
@@ -91,9 +91,11 @@ const { document: homepage } = await sdk.client.fetch<{ document: CmsPage }>(
   summary={useCase.summary}
   route={useCase.route}
   image={`/og/use-cases/${useCase.slug}.webp`}
-  headerImage={{
-    src: settingsHeader,
-    alt: "The site settings in the Medusa Admin: the homepage, the default SEO, and the store's name",
+  headerVideo={{
+    src: "/videos/choose-homepage/choose-homepage-site-web.mp4",
+    poster: chooseHomepagePoster,
+    label:
+      "In the Medusa Admin, an editor opens the site settings, edits the homepage, picks About us in place of Home, and saves",
   }}
 >
   <section class="mx-auto w-full max-w-6xl px-6 py-14 md:py-20">

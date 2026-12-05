@@ -1,8 +1,9 @@
 ---
+import Clip from "@/components/clip.astro"
 import CodePanel from "@/components/code-panel.astro"
 import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
 import type { CodeLanguage, ImageMetadata } from "astro"
-import { getImage, Picture } from "astro:assets"
+import { Picture } from "astro:assets"
 
 /** What a row shows beside its text: a screenshot, a short clip, or a snippet of code. */
 type FeatureRowMedia =
@@ -33,10 +34,6 @@ type Props = FeatureRowMedia & {
 
 const { title, text, link, reversed = false, id, eyebrow } = Astro.props
 const media = Astro.props
-const poster =
-  "video" in media
-    ? await getImage({ src: media.poster, format: "webp", width: 1080 })
-    : undefined
 ---
 
 <!-- The margin keeps the row clear of the sticky header when a link scrolls to it. -->
@@ -71,42 +68,15 @@ const poster =
       class="h-auto w-full rounded-xl shadow-lg"
     />
   )}
-  {"video" in media && poster && (
-    <video
-      data-feature-video
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="metadata"
-      poster={poster.src}
-      aria-label={media.videoLabel}
-      class="h-auto w-full rounded-xl shadow-lg"
-    >
-      <source src={media.video} type="video/mp4" />
-    </video>
+  {"video" in media && (
+    <Clip
+      src={media.video}
+      poster={media.poster}
+      posterWidth={1080}
+      label={media.videoLabel}
+    />
   )}
   {"code" in media && (
     <CodePanel code={media.code} lang={media.lang} fileName={media.fileName} />
   )}
 </div>
-
-<script>
-  /**
-   * Pauses the rows' clips for a visitor who asks for less motion, and gives them the browser's
-   * controls, so the clip plays only when they start it.
-   */
-  const respectReducedMotion = (): void => {
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return
-    }
-    document
-      .querySelectorAll<HTMLVideoElement>("video[data-feature-video]")
-      .forEach((video) => {
-        video.pause()
-        video.controls = true
-      })
-  }
-
-  document.addEventListener("astro:page-load", respectReducedMotion)
-</script>
