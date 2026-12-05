@@ -51,6 +51,7 @@ const analyticsBeacon = JSON.stringify({ token: cloudflareAnalyticsToken })
       )
     }
     <ClientRouter />
+    <slot name="head" />
   </head>
   <body class="flex flex-col min-h-screen">
     <slot />

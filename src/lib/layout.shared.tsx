@@ -1,19 +1,18 @@
 import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared"
 import { MostraWordmark } from "@/components/mostra-wordmark"
-import { cmsDocsRoute, cmsRepository } from "./shared"
+import { cmsRepository } from "./shared"
 
 /**
- * Builds the options the home and docs layouts share: the Mostra wordmark, the link to the docs, and
- * the GitHub link.
+ * Builds the options of the docs' Fumadocs layout: the Mostra wordmark, which leads to the home page,
+ * and the GitHub link. The product's pages draw their own header, `site-header.astro`.
  *
- * @returns The shared layout options.
+ * @returns The docs' layout options.
  */
 export function baseOptions(): BaseLayoutProps {
   return {
     nav: {
       title: <MostraWordmark />,
     },
-    links: [{ text: "Docs", url: cmsDocsRoute, active: "nested-url" }],
     githubUrl: cmsRepository.url,
   }
 }

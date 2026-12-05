@@ -1,0 +1,50 @@
+---
+import FeatureGrid from "@/components/features/feature-grid.astro"
+import MarketingLayout from "@/layouts/MarketingLayout.astro"
+import { featureAreas } from "@/lib/features/constants/feature-areas"
+import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
+
+const description =
+  "Everything Mostra does today, and what comes soon, area by area"
+---
+
+<MarketingLayout
+  title="Features | Mostra, CMS for Medusa.js"
+  description={description}
+  image="/og/features.webp"
+>
+  <section class="border-b border-fd-border">
+    <div class="mx-auto w-full max-w-6xl px-6 pt-14 pb-10 md:pt-20 md:pb-14">
+      <h1 class="text-3xl font-semibold tracking-tight md:text-5xl">
+        Features
+      </h1>
+      <p class="mt-4 max-w-2xl text-lg text-fd-muted-foreground">
+        {formatWithNonBreakingSpaces(description)}
+      </p>
+    </div>
+  </section>
+
+  {featureAreas.map((area, index) => (
+    <section class:list={[index > 0 && "border-t border-fd-border"]}>
+      <div class="mx-auto w-full max-w-6xl px-6 py-14 md:py-16">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+          <h2 class="text-2xl font-semibold tracking-tight md:text-3xl">
+            {area.title}
+          </h2>
+          <a
+            href={area.route}
+            class="text-sm font-medium underline underline-offset-4"
+          >
+            {area.title} in detail
+          </a>
+        </div>
+        <p class="mt-3 max-w-2xl text-fd-muted-foreground">
+          {formatWithNonBreakingSpaces(area.summary)}
+        </p>
+        <div class="mt-8">
+          <FeatureGrid area={area.slug} />
+        </div>
+      </div>
+    </section>
+  ))}
+</MarketingLayout>

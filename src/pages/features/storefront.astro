@@ -1,0 +1,33 @@
+---
+import AdminToStorefront from "@/components/features/admin-to-storefront.astro"
+import FeatureRow from "@/components/features/feature-row.astro"
+import ProductPage from "@/components/product-page.astro"
+import { cmsDocsRoute } from "@/lib/shared"
+
+/** The React example of the docs' rendering page, which the row shows as it is. */
+const richTextExample = `import { RichText } from "@mostrajs/cms/shared/rich-text/renderers/react"
+
+export default function Page({ page }) {
+  return <RichText value={page.body} />
+}`
+---
+
+<ProductPage area="storefront">
+  <AdminToStorefront />
+  <section class="border-t border-fd-border">
+    <div class="mx-auto w-full max-w-6xl px-6 py-14 md:py-20">
+      <FeatureRow
+        id="rich-text-react"
+        title="Rich text in your storefront"
+        text="Render a rich text field with Mostra's React component, in a server component or a client one. It holds no hook and needs no Medusa backend in your storefront, and it can render as plain HTML too."
+        link={{
+          text: "See how rich text renders",
+          url: `${cmsDocsRoute}/rich-text/rendering#react`,
+        }}
+        code={richTextExample}
+        lang="tsx"
+        fileName="app/page.tsx"
+      />
+    </div>
+  </section>
+</ProductPage>

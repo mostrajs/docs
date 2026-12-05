@@ -1,0 +1,53 @@
+---
+import type { ComponentProps } from "astro/types"
+import featureDrafts from "@/assets/home/feature-drafts.png"
+import moreValidation from "@/assets/home/more-validation.png"
+import publishingHeader from "@/assets/features/publishing-header.png"
+import FeatureRow from "@/components/features/feature-row.astro"
+import ProductPage from "@/components/product-page.astro"
+import { cmsDocsRoute } from "@/lib/shared"
+
+/**
+ * How content goes from a draft to the store, restated from the docs and linked to the page that
+ * explains each. The screenshots come from the demo store.
+ */
+const rows: ComponentProps<typeof FeatureRow>[] = [
+  {
+    id: "drafts",
+    title: "Drafts, versions, and publishing",
+    text: "In a collection with drafts, editors save as often as they need and publish when a page is ready. They can unpublish a page, discard changes, and restore a version from the history.",
+    link: { text: "See how drafts work", url: `${cmsDocsRoute}/drafts` },
+    image: featureDrafts,
+    imageAlt:
+      "A live product page with a saved change waiting to be published, and its history of saved and published versions",
+  },
+  {
+    id: "errors",
+    title: "Errors as the editor types",
+    text: "The Admin checks each field against its Zod rule while the editor types, and each tab counts its errors. The server checks again at every save.",
+    link: {
+      text: "See how validation works",
+      url: `${cmsDocsRoute}/validation`,
+    },
+    image: moreValidation,
+    imageAlt:
+      "A coffee's product page in the Medusa Admin, where an altitude of 9000 shows the error of a rule that allows at most 5000",
+  },
+]
+---
+
+<ProductPage
+  area="publishing"
+  headerImage={{
+    src: publishingHeader,
+    alt: "A draft page's status with its Publish button, and in front of it the same page published with changes, with Publish changes and Unpublish",
+  }}
+>
+  <section class="mx-auto w-full max-w-6xl px-6 py-14 md:py-20">
+    <div class="grid gap-20">
+      {rows.map((row, index) => (
+        <FeatureRow {...row} reversed={index % 2 === 1} />
+      ))}
+    </div>
+  </section>
+</ProductPage>

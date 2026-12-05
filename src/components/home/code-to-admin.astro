@@ -1,9 +1,9 @@
 ---
 import { Picture } from "astro:assets"
 import specificationForm from "@/assets/home/code-to-admin-specification.png"
-import CodePanel from "@/components/home/code-panel.astro"
+import CodePanel from "@/components/code-panel.astro"
 import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
-import { cmsDocsRoute } from "@/lib/shared"
+import { cmsDocsRoute, featuresRoute } from "@/lib/shared"
 
 /**
  * The specification fields of the demo store's config, `apps/backend/src/cms/config.ts` in
@@ -37,6 +37,21 @@ const specificationFields = `const PRODUCT_SPEC_FIELDS: Record<string, FieldConf
   },
   // ...
 }`
+
+/**
+ * The Store API's answer for the same coffee, with the values the screenshot shows. The id is an
+ * example.
+ */
+const storeAnswer = `{
+  "document": {
+    "id": "cntprod_01KB3ZB4XQ",
+    "region": "Yirgacheffe",
+    "producer": "A regional washing station",
+    "altitude": 2050,
+    "process": "washed",
+    "varieties": ["Bourbon", "Gesha"]
+  }
+}`
 ---
 
 <section class="bg-brand-ink text-white">
@@ -49,7 +64,7 @@ const specificationFields = `const PRODUCT_SPEC_FIELDS: Record<string, FieldConf
       </h2>
       <p class="mt-3 text-white/70">
         {formatWithNonBreakingSpaces(
-          "A collection's fields live in a typed config in your project. The plugin draws the form in the Admin from that config, with tabs, hints, and the options of each select."
+          "A collection's fields live in a typed config in your project. Mostra draws the form in the Admin from that config, with tabs, hints, and the options of each select."
         )}
       </p>
       <a
@@ -73,6 +88,31 @@ const specificationFields = `const PRODUCT_SPEC_FIELDS: Record<string, FieldConf
         sizes="(min-width: 1024px) 560px, 100vw"
         formats={["avif", "webp"]}
         class="h-auto w-full rounded-xl shadow-lg"
+      />
+    </div>
+
+    <!-- The last step of the same content: what the storefront reads once an editor publishes it. -->
+    <div class="mt-16 grid items-center gap-6 lg:grid-cols-2">
+      <div class="max-w-xl">
+        <h3 class="text-xl font-semibold tracking-tight md:text-2xl">
+          {formatWithNonBreakingSpaces("Read it in your storefront")}
+        </h3>
+        <p class="mt-3 text-white/70">
+          {formatWithNonBreakingSpaces(
+            "Once an editor publishes the page, the Store API returns the same fields, only the ones you ask for."
+          )}
+        </p>
+        <a
+          href={`${featuresRoute}/storefront`}
+          class="mt-4 inline-block text-sm font-medium text-white underline underline-offset-4"
+        >
+          See how your storefront reads content
+        </a>
+      </div>
+      <CodePanel
+        code={storeAnswer}
+        lang="json"
+        fileName="GET /store/cms/product_page/:id?fields=region,producer,altitude,process,varieties"
       />
     </div>
   </div>

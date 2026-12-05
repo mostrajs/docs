@@ -1,0 +1,106 @@
+---
+import type { ComponentProps } from "astro/types"
+import publishingHeader from "@/assets/features/publishing-header.png"
+import pagesEditBlock from "@/assets/use-cases/pages-edit-block.png"
+import pagesHeader from "@/assets/use-cases/pages-header.png"
+import FeatureRow from "@/components/features/feature-row.astro"
+import ProductPage from "@/components/product-page.astro"
+import BuiltFrom from "@/components/use-cases/built-from.astro"
+import { cmsDocsRoute } from "@/lib/shared"
+import { getUseCase } from "@/lib/use-cases/get-use-case"
+
+const useCase = getUseCase("pages")
+
+/**
+ * The steps from the model to the storefront, with the demo store's code, trimmed from its
+ * `content-page.ts`, `cms/config.ts`, and `lib/data/cms.ts`.
+ */
+const steps: ComponentProps<typeof FeatureRow>[] = [
+  {
+    eyebrow: "Step 1",
+    title: "Model your pages",
+    text: "A page is a Medusa data model in a module of your own. The config gives it a form, a slug that fills itself from the title, and an area where editors place blocks.",
+    link: {
+      text: "See how collections work",
+      url: `${cmsDocsRoute}/collections`,
+    },
+    code: `// src/cms/config.ts
+{
+  slug: "page",
+  model: ContentPage,
+  drafts: true,
+  fields: {
+    title: { type: "text", label: "Title" },
+    slug: { type: "slug", label: "Slug", from: "title" },
+  },
+  areas: {
+    sections: {
+      label: "Blocks",
+      blocks: ["hero", "featured_products", "category_tiles", "text", "image_text"],
+    },
+  },
+}`,
+    lang: "ts",
+  },
+  {
+    eyebrow: "Step 2",
+    title: "Editors build the page",
+    text: "Under Content, an editor adds the blocks you defined, orders them, and fills in their fields. Rich text and images go where a block needs them.",
+    link: { text: "See how blocks work", url: `${cmsDocsRoute}/blocks` },
+    image: pagesEditBlock,
+    imageAlt:
+      "The Home page in the Medusa Admin with its Image with text block open: a title, rich text, an image, its description, and the image's position",
+  },
+  {
+    eyebrow: "Step 3",
+    title: "Publish when it is ready",
+    text: "Editors save drafts as often as they need. The storefront keeps the published page until they publish the changes, and every version stays in the history.",
+    link: { text: "See how drafts work", url: `${cmsDocsRoute}/drafts` },
+    image: publishingHeader,
+    imageAlt:
+      "A draft page's status with its Publish button, and in front of it the same page published with changes, with Publish changes and Unpublish",
+  },
+  {
+    eyebrow: "Step 4",
+    title: "Your storefront reads it",
+    text: "The Store API returns the published page by its slug, with its blocks in the order editors set. Your storefront draws each block with its own component.",
+    link: { text: "See the Store API", url: `${cmsDocsRoute}/store-api` },
+    code: `const { document: page } = await sdk.client.fetch<{ document: CmsPage }>(
+  \`/store/cms/page/slug/\${slug}\`
+)
+
+// page.sections: the blocks, in the order editors set
+return page.sections.map((block) => <Block key={block.id} block={block} />)`,
+    lang: "tsx",
+  },
+]
+---
+
+<ProductPage
+  title={useCase.title}
+  summary={useCase.summary}
+  route={useCase.route}
+  image={`/og/use-cases/${useCase.slug}.webp`}
+  headerImage={{
+    src: pagesHeader,
+    alt: "The Home page's blocks in the Medusa Admin, and in front of them its Hero block open to its title, subtitle, image, and button",
+  }}
+>
+  <section class="mx-auto w-full max-w-6xl px-6 py-14 md:py-20">
+    <div class="grid gap-20">
+      {steps.map((step, index) => (
+        <FeatureRow {...step} reversed={index % 2 === 1} />
+      ))}
+    </div>
+  </section>
+  <BuiltFrom
+    slugs={[
+      "page-builder",
+      "rich-text",
+      "media",
+      "drafts-and-history",
+      "slugs",
+      "read-content",
+    ]}
+  />
+</ProductPage>

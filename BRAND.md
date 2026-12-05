@@ -38,7 +38,9 @@ Use these:
 
 - your Medusa project, your store's own project
 - data models, a typed config, collections, singletons
-- the Admin, **Content** (the Admin's section)
+- a drawer, the panel the Admin opens over a page, as Medusa UI and the docs name it
+- the Admin, **Content** (the Admin's section). On the site it is Content, capitalized and not bold,
+  as running text takes no bold
 - drafts and versions, publish
 - blocks, areas, a page builder
 - fields, rich text, media, relationships
@@ -70,8 +72,12 @@ Swaps:
 - **Mostra** is the product. Its descriptor is "CMS for Medusa.js" in titles and "a CMS for Medusa" in
   prose, with no version. The Medusa version appears only where the text states compatibility: the
   trust strip gives the lowest version, "For Medusa from 2.22.7", with Medusa's wordmark, and the
-  plugin's README and npm description say "Medusa v2", which `codee-medusa-plugin-docs` requires for
+  package's README and npm description say "Medusa v2", which `codee-medusa-plugin-docs` requires for
   Medusa's listing.
+- **A product, never a plugin** - Mostra is a product that completes Medusa.js. The site never calls it
+  a plugin: write "Mostra" where a sentence would say "the plugin", and "Mostra runs inside Medusa"
+  where it would say "Mostra is a Medusa plugin". The docs keep the word only where the setup names it,
+  such as `plugins` in `medusa-config.ts`.
 - **Medusa** is the name in prose. "Medusa.js" appears in the descriptor, and in titles where people
   search for it.
 - **`@mostrajs/cms`** is the package, always in a code span.

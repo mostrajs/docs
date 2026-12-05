@@ -76,4 +76,8 @@ builds the site for it instead.
 The docs always come from the latest release tag of mostrajs/cms (`scripts/sync-docs.ts`), so text merged
 into its `develop` reaches the site only with its next release.
 
+The features (`src/lib/features/constants/features.ts`) list what Mostra does today and what comes soon.
+When a release of a Mostra package ships a coming feature, the next change of the site makes it
+`available`, with the docs page that explains it.
+
 A broken deploy is rolled back in Netlify by publishing the previous deploy, then fixed in a PR.

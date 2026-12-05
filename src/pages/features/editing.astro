@@ -1,0 +1,98 @@
+---
+import type { ComponentProps } from "astro/types"
+import featureBlocks from "@/assets/home/feature-blocks.png"
+import featureContent from "@/assets/home/feature-content.png"
+import editingAddTextBlockPoster from "@/assets/features/editing-add-text-block-poster.png"
+import editingHeader from "@/assets/features/editing-header.png"
+import editingMediaSeo from "@/assets/features/editing-media-seo.png"
+import editingSearch from "@/assets/features/editing-search.png"
+import FeatureRow from "@/components/features/feature-row.astro"
+import LinkCardGrid from "@/components/link-card-grid.astro"
+import ProductPage from "@/components/product-page.astro"
+import { cmsDocsRoute } from "@/lib/shared"
+
+/**
+ * What editors use to write and arrange the content, restated from the docs and linked to the page
+ * that explains each. The screenshots come from the demo store.
+ */
+const rows: ComponentProps<typeof FeatureRow>[] = [
+  {
+    id: "blocks",
+    title: "Pages built from blocks",
+    text: "Editors add blocks to an area of a page, order them, and nest them. You define each block type and its fields in the config, and the Store API returns the blocks in order.",
+    link: { text: "See how blocks work", url: `${cmsDocsRoute}/blocks` },
+    image: featureBlocks,
+    imageAlt:
+      "The Brewing guides page in the Medusa Admin with its four blocks, and in front of it the Espresso block open to its title, text, image, and image position",
+  },
+  {
+    id: "add-block",
+    title: "Add a block where you need it",
+    text: "Under a page's blocks, Add block offers the block types you defined, such as Hero, Text, or Image with text. The editor picks one and fills in its fields.",
+    link: { text: "See how blocks work", url: `${cmsDocsRoute}/blocks` },
+    video: "/videos/editing-add-text-block.mp4",
+    poster: editingAddTextBlockPoster,
+    videoLabel:
+      "An editor opens Add block under the Home page's blocks, picks Text, and fills in its heading and text",
+  },
+  {
+    id: "content-lists",
+    title: "A Content section in the Admin",
+    text: "Each collection gets a table with filters and sorting, and a form in sections and tabs, on a page or in a drawer. Routes group your collections into pages of the Admin.",
+    link: {
+      text: "See how the Content pages work",
+      url: `${cmsDocsRoute}/admin`,
+    },
+    image: featureContent,
+    imageAlt:
+      "The product pages in the Medusa Admin, and in front of them the same list filtered to its three drafts",
+  },
+  {
+    id: "search",
+    title: "Search, filter, and sort",
+    text: "Each list searches its documents as you type, and filters and sorts them, as the rest of the Medusa Admin does.",
+    link: {
+      text: "See how the lists work",
+      url: `${cmsDocsRoute}/admin#tables`,
+    },
+    image: editingSearch,
+    imageAlt:
+      "The Pages list in the Medusa Admin, searched for brew, with the Brewing guides page as its one result",
+  },
+  {
+    id: "images",
+    title: "Images on every page",
+    text: "A media field uploads an image through Medusa's File Module. In the example store, each coffee's page has its own share image, next to its SEO title and description.",
+    link: { text: "See how media works", url: `${cmsDocsRoute}/media` },
+    image: editingMediaSeo,
+    imageAlt:
+      "A coffee's product page on its SEO tab, with its SEO title, its description, and the upload of a share image",
+  },
+]
+---
+
+<ProductPage
+  area="editing"
+  headerImage={{
+    src: editingHeader,
+    alt: "The Home page in the Medusa Admin with its title, slug, status, and history, and in front of it its blocks: Hero, Category tiles, Featured products, Image with text, and Text",
+  }}
+>
+  <section class="mx-auto w-full max-w-6xl px-6 py-14 md:py-20">
+    <div class="grid gap-20">
+      {rows.map((row, index) => (
+        <FeatureRow {...row} reversed={index % 2 === 1} />
+      ))}
+    </div>
+  </section>
+  <LinkCardGrid
+    heading="For your editors"
+    cards={[
+      {
+        title: "A guide for your editors",
+        text: "The user guide shows editors how to work with documents, blocks, rich text, and media",
+        url: `${cmsDocsRoute}/user-guide`,
+      },
+    ]}
+  />
+</ProductPage>

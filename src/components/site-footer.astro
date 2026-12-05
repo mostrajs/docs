@@ -1,0 +1,97 @@
+---
+import { featureAreas } from "@/lib/features/constants/feature-areas"
+import { useCases } from "@/lib/use-cases/constants/use-cases"
+import { developersPage } from "@/lib/developers/constants/developers-page"
+import { communityLinks } from "@/lib/navigation/constants/community-links"
+import { docsLinks } from "@/lib/navigation/constants/docs-links"
+import {
+  cmsLicenseUrl,
+  cmsPackage,
+  cmsRepository,
+  codeeUrl,
+  featuresRoute,
+} from "@/lib/shared"
+
+/** Opens a link to another site in a new tab, as the navigation's GitHub link does. */
+const EXTERNAL_LINK_ATTRIBUTES = {
+  target: "_blank",
+  rel: "noopener noreferrer",
+}
+
+/**
+ * The footer's columns: the product's areas, the page for developers with the docs, and the places to
+ * follow and join the work.
+ */
+const columns = [
+  {
+    heading: "Product",
+    links: [
+      ...featureAreas.map((area) => ({ text: area.title, url: area.route })),
+      { text: "All features", url: featuresRoute },
+      ...useCases.map((useCase) => ({
+        text: useCase.title,
+        url: useCase.route,
+      })),
+    ],
+  },
+  {
+    heading: "Developers",
+    links: [{ text: "Overview", url: developersPage.route }, ...docsLinks],
+  },
+  {
+    heading: "Community",
+    links: [
+      ...communityLinks,
+      { text: "GitHub", url: cmsRepository.url },
+      { text: "npm", url: cmsPackage.url },
+    ],
+  },
+]
+---
+
+<footer class="mt-auto border-t border-fd-border">
+  <div class="mx-auto w-full max-w-6xl px-6 py-10 text-sm text-fd-muted-foreground">
+    <div class="grid gap-8 sm:grid-cols-3">
+      {columns.map((column) => (
+        <div>
+          <h2 class="font-medium text-fd-foreground">{column.heading}</h2>
+          <ul class="mt-3 flex flex-col gap-2">
+            {column.links.map((link) => (
+              <li>
+                <a
+                  href={link.url}
+                  {...(link.url.startsWith("http")
+                    ? EXTERNAL_LINK_ATTRIBUTES
+                    : {})}
+                  class="transition-colors hover:text-fd-foreground"
+                >
+                  {link.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-10 flex flex-col gap-4 border-t border-fd-border pt-6 md:flex-row md:items-center md:justify-between">
+      <p>
+        Built by{" "}
+        <a
+          href={codeeUrl}
+          {...EXTERNAL_LINK_ATTRIBUTES}
+          class="underline underline-offset-4 transition-colors hover:text-fd-foreground"
+        >
+          Codee
+        </a>
+      </p>
+      <a
+        href={cmsLicenseUrl}
+        {...EXTERNAL_LINK_ATTRIBUTES}
+        class="transition-colors hover:text-fd-foreground"
+      >
+        MIT license
+      </a>
+    </div>
+  </div>
+</footer>
