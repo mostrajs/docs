@@ -1,0 +1,58 @@
+---
+import type { ImageMetadata } from "astro"
+import { getImage } from "astro:assets"
+
+/** The props of a short clip. Astro types a component's props by this name. */
+type Props = {
+  /** The clip's address under `public/`, an H.264 MP4 that plays muted in a loop. */
+  src: string
+  /** A frame of the clip, shown until it plays. */
+  poster: ImageMetadata
+  /** The width the poster is converted to, the widest the clip shows at. */
+  posterWidth: number
+  /** What the clip shows, for screen readers. */
+  label: string
+  class?: string
+}
+
+const { src, posterWidth, label, class: className } = Astro.props
+const poster = await getImage({
+  src: Astro.props.poster,
+  format: "webp",
+  width: posterWidth,
+})
+---
+
+<video
+  data-clip
+  autoplay
+  muted
+  loop
+  playsinline
+  preload="metadata"
+  poster={poster.src}
+  aria-label={label}
+  class:list={["h-auto w-full rounded-xl shadow-lg", className]}
+>
+  <source src={src} type="video/mp4" />
+</video>
+
+<script>
+  /**
+   * Pauses the clips for a visitor who asks for less motion, and gives them the browser's controls,
+   * so a clip plays only when they start it.
+   */
+  const respectReducedMotion = (): void => {
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return
+    }
+    document
+      .querySelectorAll<HTMLVideoElement>("video[data-clip]")
+      .forEach((video) => {
+        video.pause()
+        video.controls = true
+      })
+  }
+
+  document.addEventListener("astro:page-load", respectReducedMotion)
+</script>
