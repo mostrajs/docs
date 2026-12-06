@@ -34,9 +34,9 @@ export const cmsPackage = {
   url: "https://www.npmjs.com/package/@mostrajs/cms",
 }
 
-/** The repository the CMS docs are written in, and the branch their edits go to. */
+/** The repository the CMS docs are written in, the Mostra monorepo, and the branch their edits go to. */
 export const cmsRepository = {
-  url: "https://github.com/mostrajs/cms",
+  url: "https://github.com/mostrajs/mostra",
   editBranch: "develop",
 }
 

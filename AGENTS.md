@@ -4,8 +4,8 @@ Operational guide for AI agents working in this repository.
 
 This is the website of Mostra, `mostrajs.com`: the landing page and the documentation of the Mostra
 packages, built with [Astro](https://astro.build) and [Fumadocs](https://fumadocs.dev). The text of the
-CMS documentation is not written here: it lives in the README and `docs/` of
-[mostrajs/cms](https://github.com/mostrajs/cms), and `scripts/sync-docs.ts` turns it into pages at every
+CMS documentation is not written here: it lives in the README and `docs/` of `packages/cms/` in
+[mostrajs/mostra](https://github.com/mostrajs/mostra), and `scripts/sync-docs.ts` turns it into pages at every
 build.
 
 Rules are grouped by the authority they carry: `Always` is the default, `Ask First` needs the user's
@@ -25,7 +25,7 @@ explicit approval, `Never` has no exception. How a change lands and is deployed 
   holds for every project goes to the skill, in codee-skills. A change for this repository only goes to
   this file or a lesson. Never edit an installed skill under `.agents/skills/`.
 - **MUST write everything in English**: code, comments, variable names, documentation and the site's text.
-- **MUST fix the text of a CMS docs page in mostrajs/cms**, in its `docs/`, following
+- **MUST fix the text of a CMS docs page in mostrajs/mostra**, in `packages/cms/docs/`, following
   `codee-medusa-plugin-docs`. The pages under `content/docs/cms/` and the media under
   `public/docs-assets/` are generated; only the `meta.json` files, the sidebar's order and groups, belong
   to this repository. What the sync reads is [README.md](README.md), "What the sync reads".
@@ -33,7 +33,7 @@ explicit approval, `Never` has no exception. How a change lands and is deployed 
   parent's, with a `meta.json` of its own for its title. A page no `meta.json` names is built but left
   out of the sidebar; `yarn sync:docs` warns about it. A `meta.json` with `"root": true` lists `"index"`
   in its `pages` too: [a-fumadocs-root-folder-takes-no-index-page-by-itself](.ai/lessons/a-fumadocs-root-folder-takes-no-index-page-by-itself.md).
-- **MUST merge a change that follows a new CMS docs map after the mostrajs/cms release that carries
+- **MUST merge a change that follows a new CMS docs map after the `@mostrajs/cms` release that carries
   it**, as the site syncs the latest release:
   [a-change-to-the-cms-docs-map-lands-after-its-release](.ai/lessons/a-change-to-the-cms-docs-map-lands-after-its-release.md).
 - **MUST check the Fumadocs docs before using its APIs.** They may differ from what you remember:
@@ -61,7 +61,7 @@ explicit approval, `Never` has no exception. How a change lands and is deployed 
   approved commit does not license the next. A merge into `develop` deploys to production (SDLC.md,
   "Deploy").
 - **Before adding a dependency** of any kind.
-- **Before changing mostrajs/cms**, such as its docs or its release workflow. It is another repository,
+- **Before changing mostrajs/mostra**, such as its docs or its release workflow. It is another repository,
   with its own rules.
 
 ---
@@ -84,7 +84,7 @@ explicit approval, `Never` has no exception. How a change lands and is deployed 
 | Format | `yarn format:check` |
 | Build, with the docs sync and its link check | `yarn build` |
 
-`yarn sync:docs` alone syncs the docs from the latest release of mostrajs/cms. `CMS_DOCS_DIR=<path to a
+`yarn sync:docs` alone syncs the docs from the latest release of `@mostrajs/cms`. `CMS_DOCS_DIR=<path to a
 checkout> yarn sync:docs` syncs them from a local checkout instead, to preview docs not released yet.
 
 ---
@@ -99,7 +99,7 @@ listed skills. Report any unavailable skill, and any file no row matches.
 | Bug report, before proposing or writing a fix | | `codee-root-cause` |
 | TypeScript implementation or review, naming a function or a file, placing a helper | `**/*.ts`, `**/*.tsx`, `**/*.astro` | `codee-ts-code-conventions` |
 | User-facing text on the site | `src/pages/**`, `src/components/**`, `src/layouts/**` | `codee-ui-copy`, and [BRAND.md](BRAND.md) for marketing text |
-| The text of a CMS docs page, in mostrajs/cms | `content/docs/cms/**` | `codee-medusa-plugin-docs`, `codee-technical-writing`, `codee-writing-style` |
+| The text of a CMS docs page, in mostrajs/mostra | `content/docs/cms/**` | `codee-medusa-plugin-docs`, `codee-technical-writing`, `codee-writing-style` |
 | Any other English prose: a spec, a note, a lesson, a PR description, the site's marketing text, BRAND.md | `.ai/**/*.md`, `AGENTS.md`, `CODE_REVIEW.md`, `SDLC.md`, `README.md`, `BRAND.md` | `codee-writing-style` |
 | Write or restructure specifications | `.ai/specs/**` | `codee-spec-writing` |
 | Working notes | `.ai/notes/**` | `codee-spec-notes` |

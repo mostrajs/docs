@@ -6,7 +6,7 @@ Review a file as if you were writing it. Every skill the Skill Router in [AGENTS
 file to is loaded and followed in full, and the skill decides which of its references apply.
 
 The stack under review: an Astro site with Fumadocs, React islands and Tailwind CSS, in TypeScript,
-deployed statically on Netlify; its CMS docs synced from mostrajs/cms at build.
+deployed statically on Netlify; its CMS docs synced from mostrajs/mostra at build.
 
 ## What a review covers
 
@@ -45,7 +45,7 @@ Code without a spec gets the second check only.
 Read the code in this order. A finding high on the list outranks a finding lower down when review time is
 short.
 
-1. **The docs source.** The text of the CMS docs belongs to mostrajs/cms; the site only renders it.
+1. **The docs source.** The text of the CMS docs belongs to mostrajs/mostra; the site only renders it.
 2. **What the visitor gets.** Pages that render, links that resolve, and no JavaScript a page does not need.
 3. **Convention compliance.** TypeScript conventions and UI copy.
 4. **Clarity.** Naming that states what a value represents; JSDoc where the conventions require it.
@@ -53,7 +53,7 @@ short.
 ## Repo-specific checks
 
 - **A file under `content/docs/cms/` other than a `meta.json`, or under `public/docs-assets/`, in the
-  diff - blocker.** It is generated; the text and the media are fixed in mostrajs/cms.
+  diff - blocker.** It is generated; the text and the media are fixed in mostrajs/mostra.
 - **A rule of the docs' Markdown that `scripts/sync-docs.ts` depends on, changed on one side only -
   blocker.** The rules are the table in [README.md](README.md), "What the sync reads"; a change to them
   lands with the matching change in `codee-medusa-plugin-docs`.

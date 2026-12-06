@@ -5,13 +5,14 @@ The website of Mostra: the landing page and the documentation of the Mostra pack
 
 ## Where the docs come from
 
-The text of the CMS docs is written in the `docs/` of
-[mostrajs/cms](https://github.com/mostrajs/cms). `scripts/sync-docs.ts` copies it into
+The text of the CMS docs is written in `packages/cms/docs/` of
+[mostrajs/mostra](https://github.com/mostrajs/mostra), the Mostra monorepo. `scripts/sync-docs.ts` copies it into
 `content/docs/cms/` as MDX pages before every `yarn dev` and `yarn build`:
 
-- by default from the latest release tag of mostrajs/cms;
+- by default from the latest release tag of the CMS, `@mostrajs/cms@<version>`, or `v<version>` for a
+  release from before the monorepo, whose `docs/` sat at the root;
 - from a branch or tag with `CMS_DOCS_REF=<ref>`;
-- from a local checkout with `CMS_DOCS_DIR=<path>`, to preview docs not released yet.
+- from a local checkout with `CMS_DOCS_DIR=<path to its root>`, to preview docs not released yet.
 
 The sidebar's order and groups are the `meta.json` files under `content/docs/cms/`, which belong to this
 repository; the pages next to them are generated and not committed.
@@ -20,7 +21,7 @@ repository; the pages next to them are generated and not committed.
 
 The docs are GitHub Markdown, so they read the same on GitHub and on the site. The sync turns:
 
-| In mostrajs/cms | On the site |
+| In `packages/cms/` of mostrajs/mostra | On the site |
 |---|---|
 | `docs/index.md` | The Overview page, `/docs/cms` |
 | `docs/<page>.md` | `/docs/cms/<page>` |
@@ -51,7 +52,7 @@ yarn install
 yarn dev
 ```
 
-To preview the docs of a local checkout of mostrajs/cms next to this one:
+To preview the docs of a local checkout of mostrajs/mostra next to this one:
 
 ```bash
 CMS_DOCS_DIR=../medusa-plugin-cms yarn dev
