@@ -1,0 +1,51 @@
+---
+import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
+
+/** One card: a document or a part of it, and what the demo store keeps there. */
+export type ExampleCard = {
+  title: string
+  text: string
+  items: { label: string; value: string }[]
+  /** Marks the items as a sequence, such as the blocks of a page. */
+  ordered?: boolean
+}
+
+/** The props of a section of real content. Astro types a component's props by this name. */
+interface Props {
+  heading: string
+  text: string
+  cards: ExampleCard[]
+}
+
+const { heading, text, cards } = Astro.props
+---
+
+<section class="mx-auto w-full max-w-6xl px-6 py-14 md:py-20">
+  <h2 class="text-2xl font-semibold tracking-tight text-balance md:text-3xl">
+    {formatWithNonBreakingSpaces(heading)}
+  </h2>
+  <p class="mt-4 max-w-2xl text-fd-muted-foreground">
+    {formatWithNonBreakingSpaces(text)}
+  </p>
+  <ul class="mt-10 grid items-start gap-6 md:grid-cols-2">
+    {cards.map((card) => {
+      const List = card.ordered ? "ol" : "ul"
+      return (
+        <li class="rounded-xl border border-fd-border bg-fd-card p-6">
+          <h3 class="text-lg font-semibold">{card.title}</h3>
+          <p class="mt-1 text-sm text-fd-muted-foreground">
+            {formatWithNonBreakingSpaces(card.text)}
+          </p>
+          <List class="mt-5 grid gap-2">
+            {card.items.map((item) => (
+              <li class="rounded-lg border border-fd-border bg-fd-background px-4 py-3 text-sm">
+                <p class="font-medium">{item.label}</p>
+                <p class="text-fd-muted-foreground">{item.value}</p>
+              </li>
+            ))}
+          </List>
+        </li>
+      )
+    })}
+  </ul>
+</section>

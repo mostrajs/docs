@@ -1,43 +1,12 @@
 ---
-import type { ImageMetadata } from "astro"
-import pagesHeader from "@/assets/use-cases/pages-header.png"
-import productPagesHeader from "@/assets/use-cases/product-pages-header.png"
-import settingsHeader from "@/assets/use-cases/settings-header.png"
 import ScreenshotCardGrid from "@/components/features/screenshot-card-grid.astro"
-import { useCases } from "@/lib/use-cases/constants/use-cases"
-
-/** Each use case's screenshot and what it shows, by the use case's slug. */
-const SCREENSHOTS: Record<string, { image: ImageMetadata; imageAlt: string }> =
-  {
-    pages: {
-      image: pagesHeader,
-      imageAlt:
-        "The Home page's blocks in the Medusa Admin, with its Hero block open to its title, subtitle, image, and button",
-    },
-    "product-pages": {
-      image: productPagesHeader,
-      imageAlt:
-        "A coffee's product page in the Medusa Admin, with the list of the store's products open in its Product field",
-    },
-    settings: {
-      image: settingsHeader,
-      imageAlt:
-        "The site settings in the Medusa Admin: the homepage, the default SEO, and the store's name",
-    },
-  }
-
-const cards = useCases.map((useCase) => ({
-  title: useCase.title,
-  text: useCase.summary,
-  url: useCase.route,
-  ...SCREENSHOTS[useCase.slug],
-}))
+import { listUseCaseCards } from "@/lib/use-cases/list-use-case-cards"
 ---
 
 <!-- The trust strip above draws its own line, so this section takes the surface in place of a second
      line. -->
 <ScreenshotCardGrid
   heading="What you build with Mostra"
-  cards={cards}
+  cards={listUseCaseCards()}
   surface
 />

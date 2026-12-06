@@ -281,13 +281,12 @@ export const features: Feature[] = [
       },
       {
         slug: "options-from-a-hook",
-        title: "Options from your own code, such as Medusa products",
+        title: "Options from your own code, such as your own API route",
         status: "available",
       },
       {
         slug: "medusa-fields",
-        title:
-          "Ready-made fields for Medusa's data, such as products and categories",
+        title: "Pick Medusa's products and categories with no code of your own",
         status: "available",
       },
     ],

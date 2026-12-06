@@ -1,79 +1,329 @@
 ---
 import type { ComponentProps } from "astro/types"
 import customizationTabs from "@/assets/features/customization-tabs.png"
-import featureProductPages from "@/assets/home/feature-product-pages.png"
 import productPagesHeader from "@/assets/use-cases/product-pages-header.png"
 import FeatureRow from "@/components/features/feature-row.astro"
+import ScreenshotCardGrid from "@/components/features/screenshot-card-grid.astro"
 import ProductPage from "@/components/product-page.astro"
-import BuiltFrom from "@/components/use-cases/built-from.astro"
+import ExampleCards, {
+  type ExampleCard,
+} from "@/components/use-cases/example-cards.astro"
+import HowItWorks, {
+  type HowItWorksStep,
+} from "@/components/use-cases/how-it-works.astro"
+import UseCaseHero from "@/components/use-cases/use-case-hero.astro"
 import { cmsDocsRoute } from "@/lib/shared"
 import { getUseCase } from "@/lib/use-cases/get-use-case"
+import { listUseCaseCards } from "@/lib/use-cases/list-use-case-cards"
 
 const useCase = getUseCase("product-pages")
 
-/**
- * The steps from the model to the storefront, with the demo store's code, trimmed from its
- * `cms/config.ts` and the product page of its storefront.
- */
-const steps: ComponentProps<typeof FeatureRow>[] = [
+/** One coffee of the demo store, Peru Evening Natural: what Medusa keeps of it, and what its page adds. */
+const productExample: ExampleCard[] = [
   {
-    eyebrow: "Step 1",
-    title: "Model the page of a product",
-    text: "A product page is a data model with the fields your products need, such as a coffee's region and altitude. A link to Medusa's product module ties each page to its product.",
-    link: { text: "See how models work", url: `${cmsDocsRoute}/models` },
-    code: `// src/cms/config.ts
-{
-  slug: "product_page",
-  model: ContentProductPage,
-  drafts: true,
-  fields: {
-    product_id: {
-      type: "combobox",
-      label: "Product",
-      // A hook of your own Admin code, registered with
-      // defineOptionsHook("products", useProductOptions)
-      options: { hook: "products" },
-    },
-    region: { type: "text", label: "Region" },
-    altitude: { type: "number", label: "Altitude" },
-    // ...the brewing notes and the SEO
+    title: "In Medusa",
+    text: "What the store sells, under Products",
+    items: [
+      { label: "Title", value: "Peru Evening Natural" },
+      { label: "Category", value: "Filter" },
+      { label: "Variants", value: "250 g and 1 kg" },
+      { label: "Prices", value: "€10.90 and €36.90" },
+    ],
   },
-}`,
+  {
+    title: "On its product page",
+    text: "What shoppers read about it, under Content",
+    items: [
+      {
+        label: "Specification",
+        value: "Cusco, 1900 m, natural, Typica and Gesha",
+      },
+      { label: "Brewing", value: "94 °C, 2:30 to 3:30 min, 15 g per 250 ml" },
+      { label: "Blocks", value: "From the farm, How to brew it, More filter" },
+      { label: "SEO title", value: "Peru Evening Natural | Amazing Coffee" },
+    ],
+  },
+]
+
+/** The blocks of a product page, trimmed from the demo store's models and `cms/config.ts`. */
+const productBlocks: ComponentProps<typeof FeatureRow> = {
+  title: "Blocks under the product",
+  text: "A product page takes the same blocks as your other pages. One coffee can tell the story of its farm, and another can show only how to brew it. Your storefront shows them under the product, in the order editors choose.",
+  link: {
+    text: "See how to add blocks to another collection",
+    url: `${cmsDocsRoute}/blocks#areas-on-a-second-collection`,
+  },
+  examples: [
+    {
+      label: "Config",
+      code: `// src/cms/config.ts
+import { defineConfig, FileMediaProvider } from "@mostrajs/cms"
+import { CONTENT_MODULE } from "../modules/content"
+import { ContentProductPage } from "../modules/content/models/content-product-page"
+import { imageTextBlock } from "./blocks/image-text"
+import { textBlock } from "./blocks/text"
+
+export const cmsConfig = defineConfig({
+  module: CONTENT_MODULE,
+  blocks: [textBlock, imageTextBlock],
+  media: { provider: { resolve: FileMediaProvider } },
+  collections: [
+    {
+      slug: "product_page",
+      model: ContentProductPage,
+      drafts: true,
+      labels: {
+        singular: "Product page",
+        plural: "Product pages",
+      },
+      admin: {
+        sections: [
+          { key: "product", label: "Product", fields: ["product_id"] },
+          {
+            key: "content",
+            label: "Content",
+            fields: [],
+            areas: ["sections"],
+          },
+        ],
+      },
+      fields: {
+        product_id: {
+          type: "combobox",
+          label: "Product",
+          options: { hook: "mostra:products" },
+        },
+        // ...and the specification, brewing, and SEO fields
+      },
+      areas: {
+        sections: {
+          label: "Blocks",
+          blocks: ["text", "image_text"],
+        },
+      },
+    },
+    // ...and your pages
+  ],
+})`,
+    },
+    {
+      label: "Product page",
+      code: `// src/modules/content/models/content-product-page.ts
+import { model } from "@medusajs/framework/utils"
+import { ContentArea } from "./content-area"
+
+export const ContentProductPage = model
+  .define("content_product_page", {
+    id: model.id({ prefix: "cntprod" }).primaryKey(),
+    product_id: model.text().nullable(),
+    // ...and the specification, brewing, and SEO columns
+    areas: model.hasMany(() => ContentArea, {
+      mappedBy: "product_page",
+    }),
+    // Mostra writes these
+    status: model.enum(["draft", "published"]).default("draft"),
+    published_at: model.dateTime().nullable(),
+    created_by: model.text().nullable(),
+    updated_by: model.text().nullable(),
+  })
+  .cascades({ delete: ["areas"] })`,
+    },
+    {
+      label: "Area",
+      code: `// src/modules/content/models/content-area.ts
+import { model } from "@medusajs/framework/utils"
+import { ContentBlockImageText } from "./content-block-image-text"
+import { ContentBlockText } from "./content-block-text"
+import { ContentPage } from "./content-page"
+import { ContentProductPage } from "./content-product-page"
+
+export const ContentArea = model
+  .define("content_area", {
+    id: model.id({ prefix: "cntarea" }).primaryKey(),
+    name: model.text(),
+    parent_id: model.text().nullable(),
+    // An area belongs to a page or to a product page
+    page: model
+      .belongsTo(() => ContentPage, { mappedBy: "areas" })
+      .nullable(),
+    product_page: model
+      .belongsTo(() => ContentProductPage, { mappedBy: "areas" })
+      .nullable(),
+    texts: model.hasMany(() => ContentBlockText, { mappedBy: "area" }),
+    image_texts: model.hasMany(() => ContentBlockImageText, {
+      mappedBy: "area",
+    }),
+  })
+  .cascades({ delete: ["texts", "image_texts"] })
+  .checks([
+    {
+      name: "CHK_content_area_owner",
+      expression: "num_nonnulls(page_id, product_page_id) = 1",
+    },
+  ])
+// ...and the unique indexes`,
+    },
+  ],
+  examplesLabel: "Files of the blocks",
+  lang: "ts",
+}
+
+/**
+ * The steps from the model to the storefront. The code is the demo store's, with fewer fields, and each
+ * config is one the CMS accepts.
+ */
+const steps: HowItWorksStep[] = [
+  {
+    tab: "Model",
+    hint: "What a product needs",
+    title: "Model the page of a product",
+    text: "Add a column for everything you want to say about a product. A coffee has a region, an altitude, and a process. Your products may need other ones.",
+    link: { text: "See how models work", url: `${cmsDocsRoute}/models` },
+    fileName: "src/modules/content/models/content-product-page.ts",
+    code: `import { model } from "@medusajs/framework/utils"
+
+export const ContentProductPage = model.define("content_product_page", {
+  id: model.id({ prefix: "cntprod" }).primaryKey(),
+  product_id: model.text().nullable(),
+  region: model.text().nullable(),
+  altitude: model.number().nullable(),
+  process: model.text().nullable(),
+  // ...and the brewing and SEO columns
+  // Mostra writes these
+  status: model.enum(["draft", "published"]).default("draft"),
+  published_at: model.dateTime().nullable(),
+  created_by: model.text().nullable(),
+  updated_by: model.text().nullable(),
+})`,
     lang: "ts",
   },
   {
-    eyebrow: "Step 2",
-    title: "Pick the product",
-    text: "The editor picks the product the page describes. The list of products comes from an options hook you register in your Admin code. Ready-made fields for Medusa's products and categories are coming.",
+    tab: "Link",
+    hint: "To Medusa's product",
+    title: "Link it to the product",
+    text: "A read-only module link connects a Medusa product to its page. Medusa's product route can then return the page's id.",
     link: {
-      text: "See how a field picks products",
-      url: `${cmsDocsRoute}/options#options-from-a-hook`,
+      text: "See Medusa's read-only links",
+      url: "https://docs.medusajs.com/learn/fundamentals/module-links/read-only",
     },
-    image: featureProductPages,
-    imageAlt:
-      "A coffee's product page in the Medusa Admin, on its Product tab, with the list of the store's products open",
+    fileName: "src/links/product-product-page.ts",
+    code: `import { defineLink } from "@medusajs/framework/utils"
+import ProductModule from "@medusajs/medusa/product"
+import ContentModule from "../modules/content"
+
+export default defineLink(
+  {
+    linkable: ProductModule.linkable.product,
+    field: "id",
   },
   {
-    eyebrow: "Step 3",
+    ...ContentModule.linkable.contentProductPage.id,
+    primaryKey: "product_id",
+  },
+  { readOnly: true }
+)`,
+    lang: "ts",
+  },
+  {
+    tab: "Configure",
+    hint: "The form and its tabs",
+    title: "Describe the form",
+    text: "The config turns the model into a form, with a tab for each part. The product field lists the store's products through a hook built into Mostra, with no Admin code of your own.",
+    link: {
+      text: "See how a field picks products",
+      url: `${cmsDocsRoute}/options/hooks#built-in-hooks`,
+    },
+    fileName: "src/cms/config.ts",
+    code: `import { defineConfig } from "@mostrajs/cms"
+import { CONTENT_MODULE } from "../modules/content"
+import { ContentProductPage } from "../modules/content/models/content-product-page"
+
+export const cmsConfig = defineConfig({
+  module: CONTENT_MODULE,
+  collections: [
+    {
+      slug: "product_page",
+      model: ContentProductPage,
+      drafts: true,
+      labels: { singular: "Product page", plural: "Product pages" },
+      admin: {
+        sections: [
+          {
+            key: "product",
+            label: "Product",
+            fields: [
+              {
+                type: "tabs",
+                tabs: [
+                  { label: "Product", fields: ["product_id"] },
+                  {
+                    label: "Specification",
+                    fields: ["region", "altitude", "process"],
+                  },
+                  // ...and the Brewing and SEO tabs
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      fields: {
+        product_id: {
+          type: "combobox",
+          label: "Product",
+          options: { hook: "mostra:products" },
+        },
+        region: { type: "text", label: "Region" },
+        altitude: { type: "number", label: "Altitude" },
+        process: {
+          type: "select",
+          label: "Process",
+          options: [
+            { value: "washed", label: "Washed" },
+            { value: "natural", label: "Natural" },
+          ],
+        },
+      },
+    },
+  ],
+})`,
+    lang: "ts",
+  },
+  {
+    tab: "Edit",
+    hint: "Tab by tab",
     title: "Fill in the page, tab by tab",
-    text: "Tabs split a long page into parts: the specification, the brewing notes, and the SEO each have their own, and blocks follow below.",
+    text: "An editor picks the product, then fills in the specification, the brewing notes, and the SEO, each on a tab of its own.",
     link: { text: "See how forms are laid out", url: `${cmsDocsRoute}/forms` },
     image: customizationTabs,
     imageAlt:
       "A coffee's product page on its Specification tab, and in front of it the same page on its Brewing tab, with the water temperature, the brewing time, and the dose",
   },
   {
-    eyebrow: "Step 4",
+    tab: "Read",
+    hint: "Next to the product",
     title: "Your storefront reads it with the product",
-    text: "The product's route returns the id of its page through the link, and the Store API returns the published page.",
+    text: "Medusa's product route returns the id of the product's page through the link. The Store API then returns the published page.",
     link: { text: "See the Store API", url: `${cmsDocsRoute}/store-api` },
-    code: `const { product } = await sdk.store.product.retrieve(id, {
-  fields: "+content_product_page.id",
-})
+    fileName: "src/lib/get-product-page.ts",
+    code: `import { sdk } from "@/lib/sdk"
+import type { CmsProductPage } from "@/types/cms"
 
-const { document: productPage } = await sdk.client.fetch(
-  \`/store/cms/product_page/\${product.content_product_page.id}\`
-)`,
+export const getProductPage = async (productId: string) => {
+  const { product } = await sdk.client.fetch<{
+    product: { content_product_page: { id: string } | null }
+  }>(\`/store/products/\${productId}\`, {
+    query: { fields: "+content_product_page.id" },
+  })
+  if (!product.content_product_page) {
+    return null
+  }
+
+  const { document } = await sdk.client.fetch<{
+    document: CmsProductPage
+  }>(\`/store/cms/product_page/\${product.content_product_page.id}\`)
+  return document
+}`,
     lang: "ts",
   },
 ]
@@ -84,18 +334,31 @@ const { document: productPage } = await sdk.client.fetch(
   summary={useCase.summary}
   route={useCase.route}
   image={`/og/use-cases/${useCase.slug}.webp`}
-  headerImage={{
-    src: productPagesHeader,
-    alt: "A coffee's product page in the Medusa Admin, on its Product tab, with the list of the store's products open",
-  }}
 >
-  <section class="mx-auto w-full max-w-6xl px-6 py-14 md:py-20">
-    <div class="grid gap-20">
-      {steps.map((step, index) => (
-        <FeatureRow {...step} reversed={index % 2 === 1} />
-      ))}
+  <UseCaseHero
+    slot="header"
+    useCase={useCase}
+    image={productPagesHeader}
+    imageAlt="A coffee's product page in the Medusa Admin, on its Product tab, with the list of the store's products open"
+    builtFrom={[
+      "medusa-fields",
+      "sections-and-tabs",
+      "media",
+      "drafts-and-history",
+      "read-content",
+    ]}
+  />
+  <ExampleCards
+    heading="The product stays in Medusa"
+    text="Prices, variants, and categories stay where they are. The page adds what you want to say about the product. This is one coffee of an example store."
+    cards={productExample}
+  />
+  <section class="border-y border-fd-border bg-brand-surface">
+    <div class="mx-auto w-full max-w-6xl px-6 py-14 md:py-20">
+      <FeatureRow {...productBlocks} />
     </div>
   </section>
+  <HowItWorks steps={steps} />
   <section class="border-t border-fd-border">
     <div class="mx-auto w-full max-w-6xl px-6 py-12">
       <p class="mb-3 w-fit rounded-full bg-fd-primary/10 px-2.5 py-0.5 text-xs font-medium text-fd-primary">
@@ -107,13 +370,8 @@ const { document: productPage } = await sdk.client.fetch(
       </p>
     </div>
   </section>
-  <BuiltFrom
-    slugs={[
-      "options-from-a-hook",
-      "sections-and-tabs",
-      "media",
-      "drafts-and-history",
-      "read-content",
-    ]}
+  <ScreenshotCardGrid
+    heading="More to build with Mostra"
+    cards={listUseCaseCards(useCase.slug)}
   />
 </ProductPage>

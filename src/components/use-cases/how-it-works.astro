@@ -1,0 +1,118 @@
+---
+import type { ComponentProps } from "astro/types"
+import FeatureRow from "@/components/features/feature-row.astro"
+
+/** One step: what its tab says, and the row its panel shows. */
+export type HowItWorksStep = ComponentProps<typeof FeatureRow> & {
+  /** The tab's name, one word. */
+  tab: string
+  /** What the step is about, in a few words under the tab's name. */
+  hint: string
+}
+
+/** The props of a use case's "How it works". Astro types a component's props by this name. */
+type Props = { steps: HowItWorksStep[] }
+
+const { steps } = Astro.props
+---
+
+<!--
+  The steps as tabs, one panel at a time, so a page stays short however much code a step shows. Every
+  panel is in the page's HTML. Without JavaScript the tabs are left out and the panels follow each other.
+-->
+<section class="mx-auto w-full max-w-6xl px-6 py-14 md:py-20" data-tabs>
+  <h2
+    id="how-it-works"
+    class="text-2xl font-semibold tracking-tight md:text-3xl"
+  >
+    How it works
+  </h2>
+  <div class="mt-8 rounded-xl border border-fd-border bg-fd-card">
+    <div
+      role="tablist"
+      aria-labelledby="how-it-works"
+      class="tabs overflow-x-auto border-b border-fd-border"
+    >
+      {steps.map((step, index) => (
+        <button
+          type="button"
+          role="tab"
+          id={`step-tab-${index + 1}`}
+          aria-controls={`step-panel-${index + 1}`}
+          aria-selected={index === 0 ? "true" : "false"}
+          tabindex={index === 0 ? 0 : -1}
+          class="group min-w-fit flex-1 cursor-pointer border-b-2 border-transparent px-5 py-4 text-left transition-colors hover:bg-fd-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-fd-primary aria-selected:border-fd-primary md:min-w-0"
+        >
+          <span class="flex items-baseline gap-2 text-sm font-medium text-fd-muted-foreground group-aria-selected:text-fd-foreground md:text-base">
+            <span class="text-xs group-aria-selected:text-fd-primary">
+              {index + 1}
+            </span>
+            {step.tab}
+          </span>
+          <span class="mt-1 hidden text-sm text-fd-muted-foreground lg:block">
+            {step.hint}
+          </span>
+        </button>
+      ))}
+    </div>
+    <div class="panels">
+      {steps.map(({ tab: _tab, hint: _hint, ...row }, index) => (
+        <div
+          role="tabpanel"
+          id={`step-panel-${index + 1}`}
+          aria-labelledby={`step-tab-${index + 1}`}
+          data-inactive={index === 0 ? undefined : ""}
+          class="panel p-5 md:p-8"
+        >
+          <FeatureRow {...row} wideMedia />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Long code scrolls inside its panel, so one long config does not make every step tall. */
+  .panel :global(pre) {
+    max-height: 30rem;
+    overflow-y: auto;
+  }
+
+  .tabs {
+    display: none;
+  }
+
+  @media (scripting: enabled) {
+    .tabs {
+      display: flex;
+    }
+
+    .panel[data-inactive] {
+      display: none;
+    }
+
+    /* On a wide screen the panels share one cell, as tall as the tallest, so a change of tab does not
+       move the page. A hidden panel takes no focus and is not read out. */
+    @media (min-width: 768px) {
+      .panels {
+        display: grid;
+      }
+
+      .panel,
+      .panel[data-inactive] {
+        display: grid;
+        grid-area: 1 / 1;
+        align-items: center;
+        min-width: 0;
+      }
+
+      .panel[data-inactive] {
+        visibility: hidden;
+      }
+    }
+  }
+</style>
+
+<script>
+  import "@/lib/tabs/start-tabs"
+</script>
