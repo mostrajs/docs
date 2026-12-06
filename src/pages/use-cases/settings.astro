@@ -1,53 +1,108 @@
 ---
-import type { ComponentProps } from "astro/types"
 import moreSingletons from "@/assets/home/more-singletons.png"
 import chooseHomepagePoster from "@/assets/use-cases/choose-homepage-poster.png"
 import settingsSeo from "@/assets/use-cases/settings-seo.png"
-import FeatureRow from "@/components/features/feature-row.astro"
 import ProductPage from "@/components/product-page.astro"
-import BuiltFrom from "@/components/use-cases/built-from.astro"
+import HowItWorks, {
+  type HowItWorksStep,
+} from "@/components/use-cases/how-it-works.astro"
+import UseCaseHero from "@/components/use-cases/use-case-hero.astro"
 import { cmsDocsRoute } from "@/lib/shared"
 import { getUseCase } from "@/lib/use-cases/get-use-case"
 
 const useCase = getUseCase("settings")
 
 /**
- * The steps from the model to the storefront, with the demo store's code, trimmed from its
- * `cms/config.ts` and `lib/data/cms.ts`.
+ * The steps from the model to the storefront. The code is the demo store's, with fewer fields, and each
+ * config is one the CMS accepts.
  */
-const steps: ComponentProps<typeof FeatureRow>[] = [
+const steps: HowItWorksStep[] = [
   {
-    eyebrow: "Step 1",
-    title: "Model the settings as a singleton",
-    text: "A singleton is a collection with one document. The site settings name the homepage, through a relationship to a page, and hold the SEO every page falls back to.",
+    tab: "Model",
+    hint: "One document",
+    title: "Model the settings",
+    text: "The settings are a data model like any other. The homepage is a relation to a page, so it always names a page by its id, whatever its title or address.",
+    link: {
+      text: "See how models relate",
+      url: `${cmsDocsRoute}/relationships#model-relations`,
+    },
+    fileName: "src/modules/content/models/content-site-settings.ts",
+    code: `import { model } from "@medusajs/framework/utils"
+import { ContentPage } from "./content-page"
+
+export const ContentSiteSettings = model.define(
+  "content_site_settings",
+  {
+    id: model.id({ prefix: "cntsite" }).primaryKey(),
+    // Adds homepage_id. ContentPage holds the other side, homepage_of.
+    homepage: model
+      .belongsTo(() => ContentPage, { mappedBy: "homepage_of" })
+      .nullable(),
+    seo_title: model.text().nullable(),
+    // ...and the SEO description and share image
+    // Mostra writes these
+    status: model.enum(["draft", "published"]).default("draft"),
+    published_at: model.dateTime().nullable(),
+    created_by: model.text().nullable(),
+    updated_by: model.text().nullable(),
+  }
+)`,
+    lang: "ts",
+  },
+  {
+    tab: "Configure",
+    hint: "A singleton",
+    title: "Make it a singleton",
+    text: "A singleton is a collection with one document that cannot be deleted. Each section becomes a card in the Admin. The list of pages comes from an options hook of your own. A picker with no code of your own is coming.",
     link: {
       text: "See how singletons work",
       url: `${cmsDocsRoute}/collections#singletons`,
     },
-    code: `// src/cms/config.ts
-{
-  slug: "site_settings",
-  model: ContentSiteSettings,
-  singleton: true,
-  fields: {
-    homepage_id: {
-      type: "relationship",
-      relationTo: "page",
-      label: "Homepage",
-      // A hook of your own Admin code, registered with
-      // defineOptionsHook("pages", usePageOptions)
-      options: { hook: "pages" },
+    fileName: "src/cms/config.ts",
+    code: `import { defineConfig } from "@mostrajs/cms"
+import { CONTENT_MODULE } from "../modules/content"
+import { ContentSiteSettings } from "../modules/content/models/content-site-settings"
+
+export const cmsConfig = defineConfig({
+  module: CONTENT_MODULE,
+  collections: [
+    // ...and your pages, which the homepage is picked from
+    {
+      slug: "site_settings",
+      model: ContentSiteSettings,
+      singleton: true,
+      labels: { singular: "Site settings", plural: "Site settings" },
+      admin: {
+        sections: [
+          {
+            key: "homepage",
+            label: "Homepage",
+            fields: ["homepage_id"],
+          },
+          { key: "seo", label: "Default SEO", fields: ["seo_title"] },
+        ],
+      },
+      fields: {
+        homepage_id: {
+          type: "relationship",
+          relationTo: "page",
+          label: "Homepage",
+          // Your own hook, registered with defineOptionsHook
+          options: { hook: "pages" },
+        },
+        seo_title: { type: "text", label: "SEO title" },
+        // ...and the SEO description and share image
+      },
     },
-    seo_title: { type: "text", label: "SEO title" },
-    // ...the SEO description and the share image
-  },
-}`,
+  ],
+})`,
     lang: "ts",
   },
   {
-    eyebrow: "Step 2",
+    tab: "Homepage",
+    hint: "Pick a page",
     title: "Point at the homepage",
-    text: "The editor picks which page is the homepage, and a new homepage goes live without a deploy. The list of pages comes from an options hook you register in your Admin code. A picker with no code of your own is coming.",
+    text: "The editor picks which page is the homepage and saves. The change is live at once, with no draft to publish and no deploy.",
     link: {
       text: "See how relationships work",
       url: `${cmsDocsRoute}/relationships`,
@@ -57,30 +112,42 @@ const steps: ComponentProps<typeof FeatureRow>[] = [
       "The site settings in the Medusa Admin, with the homepage they point at and the store's default SEO",
   },
   {
-    eyebrow: "Step 3",
+    tab: "SEO",
+    hint: "A default for every page",
     title: "Set the default SEO",
-    text: "The default title, description, and share image apply to every page that sets none of its own.",
+    text: "The settings hold a title, a description, and a share image. Your storefront uses them for every page that sets none of its own.",
     link: {
-      text: "See how singletons work",
-      url: `${cmsDocsRoute}/collections#singletons`,
+      text: "See how singletons look in the Admin",
+      url: `${cmsDocsRoute}/collections#singletons-in-the-admin`,
     },
     image: settingsSeo,
     imageAlt:
       "The site settings in the Medusa Admin with their Default SEO card: the SEO title, the description, and the share image",
   },
   {
-    eyebrow: "Step 4",
+    tab: "Read",
+    hint: "From the Store API",
     title: "Your storefront reads them",
     text: "A singleton reads through its list route. The storefront takes the homepage's id from the settings, then reads the page.",
     link: { text: "See the Store API", url: `${cmsDocsRoute}/store-api` },
-    code: `const { documents } = await sdk.client.fetch<{ documents: CmsSiteSettings[] }>(
-  "/store/cms/site_settings",
-  { query: { limit: 1 } }
-)
+    fileName: "src/lib/get-homepage.ts",
+    code: `import { sdk } from "@/lib/sdk"
+import type { CmsPage, CmsSiteSettings } from "@/types/cms"
 
-const { document: homepage } = await sdk.client.fetch<{ document: CmsPage }>(
-  \`/store/cms/page/\${documents[0].homepage_id}\`
-)`,
+export const getHomepage = async () => {
+  const { documents } = await sdk.client.fetch<{
+    documents: CmsSiteSettings[]
+  }>("/store/cms/site_settings")
+  const homepageId = documents[0]?.homepage_id
+  if (!homepageId) {
+    return null
+  }
+
+  const { document } = await sdk.client.fetch<{
+    document: CmsPage
+  }>(\`/store/cms/page/\${homepageId}\`)
+  return document
+}`,
     lang: "ts",
   },
 ]
@@ -91,19 +158,14 @@ const { document: homepage } = await sdk.client.fetch<{ document: CmsPage }>(
   summary={useCase.summary}
   route={useCase.route}
   image={`/og/use-cases/${useCase.slug}.webp`}
-  headerVideo={{
-    src: "/videos/choose-homepage/choose-homepage-site-web.mp4",
-    poster: chooseHomepagePoster,
-    label:
-      "In the Medusa Admin, an editor opens the site settings, edits the homepage, picks About us in place of Home, and saves",
-  }}
 >
-  <section class="mx-auto w-full max-w-6xl px-6 py-14 md:py-20">
-    <div class="grid gap-20">
-      {steps.map((step, index) => (
-        <FeatureRow {...step} reversed={index % 2 === 1} />
-      ))}
-    </div>
-  </section>
-  <BuiltFrom slugs={["singletons", "relationships", "media", "read-content"]} />
+  <UseCaseHero
+    slot="header"
+    useCase={useCase}
+    video="/videos/choose-homepage/choose-homepage-site-web.mp4"
+    poster={chooseHomepagePoster}
+    videoLabel="In the Medusa Admin, an editor opens the site settings, edits the homepage, picks About us in place of Home, and saves"
+    builtFrom={["singletons", "relationships", "media", "read-content"]}
+  />
+  <HowItWorks steps={steps} />
 </ProductPage>

@@ -2,7 +2,7 @@
 import { features } from "@/lib/features/constants/features"
 import { featuresRoute } from "@/lib/shared"
 
-/** The props of a use case's "Built from" section. Astro types a component's props by this name. */
+/** The props of a use case's "Built from" list. Astro types a component's props by this name. */
 interface Props {
   /** The slugs of the features and capabilities the use case uses, as `features.ts` names them. */
   slugs: string[]
@@ -37,22 +37,18 @@ const items = Astro.props.slugs.map((slug) => ({
 }))
 ---
 
-<section class="border-t border-fd-border">
-  <div class="mx-auto w-full max-w-6xl px-6 py-14 md:py-16">
-    <h2 class="text-2xl font-semibold tracking-tight md:text-3xl">
-      Built from
-    </h2>
-    <ul class="mt-6 flex flex-wrap gap-2">
-      {items.map((item) => (
-        <li>
-          <a
-            href={`${featuresRoute}#${item.slug}`}
-            class="inline-block rounded-full border border-fd-border bg-fd-card px-4 py-2 text-sm font-medium transition-colors hover:border-fd-primary"
-          >
-            {item.title}
-          </a>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
+<div class="mt-10 md:mt-14">
+  <h2 class="text-sm font-medium text-fd-muted-foreground">Built from</h2>
+  <ul class="mt-3 flex flex-wrap gap-2">
+    {items.map((item) => (
+      <li>
+        <a
+          href={`${featuresRoute}#${item.slug}`}
+          class="inline-block rounded-full border border-fd-border bg-fd-background px-3.5 py-1.5 text-sm transition-colors hover:border-fd-primary"
+        >
+          {item.title}
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>

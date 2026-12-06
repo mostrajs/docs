@@ -1,0 +1,74 @@
+---
+import type { CodeLanguage } from "astro"
+import CodePanel from "@/components/code-panel.astro"
+import type { CodeExample } from "@/lib/use-cases/types/code-example"
+
+/** The props of a switch between examples of code. Astro types a component's props by this name. */
+type Props = {
+  examples: CodeExample[]
+  lang: CodeLanguage
+  /** What the examples are of, for screen readers. */
+  label: string
+}
+
+const { examples, lang, label } = Astro.props
+
+/** What the ids start with, from the label, as a page may hold several switches. */
+const idPrefix = label.toLowerCase().replace(/[^a-z0-9]+/g, "-")
+---
+
+<!-- One example at a time, picked by its name. Without JavaScript only the first one shows. -->
+<div class="min-w-0" data-tabs>
+  <div role="tablist" aria-label={label} class="names mb-4 flex-wrap gap-2">
+    {examples.map((example, index) => (
+      <button
+        type="button"
+        role="tab"
+        id={`${idPrefix}-tab-${index + 1}`}
+        aria-controls={`${idPrefix}-panel-${index + 1}`}
+        aria-selected={index === 0 ? "true" : "false"}
+        tabindex={index === 0 ? 0 : -1}
+        class="cursor-pointer rounded-full border border-fd-border bg-fd-background px-3 py-1 text-sm transition-colors hover:border-fd-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fd-primary aria-selected:border-fd-primary aria-selected:bg-fd-primary aria-selected:text-fd-primary-foreground"
+      >
+        {example.label}
+      </button>
+    ))}
+  </div>
+  {examples.map((example, index) => (
+    <div
+      role="tabpanel"
+      id={`${idPrefix}-panel-${index + 1}`}
+      aria-labelledby={`${idPrefix}-tab-${index + 1}`}
+      data-inactive={index === 0 ? undefined : ""}
+      class="example"
+    >
+      <CodePanel code={example.code} lang={lang} />
+    </div>
+  ))}
+</div>
+
+<style>
+  .names {
+    display: none;
+  }
+
+  @media (scripting: enabled) {
+    .names {
+      display: flex;
+    }
+  }
+
+  .example[data-inactive] {
+    display: none;
+  }
+
+  /* Every example takes the same height and scrolls inside it, so a change of example moves nothing. */
+  .example :global(pre) {
+    height: 26rem;
+    overflow-y: auto;
+  }
+</style>
+
+<script>
+  import "@/lib/tabs/start-tabs"
+</script>
