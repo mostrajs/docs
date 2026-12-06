@@ -8,7 +8,7 @@ import ProductPage from "@/components/product-page.astro"
 import HowItWorks, {
   type HowItWorksStep,
 } from "@/components/use-cases/how-it-works.astro"
-import PageExamples from "@/components/use-cases/page-examples.astro"
+import ExampleCards from "@/components/use-cases/example-cards.astro"
 import UseCaseHero from "@/components/use-cases/use-case-hero.astro"
 import { cmsDocsRoute } from "@/lib/shared"
 import { BLOCK_EXAMPLES } from "@/lib/use-cases/constants/block-examples"
@@ -272,7 +272,7 @@ export default async function Page({ params }: PageProps) {
       "read-content",
     ]}
   />
-  <PageExamples />
+  <ExampleCards />
   <section class="border-y border-fd-border bg-brand-surface">
     <div class="mx-auto w-full max-w-6xl px-6 py-14 md:py-20">
       <FeatureRow {...productsBlock} />
