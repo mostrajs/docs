@@ -7,6 +7,9 @@ dist/
 content/docs/cms/**/*.mdx
 public/docs-assets/
 
+# The media-generator project for Mostra's screenshots, clips, and videos, kept out of the repository
+/media-generator/
+
 # Dependencies
 node_modules/
 
