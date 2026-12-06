@@ -1,7 +1,7 @@
 /**
- * Copies the CMS documentation from mostrajs/cms into content/docs/cms as MDX pages.
+ * Copies the CMS documentation from mostrajs/mostra into content/docs/cms as MDX pages.
  *
- * The plugin's docs/ stays the one source of the text, written as GitHub Markdown. This
+ * The plugin's docs/, in packages/cms of the monorepo, stays the one source of the text, written as GitHub Markdown. This
  * script turns each file into a page - the H1 becomes the title, the first sentence the description, a
  * folder of docs/ a folder of the sidebar - and carries what GitHub renders over to the site:
  * - relative links become site routes, or GitHub pages for files that are not docs pages;
@@ -13,9 +13,13 @@
  * the site does not render, or when two files become one route.
  *
  * Source, by precedence:
- * - CMS_DOCS_DIR: a local checkout of mostrajs/cms, to preview unreleased docs;
+ * - CMS_DOCS_DIR: the root of a local checkout of mostrajs/mostra, to preview unreleased docs;
  * - CMS_DOCS_REF: a branch or tag to clone;
- * - otherwise the latest release tag, v<major>.<minor>.<patch>.
+ * - otherwise the latest release tag, @mostrajs/cms@<major>.<minor>.<patch>, or before the first one,
+ *   v<major>.<minor>.<patch>.
+ *
+ * A checkout with packages/cms/docs is the monorepo. One without it is a release from before the
+ * monorepo, mostrajs/cms, whose docs/ sat at the root.
  *
  * Usage: node scripts/sync-docs.ts
  */
@@ -34,11 +38,15 @@ import { tmpdir } from "node:os"
 import path from "node:path"
 import { promisify } from "node:util"
 
-const REPOSITORY_URL = "https://github.com/mostrajs/cms"
+const REPOSITORY_URL = "https://github.com/mostrajs/mostra"
+// The CMS's folder in the monorepo, whose docs/ the pages come from.
+const PACKAGE_DIR = "packages/cms"
 const EDIT_BRANCH = "develop"
 const DOCS_ROUTE = "/docs/cms"
 const ASSETS_ROUTE = "/docs-assets/cms"
-const RELEASE_TAG_PATTERN = /^v(\d+)\.(\d+)\.(\d+)$/
+const RELEASE_TAG_PATTERN = /^@mostrajs\/cms@(\d+)\.(\d+)\.(\d+)$/
+// The CMS's releases from before the monorepo, v0.1.0 to v0.2.2, read until the first tag above exists.
+const LEGACY_RELEASE_TAG_PATTERN = /^v(\d+)\.(\d+)\.(\d+)$/
 const GIT_TIMEOUT_MS = 60_000
 const GIT_MAX_ATTEMPTS = 3
 const GIT_RETRY_DELAY_MS = 2_000
@@ -128,9 +136,20 @@ const ASSETS_DIR = path.join(ROOT_DIR, "public/docs-assets/cms")
 
 const runFile = promisify(execFile)
 
+/** Where the docs come from. */
+type DocsSource = {
+  /** The root of the checkout. */
+  dir: string
+  /** The branch or tag the files came from, which links to GitHub point at. */
+  ref: string
+  /** The CMS's folder in the checkout: `packages/cms`, or empty for a release from before the monorepo. */
+  packageDir: string
+  cleanup: () => Promise<void>
+}
+
 /** One file of the source repository that becomes a page. */
 type SourcePage = {
-  /** The path in the source repository, such as `docs/guides/caching.md`. */
+  /** The path in the source repository, such as `packages/cms/docs/guides/caching.md`. */
   sourcePath: string
   /** The page's file under content/docs/cms without its extension, such as `guides/caching`. */
   pagePath: string
@@ -216,30 +235,17 @@ async function fetchGitOutput(args: string[]): Promise<string> {
 }
 
 /**
- * Reads the release tags of the source repository and returns the highest version.
+ * Finds the highest version among the tags that match a pattern.
  *
- * @returns The latest release tag, such as `v0.1.0`.
+ * @param tags - The repository's tag names.
+ * @param pattern - A pattern whose three groups are the major, minor and patch version.
+ * @returns The tag of the highest version, or undefined when no tag matches.
  */
-async function fetchLatestReleaseTag(): Promise<string> {
-  const output = await fetchGitOutput([
-    "ls-remote",
-    "--tags",
-    "--refs",
-    `${REPOSITORY_URL}.git`,
-  ])
-  const releases = output
-    .split("\n")
-    .map((line) => line.split("refs/tags/")[1]?.trim())
-    .flatMap((tag) => {
-      const version = tag?.match(RELEASE_TAG_PATTERN)
-      return version ? [{ tag: tag!, parts: version.slice(1).map(Number) }] : []
-    })
-
-  if (releases.length === 0) {
-    throw new Error(
-      `${REPOSITORY_URL} has no release tag matching v<major>.<minor>.<patch>`
-    )
-  }
+function findHighestTag(tags: string[], pattern: RegExp): string | undefined {
+  const releases = tags.flatMap((tag) => {
+    const version = tag.match(pattern)
+    return version ? [{ tag, parts: version.slice(1).map(Number) }] : []
+  })
 
   releases.sort((left, right) => {
     const index = left.parts.findIndex(
@@ -248,24 +254,68 @@ async function fetchLatestReleaseTag(): Promise<string> {
     return index === -1 ? 0 : left.parts[index] - right.parts[index]
   })
 
-  return releases.at(-1)!.tag
+  return releases.at(-1)?.tag
+}
+
+/**
+ * Reads the release tags of the source repository and returns the highest version of the CMS, or of
+ * its releases from before the monorepo while it has none of its own.
+ *
+ * @returns The latest release tag, such as `@mostrajs/cms@0.2.3` or `v0.2.2`.
+ */
+async function fetchLatestReleaseTag(): Promise<string> {
+  const output = await fetchGitOutput([
+    "ls-remote",
+    "--tags",
+    "--refs",
+    `${REPOSITORY_URL}.git`,
+  ])
+  const tags = output
+    .split("\n")
+    .flatMap((line) => line.split("refs/tags/")[1]?.trim() ?? [])
+  const tag =
+    findHighestTag(tags, RELEASE_TAG_PATTERN) ??
+    findHighestTag(tags, LEGACY_RELEASE_TAG_PATTERN)
+
+  if (!tag) {
+    throw new Error(
+      `${REPOSITORY_URL} has no release tag matching @mostrajs/cms@<major>.<minor>.<patch> or v<major>.<minor>.<patch>`
+    )
+  }
+
+  return tag
+}
+
+/**
+ * Finds the CMS's folder in a checkout: the monorepo's package, or the root of a release from before
+ * the monorepo.
+ *
+ * @param dir - The root of the checkout.
+ * @returns `packages/cms` when it holds docs/, otherwise empty.
+ */
+async function findPackageDir(dir: string): Promise<string> {
+  try {
+    await stat(path.join(dir, PACKAGE_DIR, "docs"))
+    return PACKAGE_DIR
+  } catch {
+    return ""
+  }
 }
 
 /**
  * Finds the source of the docs, cloning the repository when no local checkout is given.
  *
- * @returns The source directory, the ref its links point at, and a cleanup for a temporary clone.
+ * @returns The source directory, the ref its links point at, the CMS's folder in it, and a cleanup for
+ * a temporary clone.
  */
-async function fetchSourceDir(): Promise<{
-  dir: string
-  ref: string
-  cleanup: () => Promise<void>
-}> {
+async function fetchSourceDir(): Promise<DocsSource> {
   const localDir = process.env.CMS_DOCS_DIR
   if (localDir) {
+    const dir = path.resolve(localDir)
     return {
-      dir: path.resolve(localDir),
+      dir,
       ref: EDIT_BRANCH,
+      packageDir: await findPackageDir(dir),
       cleanup: async () => {},
     }
   }
@@ -283,18 +333,23 @@ async function fetchSourceDir(): Promise<{
     dir,
   ])
 
-  return { dir, ref, cleanup: () => rm(dir, { recursive: true, force: true }) }
+  return {
+    dir,
+    ref,
+    packageDir: await findPackageDir(dir),
+    cleanup: () => rm(dir, { recursive: true, force: true }),
+  }
 }
 
 /**
- * Reads every Markdown file of docs/, its subfolders included, from the source directory. The README
- * is the package's page on npm and GitHub, and docs/index.md is the docs' own first page.
+ * Reads every Markdown file of the CMS's docs/, its subfolders included. The README is the package's
+ * page on npm and GitHub, and docs/index.md is the docs' own first page.
  *
- * @param sourceDir - The root of a mostrajs/cms checkout.
- * @returns The pages.
+ * @param source - Where the docs come from.
+ * @returns The pages, each with its path from the repository's root.
  */
-async function fetchSourcePages(sourceDir: string): Promise<SourcePage[]> {
-  const docsDir = path.join(sourceDir, "docs")
+async function fetchSourcePages(source: DocsSource): Promise<SourcePage[]> {
+  const docsDir = path.join(source.dir, source.packageDir, "docs")
   const docFiles = (await readdir(docsDir, { recursive: true }))
     .map((filePath) => filePath.split(path.sep).join("/"))
     .filter((filePath) => filePath.endsWith(".md"))
@@ -302,7 +357,7 @@ async function fetchSourcePages(sourceDir: string): Promise<SourcePage[]> {
 
   return Promise.all(
     docFiles.map(async (filePath) => ({
-      sourcePath: `docs/${filePath}`,
+      sourcePath: path.posix.join(source.packageDir, "docs", filePath),
       pagePath: filePath.replace(/\.md$/, ""),
       markdown: await readFile(path.join(docsDir, filePath), "utf8"),
     }))
@@ -685,6 +740,18 @@ function isMediaPath(targetPath: string): boolean {
 }
 
 /**
+ * Turns the repository path of an image or a video into its path under the site's assets, from the
+ * CMS's folder, so a file keeps its URL whether the package sits at the root or in packages/cms.
+ *
+ * @param targetPath - A media file's path in the source repository.
+ * @param packageDir - The CMS's folder in the checkout.
+ * @returns The path under public/docs-assets/cms and its route.
+ */
+function formatAssetPath(targetPath: string, packageDir: string): string {
+  return packageDir ? path.posix.relative(packageDir, targetPath) : targetPath
+}
+
+/**
  * Lists the links of a page that stay in the repository, resolved against it.
  *
  * @param page - The source page.
@@ -717,7 +784,7 @@ function listMediaPaths(pages: SourcePage[]): string[] {
 /**
  * Finds which of the files the pages link to exist in the source directory.
  *
- * @param sourceDir - The root of a mostrajs/cms checkout.
+ * @param sourceDir - The root of a mostrajs/mostra checkout.
  * @param pages - Every page of the run.
  * @returns The repository paths that exist; a path outside the repository never does.
  */
@@ -848,26 +915,30 @@ function findRouteCollisions(pages: SourcePage[]): string[] {
  * @param href - The link's target as written in the source.
  * @param page - The page holding the link.
  * @param pageIndex - Every page by its source path.
- * @param sourceRef - The branch or tag the files came from.
+ * @param source - Where the docs come from: the ref links to GitHub point at, and the CMS's folder.
  * @returns The target for the site.
  */
 function prepareHref(
   href: string,
   page: SourcePage,
   pageIndex: PageIndex,
-  sourceRef: string
+  source: DocsSource
 ): string {
   if (isAbsoluteHref(href)) return href
 
   const { targetPath, anchor, hasFile } = splitHref(href, page)
   if (!hasFile) return href
-  if (isMediaPath(targetPath)) return encodeURI(`${ASSETS_ROUTE}/${targetPath}`)
+  if (isMediaPath(targetPath)) {
+    return encodeURI(
+      `${ASSETS_ROUTE}/${formatAssetPath(targetPath, source.packageDir)}`
+    )
+  }
 
   const suffix = anchor ? `#${anchor}` : ""
   const target = pageIndex.get(targetPath)
   return target
     ? `${target.route}${suffix}`
-    : `${REPOSITORY_URL}/blob/${sourceRef}/${encodeURI(targetPath)}${suffix}`
+    : `${REPOSITORY_URL}/blob/${source.ref}/${encodeURI(targetPath)}${suffix}`
 }
 
 /**
@@ -1040,18 +1111,18 @@ function findDescription(lines: MarkdownLine[]): string | undefined {
  *
  * @param page - The source page.
  * @param pageIndex - Every page by its source path.
- * @param sourceRef - The branch or tag the files came from.
+ * @param source - Where the docs come from.
  * @returns The content of the MDX file.
  */
 function preparePageFile(
   page: SourcePage,
   pageIndex: PageIndex,
-  sourceRef: string
+  source: DocsSource
 ): string {
   const { heading, lines } = splitTitle(page)
   const description = findDescription(lines)
   const body = prepareBody(lines, (href) =>
-    prepareHref(href, page, pageIndex, sourceRef)
+    prepareHref(href, page, pageIndex, source)
   )
 
   const frontMatter = [
@@ -1097,7 +1168,7 @@ async function main(): Promise<void> {
   const source = await fetchSourceDir()
 
   try {
-    const pages = await fetchSourcePages(source.dir)
+    const pages = await fetchSourcePages(source)
     const pageIndex = buildPageIndex(pages)
     const existingPaths = await fetchExistingPaths(source.dir, pages)
     const problems = [
@@ -1123,13 +1194,16 @@ async function main(): Promise<void> {
     for (const page of pages) {
       const outputPath = path.join(OUTPUT_DIR, `${page.pagePath}.mdx`)
       await mkdir(path.dirname(outputPath), { recursive: true })
-      await writeFile(outputPath, preparePageFile(page, pageIndex, source.ref))
+      await writeFile(outputPath, preparePageFile(page, pageIndex, source))
     }
 
     const mediaPaths = listMediaPaths(pages)
     await rm(ASSETS_DIR, { recursive: true, force: true })
     for (const mediaPath of mediaPaths) {
-      const outputPath = path.join(ASSETS_DIR, mediaPath)
+      const outputPath = path.join(
+        ASSETS_DIR,
+        formatAssetPath(mediaPath, source.packageDir)
+      )
       await mkdir(path.dirname(outputPath), { recursive: true })
       await copyFile(path.join(source.dir, mediaPath), outputPath)
     }
