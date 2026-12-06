@@ -288,7 +288,7 @@ export const features: Feature[] = [
         slug: "medusa-fields",
         title:
           "Ready-made fields for Medusa's data, such as products and categories",
-        status: "coming-soon",
+        status: "available",
       },
     ],
   },
