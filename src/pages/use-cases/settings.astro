@@ -1,16 +1,130 @@
 ---
+import type { ComponentProps } from "astro/types"
 import moreSingletons from "@/assets/home/more-singletons.png"
 import chooseHomepagePoster from "@/assets/use-cases/choose-homepage-poster.png"
 import settingsSeo from "@/assets/use-cases/settings-seo.png"
+import FeatureRow from "@/components/features/feature-row.astro"
+import ScreenshotCardGrid from "@/components/features/screenshot-card-grid.astro"
 import ProductPage from "@/components/product-page.astro"
+import ExampleCards, {
+  type ExampleCard,
+} from "@/components/use-cases/example-cards.astro"
 import HowItWorks, {
   type HowItWorksStep,
 } from "@/components/use-cases/how-it-works.astro"
 import UseCaseHero from "@/components/use-cases/use-case-hero.astro"
 import { cmsDocsRoute } from "@/lib/shared"
 import { getUseCase } from "@/lib/use-cases/get-use-case"
+import { listUseCaseCards } from "@/lib/use-cases/list-use-case-cards"
 
 const useCase = getUseCase("settings")
+
+/** The demo store's two singletons, with what they hold. */
+const settingsExamples: ExampleCard[] = [
+  {
+    title: "Site settings",
+    text: "The homepage, and the SEO the store falls back to",
+    items: [
+      { label: "Homepage", value: "Home" },
+      {
+        label: "SEO title",
+        value: "Amazing Coffee: coffee and tea, roasted to order",
+      },
+      {
+        label: "SEO description",
+        value:
+          "A small roastery selling single origins, espresso blends, loose-leaf teas and brewing gear.",
+      },
+    ],
+  },
+  {
+    title: "Product page settings",
+    text: "What every product page shows alike",
+    items: [
+      {
+        label: "Shipping",
+        value:
+          "Shipping costs 10 EUR per order. We ship within one working day, and delivery takes 2 to 3 working days.",
+      },
+      {
+        label: "Returns",
+        value:
+          "You can return an order within 30 days: coffee and tea while the bag or tin is sealed, brewing gear unused and in its box. You pay for the return shipping.",
+      },
+    ],
+  },
+]
+
+/** The demo store's second singleton, its model and its config. */
+const productSettings: ComponentProps<typeof FeatureRow> = {
+  title: "One text for every product",
+  text: "Shipping and returns are the same for the whole store, so the text lives in settings of its own. An editor changes it once, and your storefront shows it on every product page.",
+  link: {
+    text: "See how to show rich text",
+    url: `${cmsDocsRoute}/rich-text/rendering`,
+  },
+  examples: [
+    {
+      label: "Config",
+      code: `// src/cms/config.ts
+import { defineConfig } from "@mostrajs/cms"
+import { CONTENT_MODULE } from "../modules/content"
+import { ContentProductSettings } from "../modules/content/models/content-product-settings"
+
+export const cmsConfig = defineConfig({
+  module: CONTENT_MODULE,
+  collections: [
+    {
+      slug: "product_settings",
+      model: ContentProductSettings,
+      singleton: true,
+      labels: {
+        singular: "Product page settings",
+        plural: "Product page settings",
+      },
+      admin: {
+        sections: [
+          {
+            key: "shipping_returns",
+            label: "Shipping and returns",
+            fields: ["shipping_returns"],
+          },
+        ],
+      },
+      fields: {
+        shipping_returns: {
+          type: "richtext",
+          label: "Shipping and returns",
+        },
+      },
+    },
+    // ...and the site settings
+  ],
+})`,
+    },
+    {
+      label: "Model",
+      code: `// src/modules/content/models/content-product-settings.ts
+import { model } from "@medusajs/framework/utils"
+
+export const ContentProductSettings = model.define(
+  "content_product_settings",
+  {
+    id: model.id({ prefix: "cntprset" }).primaryKey(),
+    // Rich text is kept as JSON in a text column
+    shipping_returns: model.text().nullable(),
+    // Mostra writes these
+    status: model.enum(["draft", "published"]).default("draft"),
+    published_at: model.dateTime().nullable(),
+    created_by: model.text().nullable(),
+    updated_by: model.text().nullable(),
+  }
+)`,
+    },
+  ],
+  examplesLabel: "Files of the product page settings",
+  lang: "ts",
+}
 
 /**
  * The steps from the model to the storefront. The code is the demo store's, with fewer fields, and each
@@ -53,13 +167,16 @@ export const ContentSiteSettings = model.define(
     tab: "Configure",
     hint: "A singleton",
     title: "Make it a singleton",
-    text: "A singleton is a collection with one document that cannot be deleted. Each section becomes a card in the Admin. The list of pages comes from an options hook of your own. A picker with no code of your own is coming.",
+    text: "A singleton is a collection with one document that cannot be deleted. Each section becomes a card in the Admin. Mostra has built-in hooks for products and categories. The list of your pages comes from a short hook of your own, until a built-in picker arrives.",
     link: {
       text: "See how singletons work",
       url: `${cmsDocsRoute}/collections#singletons`,
     },
-    fileName: "src/cms/config.ts",
-    code: `import { defineConfig } from "@mostrajs/cms"
+    examples: [
+      {
+        label: "Config",
+        code: `// src/cms/config.ts
+import { defineConfig } from "@mostrajs/cms"
 import { CONTENT_MODULE } from "../modules/content"
 import { ContentSiteSettings } from "../modules/content/models/content-site-settings"
 
@@ -87,7 +204,7 @@ export const cmsConfig = defineConfig({
           type: "relationship",
           relationTo: "page",
           label: "Homepage",
-          // Your own hook, registered with defineOptionsHook
+          // Your own hook, in the next example
           options: { hook: "pages" },
         },
         seo_title: { type: "text", label: "SEO title" },
@@ -96,6 +213,51 @@ export const cmsConfig = defineConfig({
     },
   ],
 })`,
+      },
+      {
+        label: "Pages hook",
+        code: `// src/admin/cms/use-page-options.ts
+import type { OptionsHookResult } from "@mostrajs/cms/admin-extensions"
+import { useQuery } from "@tanstack/react-query"
+import { sdk } from "../lib/client"
+
+type PagesResponse = {
+  documents: { id: string; title: string | null }[]
+}
+
+export const usePageOptions = (): OptionsHookResult => {
+  const { data, isPending, isError } = useQuery({
+    queryKey: ["cms-options", "pages"],
+    queryFn: () =>
+      sdk.client.fetch<PagesResponse>(
+        "/admin/cms/collections/page/documents",
+        { query: { limit: 100, status: "published" } }
+      ),
+  })
+
+  return {
+    options: (data?.documents ?? []).map((page) => ({
+      value: page.id,
+      label: page.title ?? page.id,
+    })),
+    isPending,
+    isError,
+  }
+}
+
+// src/admin/cms/cms-extensions.ts
+import { defineOptionsHook } from "@mostrajs/cms/admin-extensions"
+import { usePageOptions } from "./use-page-options"
+
+// The name the config uses
+defineOptionsHook("pages", usePageOptions)
+
+// src/admin/cell-renderers.tsx
+// Medusa runs this file when the Admin starts
+import "./cms/cms-extensions"`,
+      },
+    ],
+    examplesLabel: "Config and hook",
     lang: "ts",
   },
   {
@@ -167,5 +329,19 @@ export const getHomepage = async () => {
     videoLabel="In the Medusa Admin, an editor opens the site settings, edits the homepage, picks About us in place of Home, and saves"
     builtFrom={["singletons", "relationships", "media", "read-content"]}
   />
+  <ExampleCards
+    heading="Set once, used across the store"
+    text="Some content belongs to the whole store, not to one page. These are the settings of an example coffee store."
+    cards={settingsExamples}
+  />
+  <section class="border-y border-fd-border bg-brand-surface">
+    <div class="mx-auto w-full max-w-6xl px-6 py-14 md:py-20">
+      <FeatureRow {...productSettings} />
+    </div>
+  </section>
   <HowItWorks steps={steps} />
+  <ScreenshotCardGrid
+    heading="More to build with Mostra"
+    cards={listUseCaseCards(useCase.slug)}
+  />
 </ProductPage>

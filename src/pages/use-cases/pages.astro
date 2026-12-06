@@ -5,10 +5,12 @@ import pagesHeader from "@/assets/use-cases/pages-header.png"
 import FeatureRow from "@/components/features/feature-row.astro"
 import ScreenshotCardGrid from "@/components/features/screenshot-card-grid.astro"
 import ProductPage from "@/components/product-page.astro"
+import ExampleCards, {
+  type ExampleCard,
+} from "@/components/use-cases/example-cards.astro"
 import HowItWorks, {
   type HowItWorksStep,
 } from "@/components/use-cases/how-it-works.astro"
-import ExampleCards from "@/components/use-cases/example-cards.astro"
 import UseCaseHero from "@/components/use-cases/use-case-hero.astro"
 import { cmsDocsRoute } from "@/lib/shared"
 import { BLOCK_EXAMPLES } from "@/lib/use-cases/constants/block-examples"
@@ -16,6 +18,37 @@ import { getUseCase } from "@/lib/use-cases/get-use-case"
 import { listUseCaseCards } from "@/lib/use-cases/list-use-case-cards"
 
 const useCase = getUseCase("pages")
+
+/**
+ * Two pages of the demo store and their blocks, as the Admin lists them: each block's type and title. The
+ * titles are the ones `build-pages.ts` of medusa-backend-demo seeds.
+ */
+const pageExamples: ExampleCard[] = [
+  {
+    title: "A homepage",
+    text: "Shows what the store sells, in the order editors choose",
+    ordered: true,
+    items: [
+      { label: "Hero", value: "Coffee and tea, roasted to order" },
+      { label: "Category tiles", value: "Shop by category" },
+      { label: "Featured products", value: "This week's favourites" },
+      { label: "Featured products", value: "From the tea garden" },
+      { label: "Image with text", value: "Roasted in small batches" },
+      { label: "Cards", value: "New to brewing at home?" },
+    ],
+  },
+  {
+    title: "A text page",
+    text: "Explains something in words and images, such as how to brew coffee",
+    ordered: true,
+    items: [
+      { label: "Text", value: "Start with the basics" },
+      { label: "Image with text", value: "Espresso" },
+      { label: "Image with text", value: "Pour-over" },
+      { label: "Image with text", value: "Loose-leaf tea" },
+    ],
+  },
+]
 
 /** A block that reads the store's own data, trimmed from the demo store's `cms/config.ts`. */
 const productsBlock: ComponentProps<typeof FeatureRow> = {
@@ -272,7 +305,11 @@ export default async function Page({ params }: PageProps) {
       "read-content",
     ]}
   />
-  <ExampleCards />
+  <ExampleCards
+    heading="One set of blocks, different pages"
+    text="Each block is defined once, and editors use it on any page. These are two pages of an example coffee store, block by block."
+    cards={pageExamples}
+  />
   <section class="border-y border-fd-border bg-brand-surface">
     <div class="mx-auto w-full max-w-6xl px-6 py-14 md:py-20">
       <FeatureRow {...productsBlock} />

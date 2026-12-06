@@ -1,15 +1,172 @@
 ---
+import type { ComponentProps } from "astro/types"
 import customizationTabs from "@/assets/features/customization-tabs.png"
 import productPagesHeader from "@/assets/use-cases/product-pages-header.png"
+import FeatureRow from "@/components/features/feature-row.astro"
+import ScreenshotCardGrid from "@/components/features/screenshot-card-grid.astro"
 import ProductPage from "@/components/product-page.astro"
+import ExampleCards, {
+  type ExampleCard,
+} from "@/components/use-cases/example-cards.astro"
 import HowItWorks, {
   type HowItWorksStep,
 } from "@/components/use-cases/how-it-works.astro"
 import UseCaseHero from "@/components/use-cases/use-case-hero.astro"
 import { cmsDocsRoute } from "@/lib/shared"
 import { getUseCase } from "@/lib/use-cases/get-use-case"
+import { listUseCaseCards } from "@/lib/use-cases/list-use-case-cards"
 
 const useCase = getUseCase("product-pages")
+
+/** One coffee of the demo store, Peru Evening Natural: what Medusa keeps of it, and what its page adds. */
+const productExample: ExampleCard[] = [
+  {
+    title: "In Medusa",
+    text: "What the store sells, under Products",
+    items: [
+      { label: "Title", value: "Peru Evening Natural" },
+      { label: "Category", value: "Filter" },
+      { label: "Variants", value: "250 g and 1 kg" },
+      { label: "Prices", value: "€10.90 and €36.90" },
+    ],
+  },
+  {
+    title: "On its product page",
+    text: "What shoppers read about it, under Content",
+    items: [
+      {
+        label: "Specification",
+        value: "Cusco, 1900 m, natural, Typica and Gesha",
+      },
+      { label: "Brewing", value: "94 °C, 2:30 to 3:30 min, 15 g per 250 ml" },
+      { label: "Blocks", value: "From the farm, How to brew it, More filter" },
+      { label: "SEO title", value: "Peru Evening Natural | Amazing Coffee" },
+    ],
+  },
+]
+
+/** The blocks of a product page, trimmed from the demo store's models and `cms/config.ts`. */
+const productBlocks: ComponentProps<typeof FeatureRow> = {
+  title: "Blocks under the product",
+  text: "A product page takes the same blocks as your other pages. One coffee can tell the story of its farm, and another can show only how to brew it. Your storefront shows them under the product, in the order editors choose.",
+  link: {
+    text: "See how to add blocks to another collection",
+    url: `${cmsDocsRoute}/blocks#areas-on-a-second-collection`,
+  },
+  examples: [
+    {
+      label: "Config",
+      code: `// src/cms/config.ts
+import { defineConfig, FileMediaProvider } from "@mostrajs/cms"
+import { CONTENT_MODULE } from "../modules/content"
+import { ContentProductPage } from "../modules/content/models/content-product-page"
+import { imageTextBlock } from "./blocks/image-text"
+import { textBlock } from "./blocks/text"
+
+export const cmsConfig = defineConfig({
+  module: CONTENT_MODULE,
+  blocks: [textBlock, imageTextBlock],
+  media: { provider: { resolve: FileMediaProvider } },
+  collections: [
+    {
+      slug: "product_page",
+      model: ContentProductPage,
+      drafts: true,
+      labels: {
+        singular: "Product page",
+        plural: "Product pages",
+      },
+      admin: {
+        sections: [
+          { key: "product", label: "Product", fields: ["product_id"] },
+          {
+            key: "content",
+            label: "Content",
+            fields: [],
+            areas: ["sections"],
+          },
+        ],
+      },
+      fields: {
+        product_id: {
+          type: "combobox",
+          label: "Product",
+          options: { hook: "mostra:products" },
+        },
+        // ...and the specification, brewing, and SEO fields
+      },
+      areas: {
+        sections: {
+          label: "Blocks",
+          blocks: ["text", "image_text"],
+        },
+      },
+    },
+    // ...and your pages
+  ],
+})`,
+    },
+    {
+      label: "Product page",
+      code: `// src/modules/content/models/content-product-page.ts
+import { model } from "@medusajs/framework/utils"
+import { ContentArea } from "./content-area"
+
+export const ContentProductPage = model
+  .define("content_product_page", {
+    id: model.id({ prefix: "cntprod" }).primaryKey(),
+    product_id: model.text().nullable(),
+    // ...and the specification, brewing, and SEO columns
+    areas: model.hasMany(() => ContentArea, {
+      mappedBy: "product_page",
+    }),
+    // Mostra writes these
+    status: model.enum(["draft", "published"]).default("draft"),
+    published_at: model.dateTime().nullable(),
+    created_by: model.text().nullable(),
+    updated_by: model.text().nullable(),
+  })
+  .cascades({ delete: ["areas"] })`,
+    },
+    {
+      label: "Area",
+      code: `// src/modules/content/models/content-area.ts
+import { model } from "@medusajs/framework/utils"
+import { ContentBlockImageText } from "./content-block-image-text"
+import { ContentBlockText } from "./content-block-text"
+import { ContentPage } from "./content-page"
+import { ContentProductPage } from "./content-product-page"
+
+export const ContentArea = model
+  .define("content_area", {
+    id: model.id({ prefix: "cntarea" }).primaryKey(),
+    name: model.text(),
+    parent_id: model.text().nullable(),
+    // An area belongs to a page or to a product page
+    page: model
+      .belongsTo(() => ContentPage, { mappedBy: "areas" })
+      .nullable(),
+    product_page: model
+      .belongsTo(() => ContentProductPage, { mappedBy: "areas" })
+      .nullable(),
+    texts: model.hasMany(() => ContentBlockText, { mappedBy: "area" }),
+    image_texts: model.hasMany(() => ContentBlockImageText, {
+      mappedBy: "area",
+    }),
+  })
+  .cascades({ delete: ["texts", "image_texts"] })
+  .checks([
+    {
+      name: "CHK_content_area_owner",
+      expression: "num_nonnulls(page_id, product_page_id) = 1",
+    },
+  ])
+// ...and the unique indexes`,
+    },
+  ],
+  examplesLabel: "Files of the blocks",
+  lang: "ts",
+}
 
 /**
  * The steps from the model to the storefront. The code is the demo store's, with fewer fields, and each
@@ -191,6 +348,16 @@ export const getProductPage = async (productId: string) => {
       "read-content",
     ]}
   />
+  <ExampleCards
+    heading="The product stays in Medusa"
+    text="Prices, variants, and categories stay where they are. The page adds what you want to say about the product. This is one coffee of an example store."
+    cards={productExample}
+  />
+  <section class="border-y border-fd-border bg-brand-surface">
+    <div class="mx-auto w-full max-w-6xl px-6 py-14 md:py-20">
+      <FeatureRow {...productBlocks} />
+    </div>
+  </section>
   <HowItWorks steps={steps} />
   <section class="border-t border-fd-border">
     <div class="mx-auto w-full max-w-6xl px-6 py-12">
@@ -203,4 +370,8 @@ export const getProductPage = async (productId: string) => {
       </p>
     </div>
   </section>
+  <ScreenshotCardGrid
+    heading="More to build with Mostra"
+    cards={listUseCaseCards(useCase.slug)}
+  />
 </ProductPage>
