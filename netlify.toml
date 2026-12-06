@@ -1,6 +1,6 @@
 # Netlify builds and publishes the site from develop, the production branch. Deploy previews are turned
 # off in the Netlify settings.
-# The build syncs the CMS docs from the latest release of mostrajs/cms first (scripts/sync-docs.ts).
+# The build syncs the CMS docs from the latest release of mostrajs/mostra first (scripts/sync-docs.ts).
 
 [build]
   command = "yarn build"
