@@ -102,6 +102,7 @@ const steps: HowItWorksStep[] = [
         label: "Page",
         code: `// src/modules/content/models/content-page.ts
 import { model } from "@medusajs/framework/utils"
+import { collectionColumns } from "@mostrajs/cms"
 import { ContentArea } from "./content-area"
 
 export const ContentPage = model
@@ -110,21 +111,19 @@ export const ContentPage = model
     title: model.text().nullable(),
     slug: model.text().nullable(),
     // ...and the SEO columns
-    areas: model.hasMany(() => ContentArea, {
+    mostra_areas: model.hasMany(() => ContentArea, {
       mappedBy: "page",
     }),
-    // Mostra writes these
-    status: model.enum(["draft", "published"]).default("draft"),
-    published_at: model.dateTime().nullable(),
-    created_by: model.text().nullable(),
-    updated_by: model.text().nullable(),
+    // The columns that Mostra writes
+    ...collectionColumns(),
   })
-  .cascades({ delete: ["areas"] })`,
+  .cascades({ delete: ["mostra_areas"] })`,
       },
       {
         label: "Area",
         code: `// src/modules/content/models/content-area.ts
 import { model } from "@medusajs/framework/utils"
+import { areaColumns } from "@mostrajs/cms"
 import { ContentBlockCard } from "./content-block-card"
 import { ContentBlockCardGrid } from "./content-block-card-grid"
 import { ContentBlockHero } from "./content-block-hero"
@@ -135,21 +134,27 @@ import { ContentPage } from "./content-page"
 export const ContentArea = model
   .define("content_area", {
     id: model.id({ prefix: "cntarea" }).primaryKey(),
-    name: model.text(),
-    parent_id: model.text().nullable(),
+    // The columns that Mostra writes
+    ...areaColumns(),
     page: model
-      .belongsTo(() => ContentPage, { mappedBy: "areas" })
+      .belongsTo(() => ContentPage, { mappedBy: "mostra_areas" })
       .nullable(),
     // One relation for each block
-    heroes: model.hasMany(() => ContentBlockHero, { mappedBy: "area" }),
-    texts: model.hasMany(() => ContentBlockText, { mappedBy: "area" }),
+    heroes: model.hasMany(() => ContentBlockHero, {
+      mappedBy: "mostra_area",
+    }),
+    texts: model.hasMany(() => ContentBlockText, {
+      mappedBy: "mostra_area",
+    }),
     image_texts: model.hasMany(() => ContentBlockImageText, {
-      mappedBy: "area",
+      mappedBy: "mostra_area",
     }),
     card_grids: model.hasMany(() => ContentBlockCardGrid, {
-      mappedBy: "area",
+      mappedBy: "mostra_area",
     }),
-    cards: model.hasMany(() => ContentBlockCard, { mappedBy: "area" }),
+    cards: model.hasMany(() => ContentBlockCard, {
+      mappedBy: "mostra_area",
+    }),
   })
   .cascades({
     delete: ["heroes", "texts", "image_texts", "card_grids", "cards"],

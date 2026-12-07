@@ -25,14 +25,14 @@ const { document: page } = await sdk.client.fetch<{ document: CmsPage }>(
 const storeAnswer = `{
   "document": {
     "id": "cntpage_01KB3Z8W6N",
-    "published_at": "2026-11-29T15:18:00.000Z",
+    "mostra_published_at": "2026-11-29T15:18:00.000Z",
     "updated_at": "2026-11-29T15:19:00.000Z",
     "title": "Home",
     "slug": "home",
     "sections": [
       {
         "id": "cnthero_01KB3Z9A2F",
-        "block_type": "hero",
+        "mostra_block_type": "hero",
         "title": "Coffee and tea, roasted to order",
         "image": {
           "id": "1795951338637-home-hero.png",
@@ -41,7 +41,7 @@ const storeAnswer = `{
         "cta_label": "Shop the store",
         "cta_href": "/store"
       },
-      { "id": "cntctile_01KB3Z9C7H", "block_type": "category_tiles", "title": "Shop by category" }
+      { "id": "cntctile_01KB3Z9C7H", "mostra_block_type": "category_tiles", "title": "Shop by category" }
       // ...
     ]
   }
