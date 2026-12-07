@@ -1,6 +1,10 @@
 import { developersPage } from "@/lib/developers/constants/developers-page"
 import { communityLinks } from "@/lib/navigation/constants/community-links"
 import { docsLinks } from "@/lib/navigation/constants/docs-links"
+import {
+  compareLinks,
+  learnLinks,
+} from "@/lib/navigation/constants/resource-links"
 import type { SiteMenu } from "@/lib/navigation/types/site-menu"
 import { featuresRoute } from "@/lib/shared"
 import { useCases } from "@/lib/use-cases/constants/use-cases"
@@ -40,6 +44,13 @@ export const siteMenus: SiteMenu[] = [
     columns: [
       { heading: "Docs", links: docsLinks },
       { heading: "Community", links: communityLinks },
+    ],
+  },
+  {
+    label: "Resources",
+    columns: [
+      { heading: "Learn", links: learnLinks },
+      { heading: "Compare", links: compareLinks },
     ],
   },
 ]

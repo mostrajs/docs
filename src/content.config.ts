@@ -10,4 +10,20 @@ export const collections = {
     schema: pageSchema.extend({ source: z.string().optional() }),
   }),
   meta: defineCollection({ loader: metaLoader() }),
+  tutorials: defineCollection({
+    loader: pageLoader("tutorials"),
+    // `title` is the short name the sidebar, the list and the search show, the same as its use case's.
+    // `heading` is the full title, on the page and in search engines. `writtenFor` is the versions the code
+    // is for and the day it was written.
+    schema: pageSchema.extend({
+      heading: z.string(),
+      description: z.string(),
+      writtenFor: z.object({
+        cms: z.string(),
+        medusa: z.string(),
+        date: z.coerce.date(),
+      }),
+    }),
+  }),
+  tutorialsMeta: defineCollection({ loader: metaLoader("tutorials") }),
 }

@@ -78,7 +78,7 @@ const rows: ComponentProps<typeof FeatureRow>[] = [
     alt: "The Home page in the Medusa Admin with its title, slug, status, and history, and in front of it its blocks: Hero, Category tiles, Featured products, Image with text, and Text",
   }}
 >
-  <section class="mx-auto w-full max-w-6xl px-6 py-14 md:py-20">
+  <section class="mx-auto w-full max-w-7xl px-6 py-14 md:py-20">
     <div class="grid gap-20">
       {rows.map((row, index) => (
         <FeatureRow {...row} reversed={index % 2 === 1} />

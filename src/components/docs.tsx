@@ -11,9 +11,17 @@ import {
   ViewOptionsPopover,
 } from "fumadocs-ui/layouts/spacious/page"
 import { Provider, type ProviderProps } from "@/components/provider"
-import { baseOptions } from "@/lib/layout.shared"
+import { baseOptions, type DocsSection } from "@/lib/layout.shared"
+import { docsTabs } from "@/lib/navigation/constants/docs-tabs"
+
+/** The switcher's tabs, each with Mostra's sign, the favicon's "M". */
+const layoutTabs = docsTabs.map((tab) => ({
+  ...tab,
+  icon: <img src="/icon-192.png" alt="" className="size-4 rounded-[3px]" />,
+}))
 
 export interface DocsProps extends ProviderProps {
+  section: DocsSection
   tree: SerializedPageTree
   title: string
   toc: TOCItemType[]
@@ -22,14 +30,15 @@ export interface DocsProps extends ProviderProps {
 }
 
 /**
- * The React island of docs pages, the content is passed as children.
+ * The React island of the docs and the tutorials, the content is passed as children.
  *
  * The page's description is left to its meta tags: a synced page opens with the same sentence.
  *
- * @param props - The page tree, the page's title, table of contents and links, and its content.
+ * @param props - The section, the page tree, the page's title, table of contents and links, and its content.
  * @returns The docs layout around the page.
  */
 export function Docs({
+  section,
   tree,
   title,
   toc,
@@ -42,23 +51,7 @@ export function Docs({
 
   return (
     <Provider {...props}>
-      <DocsLayout
-        {...baseOptions()}
-        tree={data.tree}
-        // Every tab is a Mostra package, so each one shows Mostra's sign, the favicon's "M".
-        tabs={{
-          transform: (tab) => ({
-            ...tab,
-            icon: (
-              <img
-                src="/icon-192.png"
-                alt=""
-                className="size-4 rounded-[3px]"
-              />
-            ),
-          }),
-        }}
-      >
+      <DocsLayout {...baseOptions(section)} tree={data.tree} tabs={layoutTabs}>
         <DocsPage toc={toc}>
           {/* 26px instead of Fumadocs' 28px, in step with the 15px docs text. */}
           <DocsTitle className="text-[1.625em]">{title}</DocsTitle>

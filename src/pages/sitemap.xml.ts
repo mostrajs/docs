@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro"
 import { featureAreas } from "@/lib/features/constants/feature-areas"
-import { developersRoute, featuresRoute } from "@/lib/shared"
-import { source } from "@/lib/source"
+import { developersRoute, featuresRoute, tutorialsRoute } from "@/lib/shared"
+import { source, tutorialsSource } from "@/lib/source"
 import { useCases } from "@/lib/use-cases/constants/use-cases"
 
 export const prerender = true
@@ -19,7 +19,7 @@ function formatSitemapEntry(url: string): string {
 
 /**
  * Serves the sitemap search engines read: the home page, the features and their areas' pages, the use
- * cases, the page for developers, and every docs page.
+ * cases, the page for developers, the tutorials, and every docs page.
  *
  * @param context - The request context, whose `site` is the site's address from the Astro config.
  * @returns The sitemap as XML.
@@ -31,6 +31,8 @@ export const GET: APIRoute = ({ site }) => {
     ...featureAreas.map((area) => area.route),
     ...useCases.map((useCase) => useCase.route),
     developersRoute,
+    tutorialsRoute,
+    ...tutorialsSource.getPages().map((page) => page.url),
     ...source.getPages().map((page) => page.url),
   ]
   const entries = routes.map((route) =>

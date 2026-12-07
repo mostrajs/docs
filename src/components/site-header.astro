@@ -1,4 +1,5 @@
 ---
+import ComingSoonLabel from "@/components/coming-soon-label.astro"
 import { MostraWordmark } from "@/components/mostra-wordmark"
 import { siteMenus } from "@/lib/navigation/constants/site-menus"
 import { cmsRepository, cmsSetupRoute } from "@/lib/shared"
@@ -24,7 +25,7 @@ function isExternal(url: string): boolean {
   data-site-header
   class="sticky top-0 z-40 border-b border-fd-border bg-fd-background/80 backdrop-blur-lg"
 >
-  <div class="mx-auto flex h-14 w-full max-w-6xl items-center gap-8 px-6">
+  <div class="mx-auto flex h-14 w-full max-w-7xl items-center gap-8 px-6">
     <a href="/" class="shrink-0" aria-label="Mostra, home">
       <MostraWordmark />
     </a>
@@ -104,15 +105,19 @@ function isExternal(url: string): boolean {
                       <ul class="mt-3 flex flex-col gap-2.5">
                         {column.links.map((link) => (
                           <li>
-                            <a
-                              href={link.url}
-                              {...(isExternal(link.url)
-                                ? EXTERNAL_LINK_ATTRIBUTES
-                                : {})}
-                              class="text-sm font-medium whitespace-nowrap transition-colors hover:text-fd-primary"
-                            >
-                              {link.text}
-                            </a>
+                            {"url" in link ? (
+                              <a
+                                href={link.url}
+                                {...(isExternal(link.url)
+                                  ? EXTERNAL_LINK_ATTRIBUTES
+                                  : {})}
+                                class="text-sm font-medium whitespace-nowrap transition-colors hover:text-fd-primary"
+                              >
+                                {link.text}
+                              </a>
+                            ) : (
+                              <ComingSoonLabel text={link.text} />
+                            )}
                           </li>
                         ))}
                       </ul>
@@ -224,7 +229,7 @@ function isExternal(url: string): boolean {
   >
     <nav
       aria-label="Main"
-      class="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 py-6"
+      class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 py-6"
     >
       {siteMenus.map((menu) => (
         <div>
@@ -243,15 +248,19 @@ function isExternal(url: string): boolean {
               <ul class="mt-2 flex flex-col gap-2">
                 {column.links.map((link) => (
                   <li>
-                    <a
-                      href={link.url}
-                      {...(isExternal(link.url)
-                        ? EXTERNAL_LINK_ATTRIBUTES
-                        : {})}
-                      class="text-sm text-fd-muted-foreground transition-colors hover:text-fd-foreground"
-                    >
-                      {link.text}
-                    </a>
+                    {"url" in link ? (
+                      <a
+                        href={link.url}
+                        {...(isExternal(link.url)
+                          ? EXTERNAL_LINK_ATTRIBUTES
+                          : {})}
+                        class="text-sm text-fd-muted-foreground transition-colors hover:text-fd-foreground"
+                      >
+                        {link.text}
+                      </a>
+                    ) : (
+                      <ComingSoonLabel text={link.text} />
+                    )}
                   </li>
                 ))}
               </ul>
@@ -324,11 +333,16 @@ function isExternal(url: string): boolean {
     const isDark = !document.documentElement.classList.contains("dark")
     document.documentElement.classList.toggle("dark", isDark)
     document.documentElement.style.colorScheme = isDark ? "dark" : "light"
+    const theme = isDark ? "dark" : "light"
     try {
-      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light")
+      localStorage.setItem(THEME_KEY, theme)
     } catch {
       // A browser that blocks storage keeps the theme for this page only.
     }
+    // next-themes reads the theme again only on this event, which a browser sends to the other tabs alone.
+    window.dispatchEvent(
+      new StorageEvent("storage", { key: THEME_KEY, newValue: theme })
+    )
   }
 
   // The header is part of each page, so the clicks are read on the document, once, whatever the page.

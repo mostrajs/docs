@@ -43,7 +43,7 @@ const rows: ComponentProps<typeof FeatureRow>[] = [
     alt: "A draft page's status with its Publish button, and in front of it the same page published with changes, with Publish changes and Unpublish",
   }}
 >
-  <section class="mx-auto w-full max-w-6xl px-6 py-14 md:py-20">
+  <section class="mx-auto w-full max-w-7xl px-6 py-14 md:py-20">
     <div class="grid gap-20">
       {rows.map((row, index) => (
         <FeatureRow {...row} reversed={index % 2 === 1} />

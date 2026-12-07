@@ -24,4 +24,5 @@ durable rule.
 
 ## tooling
 
+- [astro dev keeps entries parsed with an old schema](lessons/astro-dev-keeps-entries-parsed-with-an-old-schema.md) - area:tooling; module:site; topic:astro,tooling
 - [yarn typecheck skips .astro files](lessons/yarn-typecheck-skips-astro-files.md) - area:tooling; topic:astro,tooling

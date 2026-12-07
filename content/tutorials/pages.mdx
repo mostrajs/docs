@@ -1,0 +1,448 @@
+---
+title: "Pages"
+heading: "How to build pages from blocks with Mostra"
+description: "Let editors build the homepage and other pages from your own blocks, such as a hero and the products of a category."
+writtenFor:
+  cms: "0.3.0"
+  medusa: "2.22.7"
+  date: 2026-12-07
+---
+
+In this tutorial you give editors pages that they build from blocks. An editor adds the blocks, fills them in, puts them in order, and publishes the page. Your storefront reads the page by its slug, and draws each block with a component of its own.
+
+You build two blocks:
+
+- **A hero** has a title, a subtitle, and a button.
+- **Featured products** has a title and a category of your store. It shows products of that category, with the prices from Medusa.
+
+## What you need
+
+- A Medusa project that runs, on Medusa 2.22.7 or a later 2.x version.
+- A product category with a few published products in it.
+- A storefront, or any JavaScript code that calls the Store API with a publishable API key.
+
+The first line of each code block names its file. In steps 1 to 6, the paths start in the folder of your Medusa backend.
+
+If you followed the tutorial about [product pages](/tutorials/product-pages), you already have the module, the config, and the entries in `medusa-config.ts`. Add the new models, the blocks, and the collection to them.
+
+## 1. Install Mostra [#install]
+
+```bash tab="npm"
+npm install @mostrajs/cms
+```
+
+```bash tab="yarn"
+yarn add @mostrajs/cms
+```
+
+```bash tab="pnpm"
+pnpm add @mostrajs/cms
+```
+
+## 2. Add the page [#page]
+
+Your content lives in a Medusa module of your own. Start with the data model of a page:
+
+```ts
+// src/modules/content/models/content-page.ts
+import { model } from "@medusajs/framework/utils"
+import { collectionColumns } from "@mostrajs/cms"
+import { ContentArea } from "./content-area"
+
+export const ContentPage = model
+  .define("content_page", {
+    id: model.id({ prefix: "cntpage" }).primaryKey(),
+    title: model.text().nullable(),
+    // The address of the page, such as "about"
+    slug: model.text().unique().nullable(),
+    mostra_areas: model.hasMany(() => ContentArea, { mappedBy: "page" }),
+    // mostra_status, mostra_published_at, mostra_created_by, mostra_updated_by
+    ...collectionColumns(),
+  })
+  .cascades({ delete: ["mostra_areas"] })
+```
+
+- `slug` is the address of the page. It is unique, so two pages cannot share one.
+- `mostra_areas` connects the page to its blocks. The name is fixed, as Mostra looks for it.
+- `collectionColumns()` adds the four columns that Mostra writes, such as the status of the page.
+- `cascades` deletes the blocks of a page together with the page.
+
+## 3. Add the blocks [#blocks]
+
+Each block is a data model too, with a column for everything an editor fills in. This is the hero:
+
+```ts
+// src/modules/content/models/content-block-hero.ts
+import { model } from "@medusajs/framework/utils"
+import { blockColumns } from "@mostrajs/cms"
+import { ContentArea } from "./content-area"
+
+export const ContentBlockHero = model.define("content_block_hero", {
+  id: model.id({ prefix: "cnthero" }).primaryKey(),
+  title: model.text().nullable(),
+  subtitle: model.text().nullable(),
+  cta_label: model.text().nullable(),
+  cta_href: model.text().nullable(),
+  mostra_area: model.belongsTo(() => ContentArea, { mappedBy: "heroes" }),
+  // mostra_rank
+  ...blockColumns(),
+})
+```
+
+The second block stores the id of a category. The products stay in Medusa, so the block never shows an old price:
+
+```ts
+// src/modules/content/models/content-block-featured-products.ts
+import { model } from "@medusajs/framework/utils"
+import { blockColumns } from "@mostrajs/cms"
+import { ContentArea } from "./content-area"
+
+export const ContentBlockFeaturedProducts = model.define(
+  "content_block_featured_products",
+  {
+    id: model.id({ prefix: "cntfprod" }).primaryKey(),
+    title: model.text().nullable(),
+    // The id of a Medusa product category
+    category_id: model.text().nullable(),
+    mostra_area: model.belongsTo(() => ContentArea, {
+      mappedBy: "featured_products",
+    }),
+    // mostra_rank
+    ...blockColumns(),
+  }
+)
+```
+
+Both blocks have `mostra_area`, which connects a block to its place on a page. `blockColumns()` adds the position of the block.
+
+## 4. Connect the pages and the blocks [#area]
+
+An area is an ordered list of blocks on a page. One more model holds the areas, and knows every type of block:
+
+```ts
+// src/modules/content/models/content-area.ts
+import { model } from "@medusajs/framework/utils"
+import { areaColumns } from "@mostrajs/cms"
+import { ContentBlockFeaturedProducts } from "./content-block-featured-products"
+import { ContentBlockHero } from "./content-block-hero"
+import { ContentPage } from "./content-page"
+
+export const ContentArea = model
+  .define("content_area", {
+    id: model.id({ prefix: "cntarea" }).primaryKey(),
+    // mostra_name, mostra_parent_id
+    ...areaColumns(),
+    page: model
+      .belongsTo(() => ContentPage, { mappedBy: "mostra_areas" })
+      .nullable(),
+    heroes: model.hasMany(() => ContentBlockHero, { mappedBy: "mostra_area" }),
+    featured_products: model.hasMany(() => ContentBlockFeaturedProducts, {
+      mappedBy: "mostra_area",
+    }),
+  })
+  .cascades({ delete: ["heroes", "featured_products"] })
+  .checks([
+    { name: "CHK_content_area_owner", expression: "num_nonnulls(page_id) = 1" },
+  ])
+  .indexes([
+    {
+      name: "IDX_content_area_page_id_name_unique",
+      on: ["page_id", "mostra_name"],
+      unique: true,
+      where:
+        "page_id IS NOT NULL AND mostra_parent_id IS NULL AND deleted_at IS NULL",
+    },
+  ])
+```
+
+- `page` is the page that the area belongs to. The check makes sure that each area has one.
+- `heroes` and `featured_products` are the blocks. When you add a type of block, add its relation here and to `cascades`.
+- The index keeps one area of each name on a page.
+
+[Blocks and areas](/docs/cms/blocks) explains the area model in full, with blocks inside other blocks.
+
+Now add the module, with all four models in its service:
+
+```ts
+// src/modules/content/index.ts
+import { MedusaService, Module } from "@medusajs/framework/utils"
+import { ContentArea } from "./models/content-area"
+import { ContentBlockFeaturedProducts } from "./models/content-block-featured-products"
+import { ContentBlockHero } from "./models/content-block-hero"
+import { ContentPage } from "./models/content-page"
+
+class ContentModuleService extends MedusaService({
+  ContentPage,
+  ContentArea,
+  ContentBlockHero,
+  ContentBlockFeaturedProducts,
+}) {}
+
+export const CONTENT_MODULE = "content"
+
+export default Module(CONTENT_MODULE, { service: ContentModuleService })
+```
+
+Keep every model in the `models` folder of the module. Medusa creates tables only for the models it finds there.
+
+## 5. Describe the form [#config]
+
+The config lists the blocks, then the collection of pages with the blocks it takes:
+
+```ts
+// src/cms/config.ts
+import { defineConfig } from "@mostrajs/cms"
+import { z } from "@medusajs/framework/zod"
+import { CONTENT_MODULE } from "../modules/content"
+import { ContentBlockFeaturedProducts } from "../modules/content/models/content-block-featured-products"
+import { ContentBlockHero } from "../modules/content/models/content-block-hero"
+import { ContentPage } from "../modules/content/models/content-page"
+
+export const cmsConfig = defineConfig({
+  module: CONTENT_MODULE,
+  blocks: [
+    {
+      slug: "hero",
+      model: ContentBlockHero,
+      labels: { singular: "Hero", plural: "Heroes" },
+      fields: {
+        title: {
+          type: "text",
+          label: "Title",
+          serverPublishValidation: z.string(),
+        },
+        subtitle: { type: "textarea", label: "Subtitle" },
+        cta_label: { type: "text", label: "Button label" },
+        cta_href: { type: "url", label: "Button link" },
+      },
+    },
+    {
+      slug: "featured_products",
+      model: ContentBlockFeaturedProducts,
+      labels: { singular: "Featured products", plural: "Featured products" },
+      fields: {
+        title: { type: "text", label: "Title" },
+        category_id: {
+          type: "combobox",
+          label: "Category",
+          options: { hook: "mostra:product-categories" },
+          serverPublishValidation: z.string(),
+        },
+      },
+    },
+  ],
+  collections: [
+    {
+      slug: "page",
+      model: ContentPage,
+      drafts: true,
+      labels: { singular: "Page", plural: "Pages" },
+      admin: {
+        useAsTitle: "title",
+        sections: [
+          { key: "page", label: "Page", fields: ["title", "slug"] },
+          { key: "content", label: "Content", fields: [], areas: ["sections"] },
+        ],
+      },
+      fields: {
+        title: { type: "text", label: "Title", serverValidation: z.string() },
+        slug: {
+          type: "slug",
+          label: "Slug",
+          from: "title",
+          serverPublishValidation: z.string(),
+        },
+      },
+      areas: {
+        sections: { label: "Blocks", blocks: ["hero", "featured_products"] },
+      },
+    },
+  ],
+})
+```
+
+- `areas` gives a page its list of blocks, under the name `sections`. Your storefront reads the blocks under the same name.
+- `from: "title"` fills in the slug as the editor types the title.
+- `mostra:product-categories` is a hook that comes with Mostra. It lists the categories of your store, so the field needs no Admin code.
+- `serverPublishValidation` makes a field required to publish. An editor can still save a draft without it.
+
+Register the module and the config:
+
+```ts
+// medusa-config.ts
+import { cmsConfig } from "./src/cms/config"
+
+module.exports = defineConfig({
+  // ...
+  modules: [{ resolve: "./src/modules/content" }],
+  plugins: [
+    {
+      resolve: "@mostrajs/cms",
+      options: { config: cmsConfig },
+    },
+  ],
+})
+```
+
+If your project already has `modules` or `plugins`, add these entries to them.
+
+## 6. Create the tables [#tables]
+
+```bash
+npx medusa db:generate content
+npx medusa db:migrate
+```
+
+The first command writes a migration to `src/modules/content/migrations`. The second one runs it, and creates the table of Mostra's versions too.
+
+Start Medusa again. The Admin now has **Content** in its menu.
+
+## 7. Build a page [#build]
+
+1. Open **Content** in the Admin and create a page. Type `Home` as the title, and the slug becomes `home`.
+2. Open the new page. Its blocks are in the **Content** section.
+3. Add a hero, and fill in its title.
+4. Add featured products, and pick a category.
+5. Save the page. It is now a draft.
+6. Click **Publish** in the **Status** section, and confirm.
+
+The status of the page changes to **Published**.
+
+## 8. Read the page in your storefront [#read]
+
+One request reads a page with all of its blocks. This function makes it with the [Medusa JS SDK](https://docs.medusajs.com/resources/js-sdk), which works in any JavaScript frontend:
+
+```ts
+// get-page.ts
+import { FetchError } from "@medusajs/js-sdk"
+import { sdk } from "./sdk"
+
+export type HeroBlock = {
+  id: string
+  mostra_block_type: "hero"
+  title: string | null
+  subtitle: string | null
+  cta_label: string | null
+  cta_href: string | null
+}
+
+export type FeaturedProductsBlock = {
+  id: string
+  mostra_block_type: "featured_products"
+  title: string | null
+  category_id: string | null
+}
+
+export type Page = {
+  id: string
+  title: string | null
+  slug: string | null
+  sections: (HeroBlock | FeaturedProductsBlock)[]
+}
+
+/** Reads a published page by its slug, or `null` when there is none. */
+export const getPage = async (slug: string): Promise<Page | null> => {
+  try {
+    const { document } = await sdk.client.fetch<{ document: Page }>(
+      `/store/cms/page/slug/${encodeURIComponent(slug)}`
+    )
+    return document
+  } catch (error) {
+    // The Store API answers 404 for a page that is not published
+    if (error instanceof FetchError && error.status === 404) {
+      return null
+    }
+    throw error
+  }
+}
+```
+
+`sdk` is the instance of the SDK that your storefront already has, so change its import to your own path.
+
+`getPage("home")` reads this answer, and returns its `document`:
+
+```json
+{
+  "document": {
+    "id": "cntpage_01M8EJ8XPMZBCY65XAYYT696Y4",
+    "mostra_published_at": "2026-12-07T09:52:23.264Z",
+    "updated_at": "2026-12-07T09:52:23.271Z",
+    "title": "Home",
+    "slug": "home",
+    "sections": [
+      {
+        "id": "cnthero_01M96B9GJECXB04EXCC6ZC7HCG",
+        "mostra_block_type": "hero",
+        "title": "Coffee and tea, roasted to order",
+        "subtitle": "Single origins, espresso blends and loose-leaf teas.",
+        "cta_label": "Shop the store",
+        "cta_href": "/store"
+      },
+      {
+        "id": "cntfprod_01M96B9GJE7NRZ0BQQ3E26KQW0",
+        "mostra_block_type": "featured_products",
+        "title": "From the tea garden",
+        "category_id": "pcat_01M8GY8EC1A9DKR4N37WZKNF0H"
+      }
+    ]
+  }
+}
+```
+
+The blocks come in the order that the editor gave them. [Store API](/docs/cms/store-api) describes the route in full.
+
+## 9. Show the blocks [#show]
+
+Go through `sections` in order, and draw each block with the component for its `mostra_block_type`:
+
+- **`hero`** has all it needs. Show the button only when the block has both a label and a link.
+- **`featured_products`** has the id of a category, so your storefront asks Medusa for the products:
+
+```ts
+// list-featured-products.ts
+import { sdk } from "./sdk"
+import type { FeaturedProductsBlock } from "./get-page"
+
+/** Lists up to four products of the block's category, with the prices of a region. */
+export const listFeaturedProducts = async (
+  block: FeaturedProductsBlock,
+  regionId: string
+) => {
+  if (!block.category_id) {
+    return []
+  }
+  const { products } = await sdk.store.product.list({
+    category_id: block.category_id,
+    region_id: regionId,
+    fields: "*variants.calculated_price",
+    limit: 4,
+  })
+  return products
+}
+```
+
+Medusa lists the products of that category only, and not those of the categories under it. To include them, pass a list of ids as `category_id`.
+
+Two more cases to handle:
+
+- **No page** means that `getPage` returns `null`. Show the page that your storefront has for an unknown address.
+- **An unknown block** can appear when you add a block to the config before your storefront has its component. Leave it out.
+
+If your framework caches requests, give them a time limit, such as 60 seconds. Without one, an editor can publish a change that shoppers never see.
+
+## Common errors [#errors]
+
+**`db:generate` answers "Skipped. No changes detected in your models."** Medusa did not find the models. Check that their files are in `src/modules/content/models`.
+
+**The request answers `404`.** The page is a draft, or it has another slug. Publish it in the Admin, and compare the slug.
+
+**Every CMS route answers `500`.** The config breaks a rule, and the log of the server names it. A common cause is a block without its relation in the area model. [Config errors](/docs/cms/getting-started#config-errors) explains the message.
+
+**The featured products are empty.** The category has no published products of its own. They can also be outside the sales channel of your publishable API key.
+
+## Next steps
+
+- [Settings](/tutorials/settings) is the tutorial that lets an editor pick one of these pages as the homepage.
+- [Media](/docs/cms/media) adds an image to the hero.
+- [Rich text](/docs/cms/rich-text) adds a block of formatted text.
+- [Product pages](/tutorials/product-pages) is the tutorial that gives each product a page of its own.

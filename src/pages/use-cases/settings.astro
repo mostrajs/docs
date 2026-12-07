@@ -3,16 +3,16 @@ import type { ComponentProps } from "astro/types"
 import moreSingletons from "@/assets/home/more-singletons.png"
 import chooseHomepagePoster from "@/assets/use-cases/choose-homepage-poster.png"
 import settingsSeo from "@/assets/use-cases/settings-seo.png"
-import FeatureRow from "@/components/features/feature-row.astro"
+import settingsShippingReturns from "@/assets/use-cases/settings-shipping-returns.png"
+import type FeatureRow from "@/components/features/feature-row.astro"
 import ScreenshotCardGrid from "@/components/features/screenshot-card-grid.astro"
 import ProductPage from "@/components/product-page.astro"
 import ExampleCards, {
   type ExampleCard,
 } from "@/components/use-cases/example-cards.astro"
-import HowItWorks, {
-  type HowItWorksStep,
-} from "@/components/use-cases/how-it-works.astro"
+import TutorialLink from "@/components/use-cases/tutorial-link.astro"
 import UseCaseHero from "@/components/use-cases/use-case-hero.astro"
+import UseCaseRows from "@/components/use-cases/use-case-rows.astro"
 import { cmsDocsRoute } from "@/lib/shared"
 import { getUseCase } from "@/lib/use-cases/get-use-case"
 import { listUseCaseCards } from "@/lib/use-cases/list-use-case-cards"
@@ -55,210 +55,9 @@ const settingsExamples: ExampleCard[] = [
   },
 ]
 
-/** The demo store's second singleton, its model and its config. */
-const productSettings: ComponentProps<typeof FeatureRow> = {
-  title: "One text for every product",
-  text: "Shipping and returns are the same for the whole store, so the text lives in settings of its own. An editor changes it once, and your storefront shows it on every product page.",
-  link: {
-    text: "See how to show rich text",
-    url: `${cmsDocsRoute}/rich-text/rendering`,
-  },
-  examples: [
-    {
-      label: "Config",
-      code: `// src/cms/config.ts
-import { defineConfig } from "@mostrajs/cms"
-import { CONTENT_MODULE } from "../modules/content"
-import { ContentProductSettings } from "../modules/content/models/content-product-settings"
-
-export const cmsConfig = defineConfig({
-  module: CONTENT_MODULE,
-  collections: [
-    {
-      slug: "product_settings",
-      model: ContentProductSettings,
-      singleton: true,
-      labels: {
-        singular: "Product page settings",
-        plural: "Product page settings",
-      },
-      admin: {
-        sections: [
-          {
-            key: "shipping_returns",
-            label: "Shipping and returns",
-            fields: ["shipping_returns"],
-          },
-        ],
-      },
-      fields: {
-        shipping_returns: {
-          type: "richtext",
-          label: "Shipping and returns",
-        },
-      },
-    },
-    // ...and the site settings
-  ],
-})`,
-    },
-    {
-      label: "Model",
-      code: `// src/modules/content/models/content-product-settings.ts
-import { model } from "@medusajs/framework/utils"
-import { collectionColumns } from "@mostrajs/cms"
-
-export const ContentProductSettings = model.define(
-  "content_product_settings",
+/** What an editor sets for the whole store, as the demo store's Admin shows it. */
+const rows: ComponentProps<typeof FeatureRow>[] = [
   {
-    id: model.id({ prefix: "cntprset" }).primaryKey(),
-    // Rich text is kept as JSON in a text column
-    shipping_returns: model.text().nullable(),
-    // The columns that Mostra writes
-    ...collectionColumns(),
-  }
-)`,
-    },
-  ],
-  examplesLabel: "Files of the product page settings",
-  lang: "ts",
-}
-
-/**
- * The steps from the model to the storefront. The code is the demo store's, with fewer fields, and each
- * config is one the CMS accepts.
- */
-const steps: HowItWorksStep[] = [
-  {
-    tab: "Model",
-    hint: "One document",
-    title: "Model the settings",
-    text: "The settings are a data model like any other. The homepage is a relation to a page, so it always names a page by its id, whatever its title or address.",
-    link: {
-      text: "See how models relate",
-      url: `${cmsDocsRoute}/relationships#model-relations`,
-    },
-    fileName: "src/modules/content/models/content-site-settings.ts",
-    code: `import { model } from "@medusajs/framework/utils"
-import { collectionColumns } from "@mostrajs/cms"
-import { ContentPage } from "./content-page"
-
-export const ContentSiteSettings = model.define(
-  "content_site_settings",
-  {
-    id: model.id({ prefix: "cntsite" }).primaryKey(),
-    // Adds homepage_id. ContentPage holds the other side, homepage_of.
-    homepage: model
-      .belongsTo(() => ContentPage, { mappedBy: "homepage_of" })
-      .nullable(),
-    seo_title: model.text().nullable(),
-    // ...and the SEO description and share image
-    // The columns that Mostra writes
-    ...collectionColumns(),
-  }
-)`,
-    lang: "ts",
-  },
-  {
-    tab: "Configure",
-    hint: "A singleton",
-    title: "Make it a singleton",
-    text: "A singleton is a collection with one document that cannot be deleted. Each section becomes a card in the Admin. Mostra has built-in hooks for products and categories. The list of your pages comes from a short hook of your own, until a built-in picker arrives.",
-    link: {
-      text: "See how singletons work",
-      url: `${cmsDocsRoute}/collections#singletons`,
-    },
-    examples: [
-      {
-        label: "Config",
-        code: `// src/cms/config.ts
-import { defineConfig } from "@mostrajs/cms"
-import { CONTENT_MODULE } from "../modules/content"
-import { ContentSiteSettings } from "../modules/content/models/content-site-settings"
-
-export const cmsConfig = defineConfig({
-  module: CONTENT_MODULE,
-  collections: [
-    // ...and your pages, which the homepage is picked from
-    {
-      slug: "site_settings",
-      model: ContentSiteSettings,
-      singleton: true,
-      labels: { singular: "Site settings", plural: "Site settings" },
-      admin: {
-        sections: [
-          {
-            key: "homepage",
-            label: "Homepage",
-            fields: ["homepage_id"],
-          },
-          { key: "seo", label: "Default SEO", fields: ["seo_title"] },
-        ],
-      },
-      fields: {
-        homepage_id: {
-          type: "relationship",
-          relationTo: "page",
-          label: "Homepage",
-          // Your own hook, in the next example
-          options: { hook: "pages" },
-        },
-        seo_title: { type: "text", label: "SEO title" },
-        // ...and the SEO description and share image
-      },
-    },
-  ],
-})`,
-      },
-      {
-        label: "Pages hook",
-        code: `// src/admin/cms/use-page-options.ts
-import type { OptionsHookResult } from "@mostrajs/cms/admin-extensions"
-import { useQuery } from "@tanstack/react-query"
-import { sdk } from "../lib/client"
-
-type PagesResponse = {
-  documents: { id: string; title: string | null }[]
-}
-
-export const usePageOptions = (): OptionsHookResult => {
-  const { data, isPending, isError } = useQuery({
-    queryKey: ["cms-options", "pages"],
-    queryFn: () =>
-      sdk.client.fetch<PagesResponse>(
-        "/admin/cms/collections/page/documents",
-        { query: { limit: 100, mostra_status: "published" } }
-      ),
-  })
-
-  return {
-    options: (data?.documents ?? []).map((page) => ({
-      value: page.id,
-      label: page.title ?? page.id,
-    })),
-    isPending,
-    isError,
-  }
-}
-
-// src/admin/cms/cms-extensions.ts
-import { defineOptionsHook } from "@mostrajs/cms/admin-extensions"
-import { usePageOptions } from "./use-page-options"
-
-// The name the config uses
-defineOptionsHook("pages", usePageOptions)
-
-// src/admin/cell-renderers.tsx
-// Medusa runs this file when the Admin starts
-import "./cms/cms-extensions"`,
-      },
-    ],
-    examplesLabel: "Config and hook",
-    lang: "ts",
-  },
-  {
-    tab: "Homepage",
-    hint: "Pick a page",
     title: "Point at the homepage",
     text: "The editor picks which page is the homepage and saves. The change is live at once, with no draft to publish and no deploy.",
     link: {
@@ -270,8 +69,6 @@ import "./cms/cms-extensions"`,
       "The site settings in the Medusa Admin, with the homepage they point at and the store's default SEO",
   },
   {
-    tab: "SEO",
-    hint: "A default for every page",
     title: "Set the default SEO",
     text: "The settings hold a title, a description, and a share image. Your storefront uses them for every page that sets none of its own.",
     link: {
@@ -283,30 +80,15 @@ import "./cms/cms-extensions"`,
       "The site settings in the Medusa Admin with their Default SEO card: the SEO title, the description, and the share image",
   },
   {
-    tab: "Read",
-    hint: "From the Store API",
-    title: "Your storefront reads them",
-    text: "A singleton reads through its list route. The storefront takes the homepage's id from the settings, then reads the page.",
-    link: { text: "See the Store API", url: `${cmsDocsRoute}/store-api` },
-    fileName: "src/lib/get-homepage.ts",
-    code: `import { sdk } from "@/lib/sdk"
-import type { CmsPage, CmsSiteSettings } from "@/types/cms"
-
-export const getHomepage = async () => {
-  const { documents } = await sdk.client.fetch<{
-    documents: CmsSiteSettings[]
-  }>("/store/cms/site_settings")
-  const homepageId = documents[0]?.homepage_id
-  if (!homepageId) {
-    return null
-  }
-
-  const { document } = await sdk.client.fetch<{
-    document: CmsPage
-  }>(\`/store/cms/page/\${homepageId}\`)
-  return document
-}`,
-    lang: "ts",
+    title: "One text for every product",
+    text: "Shipping and returns are the same for the whole store, so the text lives in settings of its own. An editor changes it once, and your storefront shows it on every product page.",
+    link: {
+      text: "See how to show rich text",
+      url: `${cmsDocsRoute}/rich-text/rendering`,
+    },
+    image: settingsShippingReturns,
+    imageAlt:
+      "The product page settings in the Medusa Admin, with the shipping and returns text open in the rich text editor",
   },
 ]
 ---
@@ -330,12 +112,8 @@ export const getHomepage = async () => {
     text="Some content belongs to the whole store, not to one page. These are the settings of an example coffee store."
     cards={settingsExamples}
   />
-  <section class="border-y border-fd-border bg-brand-surface">
-    <div class="mx-auto w-full max-w-6xl px-6 py-14 md:py-20">
-      <FeatureRow {...productSettings} />
-    </div>
-  </section>
-  <HowItWorks steps={steps} />
+  <UseCaseRows rows={rows} />
+  <TutorialLink useCase={useCase} />
   <ScreenshotCardGrid
     heading="More to build with Mostra"
     cards={listUseCaseCards(useCase.slug)}

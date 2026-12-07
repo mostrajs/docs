@@ -31,7 +31,7 @@ const media = Astro.props
 ---
 
 <section class="border-b border-fd-border bg-brand-surface">
-  <div class="mx-auto w-full max-w-6xl px-6 pt-12 pb-10 md:pt-20 md:pb-14">
+  <div class="mx-auto w-full max-w-7xl px-6 pt-12 pb-10 md:pt-20 md:pb-14">
     <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
       <div class="lg:col-span-5">
         <p class="text-xs font-medium tracking-[0.18em] text-fd-primary uppercase">
@@ -64,7 +64,7 @@ const media = Astro.props
             src={media.image}
             alt={media.imageAlt}
             widths={[704, 1152, 1408]}
-            sizes="(min-width: 1152px) 624px, 100vw"
+            sizes="(min-width: 1280px) 699px, (min-width: 1024px) 56vw, 100vw"
             formats={["avif", "webp"]}
             loading="eager"
             class="h-auto w-full rounded-xl shadow-lg"

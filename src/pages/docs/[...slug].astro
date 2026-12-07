@@ -3,7 +3,7 @@ import type { GetStaticPaths, InferGetStaticPropsType } from "astro"
 import Layout from "@/layouts/Layout.astro"
 import { Docs } from "@/components/docs"
 import { source } from "@/lib/source"
-import { buildPageImageUrl, cmsRepository } from "@/lib/shared"
+import { buildPageImageUrl, cmsDocsRoute, cmsRepository } from "@/lib/shared"
 
 export const prerender = true
 
@@ -34,6 +34,7 @@ const githubUrl = page.data.source
     transition:persist="docs"
     pathname={page.url}
     params={Astro.params}
+    section={{ title: "Docs", url: cmsDocsRoute }}
     tree={pageTree}
     title={page.data.title}
     toc={toc}

@@ -1,0 +1,343 @@
+---
+title: "Settings"
+heading: "How to add site settings with Mostra"
+description: "Let editors choose the homepage and set the default SEO of your store in the Admin, without a deploy."
+writtenFor:
+  cms: "0.3.0"
+  medusa: "2.22.7"
+  date: 2026-12-07
+---
+
+In this tutorial you add site settings to your Medusa store. An editor picks the page that is the homepage, and sets the SEO for pages that have none of their own. Every save is live at once, with no draft to publish.
+
+The settings are a singleton, which is a collection with one document. They have two parts:
+
+- **The homepage** is one of your published pages.
+- **The default SEO** is a title and a description.
+
+## What you need
+
+- The project from the tutorial about [pages](/tutorials/pages), as the homepage is one of its pages.
+- At least two published pages, so you can change the homepage from one to the other.
+
+The first line of each code block names its file. In steps 1 to 4, the paths start in the folder of your Medusa backend.
+
+## 1. Add the model [#model]
+
+The settings are a data model in the module that already holds your pages:
+
+```ts
+// src/modules/content/models/content-site-settings.ts
+import { model } from "@medusajs/framework/utils"
+import { collectionColumns } from "@mostrajs/cms"
+import { ContentPage } from "./content-page"
+
+export const ContentSiteSettings = model.define("content_site_settings", {
+  id: model.id({ prefix: "cntsite" }).primaryKey(),
+  // Adds the column homepage_id
+  homepage: model
+    .belongsTo(() => ContentPage, { mappedBy: "homepage_of" })
+    .nullable(),
+  seo_title: model.text().nullable(),
+  seo_description: model.text().nullable(),
+  // mostra_status, mostra_published_at, mostra_created_by, mostra_updated_by
+  ...collectionColumns(),
+})
+```
+
+- `homepage` is a relation to a page. It adds the column `homepage_id`, so the homepage stays the same page when its title or slug changes.
+- `seo_title` and `seo_description` are the default SEO.
+- `collectionColumns()` adds the four columns that Mostra writes.
+
+A relation needs its other side too. Add `homepage_of` to the page, with the import of the new model:
+
+```ts
+// src/modules/content/models/content-page.ts
+import { model } from "@medusajs/framework/utils"
+import { collectionColumns } from "@mostrajs/cms"
+import { ContentArea } from "./content-area"
+import { ContentSiteSettings } from "./content-site-settings"
+
+export const ContentPage = model
+  .define("content_page", {
+    id: model.id({ prefix: "cntpage" }).primaryKey(),
+    title: model.text().nullable(),
+    // The address of the page, such as "about"
+    slug: model.text().unique().nullable(),
+    mostra_areas: model.hasMany(() => ContentArea, { mappedBy: "page" }),
+    homepage_of: model.hasMany(() => ContentSiteSettings, {
+      mappedBy: "homepage",
+    }),
+    // mostra_status, mostra_published_at, mostra_created_by, mostra_updated_by
+    ...collectionColumns(),
+  })
+  .cascades({ delete: ["mostra_areas"] })
+```
+
+Keep `homepage_of` out of `cascades`. Otherwise, deleting the page would delete the settings as well.
+
+Then add the model to the service of the module:
+
+```ts
+// src/modules/content/index.ts
+import { MedusaService, Module } from "@medusajs/framework/utils"
+import { ContentArea } from "./models/content-area"
+import { ContentBlockFeaturedProducts } from "./models/content-block-featured-products"
+import { ContentBlockHero } from "./models/content-block-hero"
+import { ContentPage } from "./models/content-page"
+import { ContentSiteSettings } from "./models/content-site-settings"
+
+class ContentModuleService extends MedusaService({
+  ContentPage,
+  ContentArea,
+  ContentBlockHero,
+  ContentBlockFeaturedProducts,
+  ContentSiteSettings,
+}) {}
+
+export const CONTENT_MODULE = "content"
+
+export default Module(CONTENT_MODULE, { service: ContentModuleService })
+```
+
+## 2. Describe the settings [#config]
+
+Import the model in the config, and add a second collection after `page`:
+
+```ts
+// src/cms/config.ts
+import { ContentSiteSettings } from "../modules/content/models/content-site-settings"
+
+// In `collections`, after the page
+{
+  slug: "site_settings",
+  model: ContentSiteSettings,
+  singleton: true,
+  labels: { singular: "Site settings", plural: "Site settings" },
+  admin: {
+    sections: [
+      { key: "homepage", label: "Homepage", fields: ["homepage_id"] },
+      {
+        key: "seo",
+        label: "Default SEO",
+        fields: ["seo_title", "seo_description"],
+      },
+    ],
+  },
+  fields: {
+    homepage_id: {
+      type: "relationship",
+      relationTo: "page",
+      label: "Homepage",
+      options: { hook: "pages" },
+    },
+    seo_title: { type: "text", label: "SEO title" },
+    seo_description: { type: "textarea", label: "SEO description" },
+  },
+},
+```
+
+- `singleton: true` makes it one document that editors cannot delete. A singleton has no drafts and no blocks.
+- `sections` are the cards that the Admin shows. Each one needs a label.
+- `relationTo` names the collection that the homepage comes from.
+- `options: { hook: "pages" }` names the hook that lists the pages. You write it in the next step.
+
+[Singletons](/docs/cms/collections#singletons) lists the rules of a singleton.
+
+## 3. List the pages in the Admin [#hook]
+
+Mostra comes with hooks for products and categories. The list of your pages needs a short React hook of your own, which runs in the Admin.
+
+The hook calls the Admin API through the [Medusa JS SDK](https://docs.medusajs.com/resources/js-sdk). If your Admin has no instance of the SDK yet, add one:
+
+```ts
+// src/admin/lib/client.ts
+import Medusa from "@medusajs/js-sdk"
+
+export const sdk = new Medusa({
+  baseUrl: "/",
+  auth: { type: "session" },
+})
+```
+
+This is the hook:
+
+```ts
+// src/admin/cms/use-page-options.ts
+import type { OptionsHookResult } from "@mostrajs/cms/admin-extensions"
+import { useQuery } from "@tanstack/react-query"
+import { sdk } from "../lib/client"
+
+type PagesResponse = {
+  documents: { id: string; title: string | null }[]
+}
+
+/** Lists the published pages, as the homepage must be a page that shoppers can open. */
+export const usePageOptions = (): OptionsHookResult => {
+  const { data, isPending, isError } = useQuery({
+    queryKey: ["cms-options", "pages", "published"],
+    queryFn: () =>
+      sdk.client.fetch<PagesResponse>("/admin/cms/collections/page/documents", {
+        query: { limit: 100, mostra_status: "published" },
+      }),
+  })
+
+  return {
+    options: (data?.documents ?? []).map((page) => ({
+      value: page.id,
+      label: page.title ?? page.id,
+    })),
+    isPending,
+    isError,
+  }
+}
+```
+
+It stores the id of a page and shows its title. The list holds up to 100 pages. [Options hooks](/docs/cms/options/hooks) shows how to add search for a longer one.
+
+Register the hook under the name that the config uses:
+
+```ts
+// src/admin/cms/cms-extensions.ts
+import { defineOptionsHook } from "@mostrajs/cms/admin-extensions"
+import { usePageOptions } from "./use-page-options"
+
+// The config names the hook "pages"
+defineOptionsHook("pages", usePageOptions)
+```
+
+Then import that file where the Admin starts. Medusa looks for this exact file name:
+
+```tsx
+// src/admin/cell-renderers.tsx
+// Medusa runs this file when the Admin starts, so the hook is ready before a form opens
+import "./cms/cms-extensions"
+```
+
+If your project already has this file, add the import to it.
+
+## 4. Create the table [#table]
+
+```bash
+npx medusa db:generate content
+npx medusa db:migrate
+```
+
+The first command writes a migration with the table of the settings. The second one runs it.
+
+Start Medusa again. **Content** in the Admin now lists **Site settings** too.
+
+## 5. Choose the homepage [#choose]
+
+1. Open **Content** in the Admin, then **Site settings**.
+2. Click **Edit** on the **Homepage** card, pick a page, and save.
+3. Click **Edit** on the **Default SEO** card, fill in both fields, and save.
+
+Both changes are live as soon as you save them.
+
+## 6. Read the settings in your storefront [#read]
+
+The Store API returns a singleton as a list with one document. This function reads it:
+
+```ts
+// get-site-settings.ts
+import { sdk } from "./sdk"
+
+export type SiteSettings = {
+  id: string
+  homepage_id: string | null
+  seo_title: string | null
+  seo_description: string | null
+}
+
+/** Reads the site settings, or `null` before an editor first saves them. */
+export const getSiteSettings = async (): Promise<SiteSettings | null> => {
+  const { documents } = await sdk.client.fetch<{ documents: SiteSettings[] }>(
+    "/store/cms/site_settings",
+    { query: { limit: 1 } }
+  )
+  return documents[0] ?? null
+}
+```
+
+`sdk` is the instance of the SDK that your storefront already has, so change its import to your own path.
+
+The request returns this answer:
+
+```json
+{
+  "documents": [
+    {
+      "id": "cntsite_01M8ERB2EGYWP319RWZRVBVW71",
+      "mostra_published_at": "2026-11-27T15:00:20.560Z",
+      "updated_at": "2026-11-29T11:22:18.821Z",
+      "homepage_id": "cntpage_01M8EJ8XPMZBCY65XAYYT696Y4",
+      "seo_title": "Amazing Coffee: coffee and tea, roasted to order",
+      "seo_description": "A small roastery selling single origins, espresso blends, loose-leaf teas and brewing gear."
+    }
+  ],
+  "count": 1,
+  "limit": 1,
+  "offset": 0
+}
+```
+
+The settings hold only the id of the homepage, so a second function reads the page itself. It uses the `Page` type from the tutorial about [pages](/tutorials/pages#read):
+
+```ts
+// get-homepage.ts
+import { FetchError } from "@medusajs/js-sdk"
+import type { Page } from "./get-page"
+import { getSiteSettings } from "./get-site-settings"
+import { sdk } from "./sdk"
+
+/** Reads the page that the settings name, or `null` when there is none to show. */
+export const getHomepage = async (): Promise<Page | null> => {
+  const settings = await getSiteSettings()
+  if (!settings?.homepage_id) {
+    return null
+  }
+  try {
+    const { document } = await sdk.client.fetch<{ document: Page }>(
+      `/store/cms/page/${settings.homepage_id}`
+    )
+    return document
+  } catch (error) {
+    // The page was unpublished or deleted after an editor picked it
+    if (error instanceof FetchError && error.status === 404) {
+      return null
+    }
+    throw error
+  }
+}
+```
+
+`getHomepage` returns a page with its blocks, the same as `getPage` does. [Store API](/docs/cms/store-api) describes both routes in full.
+
+## 7. Use the settings [#use]
+
+- **The homepage** is what your storefront shows at `/`. Call `getHomepage` there, and draw the blocks with the components you already have.
+- **The default SEO** goes to the title and the description of every web page that has none of its own.
+- **No homepage** means that `getHomepage` returns `null`. Show a page that does not depend on the settings, such as the list of your products.
+
+If your framework caches requests, give them a time limit, such as 60 seconds. Without one, an editor can change the homepage and shoppers keep seeing the old one.
+
+To check the result, pick another page as the homepage in the Admin, and open your storefront again.
+
+## Common errors [#errors]
+
+**The list of pages is empty.** The hook lists published pages only. Publish a page first.
+
+**The homepage field shows `Options unavailable: no hook named "pages" is registered`.** Check that `cell-renderers.tsx` is in `src/admin`, and that the name in `defineOptionsHook` is the one in the config.
+
+**`documents` is empty.** No editor has saved the settings yet. The document exists from the first save.
+
+**The homepage answers `404`.** Someone unpublished or deleted the page after an editor picked it. Publish it again, or pick another one.
+
+**Every CMS route answers `500`.** The config breaks a rule, and the log of the server names it. [Config errors](/docs/cms/getting-started#config-errors) explains the message.
+
+## Next steps
+
+- [Media](/docs/cms/media) adds an image to the default SEO, for shared links.
+- [Relationships](/docs/cms/relationships) explains the field that picks the homepage.
+- [Product pages](/tutorials/product-pages) is the tutorial that gives each product a page of its own.

@@ -1,18 +1,18 @@
 import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared"
-import { MostraWordmark } from "@/components/mostra-wordmark"
-import { cmsRepository } from "./shared"
+
+/** The section a page of the Fumadocs layout is in, named over its sidebar: the docs or the tutorials. */
+export type DocsSection = { title: string; url: string }
 
 /**
- * Builds the options of the docs' Fumadocs layout: the Mostra wordmark, which leads to the home page,
- * and the GitHub link. The product's pages draw their own header, `site-header.astro`.
+ * Builds the options of the Fumadocs layout: the section's name over the sidebar, which opens the section's
+ * first page. The site's header has the wordmark, the GitHub link and the theme, so the layout shows none.
  *
- * @returns The docs' layout options.
+ * @param section - The section the page is in.
+ * @returns The layout's options.
  */
-export function baseOptions(): BaseLayoutProps {
+export function baseOptions(section: DocsSection): BaseLayoutProps {
   return {
-    nav: {
-      title: <MostraWordmark />,
-    },
-    githubUrl: cmsRepository.url,
+    nav: { title: section.title, url: section.url },
+    themeSwitch: { enabled: false },
   }
 }
