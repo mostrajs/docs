@@ -12,6 +12,8 @@ export type UseCase = {
   route: string
   /** The docs page the use case starts from. */
   docsUrl: string
+  /** The tutorial that builds the use case, with all of its code. */
+  tutorialUrl: string
   /** A PNG's path from the project's root, shown in the use case's share image. */
   shareScreenshot: string
 }

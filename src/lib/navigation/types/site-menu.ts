@@ -1,9 +1,10 @@
+import type { ComingSoonItem } from "@/lib/navigation/types/coming-soon-item"
 import type { NavLink } from "@/lib/navigation/types/nav-link"
 
-/** One column of a dropdown: a small heading and its links. */
+/** One column of a dropdown: a small heading, its links, and the pages that come soon. */
 export type SiteMenuColumn = {
   heading: string
-  links: NavLink[]
+  links: (NavLink | ComingSoonItem)[]
 }
 
 /**

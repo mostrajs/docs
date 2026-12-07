@@ -1,0 +1,16 @@
+---
+/** The props of a menu item whose page comes soon. Astro types a component's props by this name. */
+interface Props {
+  text: string
+}
+
+const { text } = Astro.props
+---
+
+<!-- Text and not a link, so it takes no keyboard focus and opens no empty page. -->
+<span class="flex items-center gap-2 text-sm whitespace-nowrap text-fd-muted-foreground">
+  {text}
+  <span class="rounded-full bg-fd-primary/10 px-2 py-0.5 text-xs font-medium text-fd-primary">
+    Coming soon
+  </span>
+</span>

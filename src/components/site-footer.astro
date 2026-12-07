@@ -5,6 +5,10 @@ import { developersPage } from "@/lib/developers/constants/developers-page"
 import { communityLinks } from "@/lib/navigation/constants/community-links"
 import { docsLinks } from "@/lib/navigation/constants/docs-links"
 import {
+  compareLinks,
+  learnLinks,
+} from "@/lib/navigation/constants/resource-links"
+import {
   cmsLicenseUrl,
   cmsPackage,
   cmsRepository,
@@ -19,8 +23,8 @@ const EXTERNAL_LINK_ATTRIBUTES = {
 }
 
 /**
- * The footer's columns: the product's areas, the page for developers with the docs, and the places to
- * follow and join the work.
+ * The footer's columns: the product's areas, the page for developers with the docs, the resources that
+ * exist already, and the places to follow and join the work.
  */
 const columns = [
   {
@@ -39,6 +43,10 @@ const columns = [
     links: [{ text: "Overview", url: developersPage.route }, ...docsLinks],
   },
   {
+    heading: "Resources",
+    links: [...learnLinks, ...compareLinks].filter((link) => "url" in link),
+  },
+  {
     heading: "Community",
     links: [
       ...communityLinks,
@@ -50,8 +58,8 @@ const columns = [
 ---
 
 <footer class="mt-auto border-t border-fd-border">
-  <div class="mx-auto w-full max-w-6xl px-6 py-10 text-sm text-fd-muted-foreground">
-    <div class="grid gap-8 sm:grid-cols-3">
+  <div class="mx-auto w-full max-w-7xl px-6 py-10 text-sm text-fd-muted-foreground">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
       {columns.map((column) => (
         <div>
           <h2 class="font-medium text-fd-foreground">{column.heading}</h2>

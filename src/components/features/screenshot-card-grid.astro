@@ -36,7 +36,7 @@ const wideColumns = cards.length % 3 === 0 ? "lg:grid-cols-3" : ""
 ---
 
 <section class={surface ? "bg-brand-surface" : "border-t border-fd-border"}>
-  <div class="mx-auto w-full max-w-6xl px-6 py-14 md:py-20">
+  <div class="mx-auto w-full max-w-7xl px-6 py-14 md:py-20">
     <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-balance">
       {formatWithNonBreakingSpaces(heading)}
     </h2>
@@ -54,8 +54,8 @@ const wideColumns = cards.length % 3 === 0 ? "lg:grid-cols-3" : ""
             <Picture
               src={card.image}
               alt={card.imageAlt}
-              widths={[560, 1120]}
-              sizes="(min-width: 768px) 560px, 100vw"
+              widths={[604, 1208]}
+              sizes="(min-width: 768px) 604px, 100vw"
               formats={["avif", "webp"]}
               class="h-auto w-full"
             />

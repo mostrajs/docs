@@ -10,6 +10,11 @@ export default defineConfig({
   build: { format: "file" },
   integrations: [
     fumadocs({
+      // Naming a collection replaces the default one, so the docs are listed too.
+      collections: {
+        docs: { dir: "content/docs" },
+        tutorials: { dir: "content/tutorials" },
+      },
       components: "./src/components/mdx.tsx",
       includeProcessedMarkdown: true,
     }),

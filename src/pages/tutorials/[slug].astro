@@ -1,0 +1,54 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro"
+import Layout from "@/layouts/Layout.astro"
+import { Docs } from "@/components/docs"
+import { cmsPackage, siteRepository } from "@/lib/shared"
+import { tutorialsSource } from "@/lib/source"
+import { tutorialsPage } from "@/lib/tutorials/constants/tutorials-page"
+
+export const prerender = true
+
+export const getStaticPaths = (() => {
+  return tutorialsSource.getPages().map((page) => ({
+    params: { slug: page.slugs.join("/") },
+    props: { page },
+  }))
+}) satisfies GetStaticPaths
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>
+
+const { page } = Astro.props
+const { body: Content, toc } = await page.data.load()
+const pageTree = await tutorialsSource.serializePageTree(
+  tutorialsSource.getPageTree()
+)
+const { writtenFor } = page.data
+// The date in the frontmatter has no time, so it is read in UTC to stay the same day everywhere.
+const writtenOn = writtenFor.date.toLocaleDateString("en-US", {
+  dateStyle: "long",
+  timeZone: "UTC",
+})
+const versionLine = `Written for ${cmsPackage.name} ${writtenFor.cms} and Medusa ${writtenFor.medusa}, ${writtenOn}`
+---
+
+<Layout
+  title={`${page.data.heading} | CMS for Medusa.js`}
+  description={page.data.description}
+  image={`/og/tutorials/${page.slugs.join("/")}.webp`}
+>
+  <Docs
+    client:load
+    transition:persist="tutorials"
+    pathname={page.url}
+    params={Astro.params}
+    section={{ title: tutorialsPage.title, url: tutorialsPage.route }}
+    tree={pageTree}
+    title={page.data.heading}
+    toc={toc}
+    markdownUrl={`${page.url}.md`}
+    githubUrl={`${siteRepository.url}/blob/${siteRepository.editBranch}/content/tutorials/${page.path}`}
+  >
+    <p class="text-sm text-fd-muted-foreground">{versionLine}</p>
+    <Content />
+  </Docs>
+</Layout>

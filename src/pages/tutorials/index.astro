@@ -1,0 +1,26 @@
+---
+import LinkCardGrid from "@/components/link-card-grid.astro"
+import ProductPage from "@/components/product-page.astro"
+import { tutorialsSource } from "@/lib/source"
+import { tutorialsPage } from "@/lib/tutorials/constants/tutorials-page"
+
+// The cards follow the sidebar's order, which `content/tutorials/meta.json` sets.
+const cards = tutorialsSource.getPageTree().children.flatMap((node) => {
+  const page =
+    node.type === "page" ? tutorialsSource.getNodePage(node) : undefined
+
+  return page
+    ? [
+        {
+          title: page.data.title,
+          text: page.data.description,
+          url: page.url,
+        },
+      ]
+    : []
+})
+---
+
+<ProductPage {...tutorialsPage} image="/og/tutorials.webp">
+  <LinkCardGrid heading="What do you want to build?" cards={cards} surface />
+</ProductPage>

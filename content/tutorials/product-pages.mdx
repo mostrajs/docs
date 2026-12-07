@@ -1,0 +1,364 @@
+---
+title: "Product pages"
+heading: "How to build product pages with Mostra"
+description: "Give each Medusa product a page with its specification and SEO, which editors fill in and publish in the Admin."
+writtenFor:
+  cms: "0.3.0"
+  medusa: "2.22.7"
+  date: 2026-12-07
+---
+
+In this tutorial you give each product of your Medusa store a page of its own. An editor picks the product, fills in its specification and SEO, and publishes the page. Your storefront then reads the page from the Store API.
+
+The example is a store that sells coffee, so the specification has a region, an altitude, and a process. Replace them with the fields your products need.
+
+The price, the variants, and the categories stay in Medusa. The page holds only what Medusa has no field for.
+
+## What you need
+
+- A Medusa project that runs, on Medusa 2.22.7 or a later 2.x version.
+- At least one published product in it.
+- A storefront, or any JavaScript code that calls the Store API with a publishable API key.
+
+The first line of each code block names its file. In steps 1 to 6, the paths start in the folder of your Medusa backend.
+
+## 1. Install Mostra [#install]
+
+```bash tab="npm"
+npm install @mostrajs/cms
+```
+
+```bash tab="yarn"
+yarn add @mostrajs/cms
+```
+
+```bash tab="pnpm"
+pnpm add @mostrajs/cms
+```
+
+## 2. Add the model [#model]
+
+Your content lives in a Medusa module of your own. Its first data model is the page of a product:
+
+```ts
+// src/modules/content/models/content-product-page.ts
+import { model } from "@medusajs/framework/utils"
+import { collectionColumns } from "@mostrajs/cms"
+
+export const ContentProductPage = model.define("content_product_page", {
+  id: model.id({ prefix: "cntprod" }).primaryKey(),
+  // One page for each product
+  product_id: model.text().unique().nullable(),
+  region: model.text().nullable(),
+  altitude: model.number().nullable(),
+  process: model.text().nullable(),
+  seo_title: model.text().nullable(),
+  seo_description: model.text().nullable(),
+  // mostra_status, mostra_published_at, mostra_created_by, mostra_updated_by
+  ...collectionColumns(),
+})
+```
+
+- `product_id` names the product that the page describes. It is unique, so a product has one page at most.
+- `collectionColumns()` adds the four columns that Mostra writes, such as the status of the page.
+- The other columns are yours. They are nullable, so an editor can save a page before it is complete.
+
+Keep the model in the `models` folder of the module. Medusa creates tables only for the models it finds there.
+
+Next, add the module with a service that holds the model:
+
+```ts
+// src/modules/content/index.ts
+import { MedusaService, Module } from "@medusajs/framework/utils"
+import { ContentProductPage } from "./models/content-product-page"
+
+class ContentModuleService extends MedusaService({ ContentProductPage }) {}
+
+export const CONTENT_MODULE = "content"
+
+export default Module(CONTENT_MODULE, { service: ContentModuleService })
+```
+
+[Models](/docs/cms/models) explains what else a model can have.
+
+## 3. Link the page to its product [#link]
+
+Your storefront knows the product, and needs the page that belongs to it. A [read-only link](https://docs.medusajs.com/learn/fundamentals/module-links/read-only) connects the two through `product_id`:
+
+```ts
+// src/links/product-product-page.ts
+import { defineLink } from "@medusajs/framework/utils"
+import ProductModule from "@medusajs/medusa/product"
+import ContentModule from "../modules/content"
+
+export default defineLink(
+  { linkable: ProductModule.linkable.product, field: "id" },
+  {
+    ...ContentModule.linkable.contentProductPage.id,
+    primaryKey: "product_id",
+  },
+  { readOnly: true }
+)
+```
+
+The link adds no table. With it, Medusa can read `content_product_page` from a product.
+
+## 4. Allow the link in the Store API [#allow]
+
+The product routes of the Store API return only the fields they know. They leave out any other field without an error. Add a middleware that allows the link:
+
+```ts
+// src/api/middlewares.ts
+import {
+  defineMiddlewares,
+  type MedusaNextFunction,
+  type MedusaRequest,
+  type MedusaResponse,
+} from "@medusajs/framework/http"
+
+const allowProductPage = (
+  req: MedusaRequest,
+  _res: MedusaResponse,
+  next: MedusaNextFunction
+) => {
+  req.allowed = [
+    ...(req.allowed ?? []),
+    "content_product_page",
+    "content_product_page.id",
+  ]
+  next()
+}
+
+export default defineMiddlewares({
+  routes: [
+    {
+      method: ["GET"],
+      // The * makes it run before Medusa checks the fields
+      matcher: "/store/products*",
+      middlewares: [allowProductPage],
+    },
+  ],
+})
+```
+
+If your project already has this file, add the function and the route to it.
+
+## 5. Describe the form [#config]
+
+The config tells Mostra how editors fill in the page. This one has a tab for the product, one for the specification, and one for the SEO:
+
+```ts
+// src/cms/config.ts
+import { defineConfig } from "@mostrajs/cms"
+import { z } from "@medusajs/framework/zod"
+import { CONTENT_MODULE } from "../modules/content"
+import { ContentProductPage } from "../modules/content/models/content-product-page"
+
+export const cmsConfig = defineConfig({
+  module: CONTENT_MODULE,
+  collections: [
+    {
+      slug: "product_page",
+      model: ContentProductPage,
+      drafts: true,
+      labels: { singular: "Product page", plural: "Product pages" },
+      admin: {
+        useAsTitle: "product_id",
+        sections: [
+          {
+            key: "product",
+            label: "Product",
+            fields: [
+              {
+                type: "tabs",
+                tabs: [
+                  { label: "Product", fields: ["product_id"] },
+                  {
+                    label: "Specification",
+                    fields: ["region", "altitude", "process"],
+                  },
+                  { label: "SEO", fields: ["seo_title", "seo_description"] },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      fields: {
+        product_id: {
+          type: "combobox",
+          label: "Product",
+          options: { hook: "mostra:products" },
+          serverValidation: z.string(),
+        },
+        region: { type: "text", label: "Region" },
+        altitude: { type: "number", label: "Altitude" },
+        process: {
+          type: "select",
+          label: "Process",
+          options: [
+            { value: "washed", label: "Washed" },
+            { value: "natural", label: "Natural" },
+          ],
+        },
+        seo_title: { type: "text", label: "SEO title" },
+        seo_description: { type: "textarea", label: "SEO description" },
+      },
+    },
+  ],
+})
+```
+
+- `drafts: true` keeps a page off the storefront until an editor publishes it.
+- `mostra:products` is a hook that comes with Mostra. It lists the products of your store, so the field needs no Admin code.
+- `serverValidation: z.string()` makes the product required.
+
+[Forms](/docs/cms/forms) shows the other ways to lay out a form, and [Fields](/docs/cms/fields) lists every type of field.
+
+Register the module and the config:
+
+```ts
+// medusa-config.ts
+import { cmsConfig } from "./src/cms/config"
+
+module.exports = defineConfig({
+  // ...
+  modules: [{ resolve: "./src/modules/content" }],
+  plugins: [
+    {
+      resolve: "@mostrajs/cms",
+      options: { config: cmsConfig },
+    },
+  ],
+})
+```
+
+If your project already has `modules` or `plugins`, add these entries to them.
+
+## 6. Create the tables [#tables]
+
+```bash
+npx medusa db:generate content
+npx medusa db:migrate
+```
+
+The first command writes a migration to `src/modules/content/migrations`. The second one runs it, and creates the table of Mostra's versions too.
+
+Start Medusa again. The Admin now has **Content** in its menu.
+
+## 7. Publish a page [#publish]
+
+1. Open **Content** in the Admin and create a product page.
+2. On the **Product** tab, pick a product.
+3. Fill in the **Specification** and **SEO** tabs, and save. The page is now a draft.
+4. Click **Publish** in the **Status** section, and confirm.
+
+The status of the page changes to **Published**.
+
+## 8. Read the page in your storefront [#read]
+
+Reading the page takes two requests. The first one asks the product for the id of its page, and the second one reads the page. This function makes both with the [Medusa JS SDK](https://docs.medusajs.com/resources/js-sdk), which works in any JavaScript frontend:
+
+```ts
+// get-product-page.ts
+import { FetchError } from "@medusajs/js-sdk"
+import { sdk } from "./sdk"
+
+export type ProductPage = {
+  id: string
+  region: string | null
+  altitude: number | null
+  process: string | null
+  seo_title: string | null
+  seo_description: string | null
+}
+
+/** Reads a product's published page, or `null` when it has none or the page is a draft. */
+export const getProductPage = async (
+  productId: string
+): Promise<ProductPage | null> => {
+  try {
+    const { product } = await sdk.client.fetch<{
+      product: { content_product_page?: { id: string } | null }
+    }>(`/store/products/${productId}`, {
+      query: { fields: "content_product_page.id" },
+    })
+    if (!product.content_product_page) {
+      return null
+    }
+
+    const { document } = await sdk.client.fetch<{ document: ProductPage }>(
+      `/store/cms/product_page/${product.content_product_page.id}`
+    )
+    return document
+  } catch (error) {
+    // The Store API answers 404 for a page that is not published
+    if (error instanceof FetchError && error.status === 404) {
+      return null
+    }
+    throw error
+  }
+}
+```
+
+`sdk` is the instance of the SDK that your storefront already has, so change its import to your own path.
+
+The first request returns the product with the id of its page. This is the part that the function reads:
+
+```json
+{
+  "product": {
+    "id": "prod_01M8HTH8FYKGAAD0X2CD3BFC9A",
+    "content_product_page": {
+      "id": "cntprod_01M8KGABDJNMV09BZMVDCKS5C7"
+    }
+  }
+}
+```
+
+The second request returns the published page:
+
+```json
+{
+  "document": {
+    "id": "cntprod_01M8KGABDJNMV09BZMVDCKS5C7",
+    "mostra_published_at": "2026-12-06T19:06:59.333Z",
+    "updated_at": "2026-12-06T19:06:59.340Z",
+    "product_id": "prod_01M8HTH8FYKGAAD0X2CD3BFC9A",
+    "region": "Cusco",
+    "altitude": 1900,
+    "process": "natural",
+    "seo_title": "Peru Evening Natural | Amazing Coffee",
+    "seo_description": "A natural coffee from Cusco, Peru, roasted for filter brewing."
+  }
+}
+```
+
+[Store API](/docs/cms/store-api) describes the routes in full.
+
+## 9. Show the page [#show]
+
+Call `getProductPage` where your storefront loads a product, and use what it returns:
+
+- **The specification** goes next to the details that Medusa holds, such as the weight and the material. Show the fields that have a value, and leave out the rest.
+- **The SEO** goes to the title and the description of the product's web page. When a field is empty, use the title or the description of the product.
+- **No page** means that `getProductPage` returns `null`. Show the product alone.
+
+If your framework caches requests, give both requests a time limit, such as 60 seconds. Without one, a product that a shopper opened before its page existed can stay without the page.
+
+## Common errors [#errors]
+
+**`db:generate` answers "Skipped. No changes detected in your models."** Medusa did not find the model. Check that its file is in `src/modules/content/models`, and not in the `index.ts` of the module.
+
+**The product has no `content_product_page`.** Check that the matcher of the middleware ends with `*`, and that the product has a page. Restart Medusa after you add the link.
+
+**The second request answers `404`.** The page is a draft. Publish it in the Admin.
+
+**Every CMS route answers `500`.** The config breaks a rule, and the log of the server names it. [Config errors](/docs/cms/getting-started#config-errors) explains the message.
+
+## Next steps
+
+- [Pages](/tutorials/pages) is the tutorial about blocks, which a product page can have too.
+- [Settings](/tutorials/settings) is the tutorial about what the whole store shares, such as the homepage.
+- [Media](/docs/cms/media) adds an image field, such as the one for a shared link.
+- [Validation](/docs/cms/validation) checks what editors type, such as the length of an SEO title.

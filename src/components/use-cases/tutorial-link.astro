@@ -1,0 +1,28 @@
+---
+import type { UseCase } from "@/lib/use-cases/types/use-case"
+
+/** The props of a use case's link to its tutorial. Astro types a component's props by this name. */
+type Props = { useCase: UseCase }
+
+const { useCase } = Astro.props
+---
+
+<section class="border-t border-fd-border">
+  <div class="mx-auto flex w-full max-w-7xl flex-col items-start gap-6 px-6 py-12 md:flex-row md:items-center md:justify-between md:py-16">
+    <div class="max-w-2xl">
+      <h2 class="text-2xl font-semibold tracking-tight md:text-3xl">
+        Build it in your store
+      </h2>
+      <p class="mt-3 text-fd-muted-foreground">
+        The tutorial goes step by step from the data model to your storefront,
+        with all of the code.
+      </p>
+    </div>
+    <a
+      href={useCase.tutorialUrl}
+      class="shrink-0 rounded-full bg-fd-primary px-5 py-2.5 text-sm font-medium text-fd-primary-foreground"
+    >
+      Follow the tutorial
+    </a>
+  </div>
+</section>

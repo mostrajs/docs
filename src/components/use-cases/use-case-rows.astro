@@ -1,0 +1,20 @@
+---
+import type { ComponentProps } from "astro/types"
+import FeatureRow from "@/components/features/feature-row.astro"
+
+/** The props of a use case's rows. Astro types a component's props by this name. */
+type Props = {
+  /** What an editor does, one row for each part, with its screenshot of the Admin. */
+  rows: ComponentProps<typeof FeatureRow>[]
+}
+
+const { rows } = Astro.props
+---
+
+<section class="border-t border-fd-border bg-brand-surface">
+  <div class="mx-auto grid w-full max-w-7xl gap-20 px-6 py-14 md:py-20">
+    {rows.map((row, index) => (
+      <FeatureRow {...row} reversed={index % 2 === 1} />
+    ))}
+  </div>
+</section>

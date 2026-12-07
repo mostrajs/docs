@@ -1,19 +1,18 @@
 ---
 import type { ComponentProps } from "astro/types"
 import pagesEditBlock from "@/assets/use-cases/pages-edit-block.png"
+import pagesFeaturedProducts from "@/assets/use-cases/pages-featured-products.png"
 import pagesHeader from "@/assets/use-cases/pages-header.png"
-import FeatureRow from "@/components/features/feature-row.astro"
+import type FeatureRow from "@/components/features/feature-row.astro"
 import ScreenshotCardGrid from "@/components/features/screenshot-card-grid.astro"
 import ProductPage from "@/components/product-page.astro"
 import ExampleCards, {
   type ExampleCard,
 } from "@/components/use-cases/example-cards.astro"
-import HowItWorks, {
-  type HowItWorksStep,
-} from "@/components/use-cases/how-it-works.astro"
+import TutorialLink from "@/components/use-cases/tutorial-link.astro"
 import UseCaseHero from "@/components/use-cases/use-case-hero.astro"
+import UseCaseRows from "@/components/use-cases/use-case-rows.astro"
 import { cmsDocsRoute } from "@/lib/shared"
-import { BLOCK_EXAMPLES } from "@/lib/use-cases/constants/block-examples"
 import { getUseCase } from "@/lib/use-cases/get-use-case"
 import { listUseCaseCards } from "@/lib/use-cases/list-use-case-cards"
 
@@ -50,207 +49,9 @@ const pageExamples: ExampleCard[] = [
   },
 ]
 
-/** A block that reads the store's own data, trimmed from the demo store's `cms/config.ts`. */
-const productsBlock: ComponentProps<typeof FeatureRow> = {
-  title: "Blocks that know your store",
-  text: "An editor picks a category, such as Tea. The block keeps only the category. Your storefront reads its products and prices from Medusa, so no one copies them into the page.",
-  link: {
-    text: "See how a field picks categories",
-    url: `${cmsDocsRoute}/options/hooks#built-in-hooks`,
-  },
-  fileName: "src/cms/blocks/featured-products.ts",
-  code: `import type { BlockConfig } from "@mostrajs/cms"
-import { ContentBlockFeaturedProducts } from "../../modules/content/models/content-block-featured-products"
-
-export const featuredProductsBlock: BlockConfig = {
-  slug: "featured_products",
-  model: ContentBlockFeaturedProducts,
-  labels: {
-    singular: "Featured products",
-    plural: "Featured products",
-  },
-  fields: {
-    title: { type: "text", label: "Title" },
-    category_id: {
-      type: "combobox",
-      label: "Category",
-      // Built in: lists the store's categories
-      options: { hook: "mostra:product-categories" },
-    },
-    // ...and the products an editor picks one by one
-  },
-}`,
-  lang: "ts",
-}
-
-/**
- * The steps from the model to the storefront. The code is the demo store's, with fewer fields, and each
- * config is one the CMS accepts.
- */
-const steps: HowItWorksStep[] = [
+/** What an editor does with a page's blocks, as the demo store's Admin shows it. */
+const rows: ComponentProps<typeof FeatureRow>[] = [
   {
-    tab: "Model",
-    hint: "Your own data model",
-    title: "Model your pages",
-    text: "A page is a data model in your own Medusa module, with the columns you choose. The area model connects pages with their blocks, and one is enough for the whole project.",
-    link: {
-      text: "See how the area model works",
-      url: `${cmsDocsRoute}/blocks#area-model`,
-    },
-    examples: [
-      {
-        label: "Page",
-        code: `// src/modules/content/models/content-page.ts
-import { model } from "@medusajs/framework/utils"
-import { collectionColumns } from "@mostrajs/cms"
-import { ContentArea } from "./content-area"
-
-export const ContentPage = model
-  .define("content_page", {
-    id: model.id({ prefix: "cntpage" }).primaryKey(),
-    title: model.text().nullable(),
-    slug: model.text().nullable(),
-    // ...and the SEO columns
-    mostra_areas: model.hasMany(() => ContentArea, {
-      mappedBy: "page",
-    }),
-    // The columns that Mostra writes
-    ...collectionColumns(),
-  })
-  .cascades({ delete: ["mostra_areas"] })`,
-      },
-      {
-        label: "Area",
-        code: `// src/modules/content/models/content-area.ts
-import { model } from "@medusajs/framework/utils"
-import { areaColumns } from "@mostrajs/cms"
-import { ContentBlockCard } from "./content-block-card"
-import { ContentBlockCardGrid } from "./content-block-card-grid"
-import { ContentBlockHero } from "./content-block-hero"
-import { ContentBlockImageText } from "./content-block-image-text"
-import { ContentBlockText } from "./content-block-text"
-import { ContentPage } from "./content-page"
-
-export const ContentArea = model
-  .define("content_area", {
-    id: model.id({ prefix: "cntarea" }).primaryKey(),
-    // The columns that Mostra writes
-    ...areaColumns(),
-    page: model
-      .belongsTo(() => ContentPage, { mappedBy: "mostra_areas" })
-      .nullable(),
-    // One relation for each block
-    heroes: model.hasMany(() => ContentBlockHero, {
-      mappedBy: "mostra_area",
-    }),
-    texts: model.hasMany(() => ContentBlockText, {
-      mappedBy: "mostra_area",
-    }),
-    image_texts: model.hasMany(() => ContentBlockImageText, {
-      mappedBy: "mostra_area",
-    }),
-    card_grids: model.hasMany(() => ContentBlockCardGrid, {
-      mappedBy: "mostra_area",
-    }),
-    cards: model.hasMany(() => ContentBlockCard, {
-      mappedBy: "mostra_area",
-    }),
-  })
-  .cascades({
-    delete: ["heroes", "texts", "image_texts", "card_grids", "cards"],
-  })
-  .checks([
-    {
-      name: "CHK_content_area_owner",
-      expression: "num_nonnulls(page_id) = 1",
-    },
-  ])
-// ...and the unique indexes`,
-      },
-    ],
-    examplesLabel: "Models",
-    lang: "ts",
-  },
-  {
-    tab: "Block",
-    hint: "A model and its fields",
-    title: "Add your blocks",
-    text: "Every block is made the same way: a data model, and a config that names its fields. Each new block also gets a relation in the area model. These are the blocks of an example coffee store.",
-    link: {
-      text: "See how blocks work",
-      url: `${cmsDocsRoute}/blocks#block-types`,
-    },
-    examples: BLOCK_EXAMPLES,
-    examplesLabel: "Example blocks",
-    lang: "ts",
-  },
-  {
-    tab: "Configure",
-    hint: "Blocks and collections",
-    title: "Put it together in the config",
-    text: "Register your blocks once, then choose which ones each collection takes. Mostra turns the config into a form in the Admin, with the fields in the sections you set.",
-    link: {
-      text: "See how collections work",
-      url: `${cmsDocsRoute}/collections`,
-    },
-    fileName: "src/cms/config.ts",
-    code: `import { defineConfig, FileMediaProvider } from "@mostrajs/cms"
-import { CONTENT_MODULE } from "../modules/content"
-import { ContentPage } from "../modules/content/models/content-page"
-import { cardBlock, cardGridBlock } from "./blocks/cards"
-import { heroBlock } from "./blocks/hero"
-import { imageTextBlock } from "./blocks/image-text"
-import { textBlock } from "./blocks/text"
-
-export const cmsConfig = defineConfig({
-  module: CONTENT_MODULE,
-  // Every block your pages can use
-  blocks: [
-    heroBlock,
-    textBlock,
-    imageTextBlock,
-    cardGridBlock,
-    cardBlock,
-  ],
-  // Images go through Medusa's File Module
-  media: { provider: { resolve: FileMediaProvider } },
-  collections: [
-    {
-      slug: "page",
-      model: ContentPage,
-      drafts: true,
-      labels: { singular: "Page", plural: "Pages" },
-      admin: {
-        useAsTitle: "title",
-        sections: [
-          {
-            key: "page",
-            label: "Page",
-            fields: ["title", "slug"],
-            areas: ["sections"],
-          },
-        ],
-      },
-      fields: {
-        title: { type: "text", label: "Title" },
-        slug: { type: "slug", label: "Slug", from: "title" },
-        // ...and the SEO fields
-      },
-      areas: {
-        sections: {
-          label: "Sections",
-          // The blocks editors can add here, by slug
-          blocks: ["hero", "text", "image_text", "card_grid"],
-        },
-      },
-    },
-  ],
-})`,
-    lang: "ts",
-  },
-  {
-    tab: "Edit",
-    hint: "Draft, then publish",
     title: "Editors build the page",
     text: "Under Content, an editor adds blocks, puts them in order, and fills them in. The changes stay a draft, and the storefront keeps the published page, until the editor publishes them.",
     link: {
@@ -262,30 +63,15 @@ export const cmsConfig = defineConfig({
       "The Home page in the Medusa Admin with its Image with text block open: a title, rich text, an image, its description, and the image's position",
   },
   {
-    tab: "Read",
-    hint: "From the Store API",
-    title: "Your storefront reads it",
-    text: "The Store API returns the published page with its blocks in order. Your storefront draws each block with a component of your own.",
-    link: { text: "See the Store API", url: `${cmsDocsRoute}/store-api` },
-    fileName: "src/app/[slug]/page.tsx",
-    code: `import { Block } from "@/components/block"
-import { sdk } from "@/lib/sdk"
-import type { CmsPage } from "@/types/cms"
-
-type PageProps = { params: Promise<{ slug: string }> }
-
-export default async function Page({ params }: PageProps) {
-  const { slug } = await params
-  const { document: page } = await sdk.client.fetch<{
-    document: CmsPage
-  }>(\`/store/cms/page/slug/\${slug}\`)
-
-  // The blocks, in the order editors set
-  return page.sections.map((block) => (
-    <Block key={block.id} block={block} />
-  ))
-}`,
-    lang: "tsx",
+    title: "Blocks that know your store",
+    text: "An editor picks a category, such as Tea. The block keeps only the category. Your storefront reads its products and prices from Medusa, so no one copies them into the page.",
+    link: {
+      text: "See how a field picks categories",
+      url: `${cmsDocsRoute}/options/hooks#built-in-hooks`,
+    },
+    image: pagesFeaturedProducts,
+    imageAlt:
+      "The Home page in the Medusa Admin with a Featured products block open: its title, From the tea garden, and the Tea category it shows products from",
   },
 ]
 ---
@@ -315,12 +101,8 @@ export default async function Page({ params }: PageProps) {
     text="Each block is defined once, and editors use it on any page. These are two pages of an example coffee store, block by block."
     cards={pageExamples}
   />
-  <section class="border-y border-fd-border bg-brand-surface">
-    <div class="mx-auto w-full max-w-6xl px-6 py-14 md:py-20">
-      <FeatureRow {...productsBlock} />
-    </div>
-  </section>
-  <HowItWorks steps={steps} />
+  <UseCaseRows rows={rows} />
+  <TutorialLink useCase={useCase} />
   <ScreenshotCardGrid
     heading="More to build with Mostra"
     cards={listUseCaseCards(useCase.slug)}

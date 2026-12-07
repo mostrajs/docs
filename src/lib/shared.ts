@@ -27,6 +27,8 @@ export const featuresRoute = "/features"
 export const useCasesRoute = "/use-cases"
 /** The page for developers: what their own code can do with the CMS. */
 export const developersRoute = "/developers"
+/** The tutorials, one under this route for each thing you build step by step. */
+export const tutorialsRoute = "/tutorials"
 
 /** The CMS's package on npm. */
 export const cmsPackage = {
@@ -37,6 +39,12 @@ export const cmsPackage = {
 /** The repository the CMS docs are written in, the Mostra monorepo, and the branch their edits go to. */
 export const cmsRepository = {
   url: "https://github.com/mostrajs/mostra",
+  editBranch: "develop",
+}
+
+/** The repository of this site, where the tutorials are written, and the branch their edits go to. */
+export const siteRepository = {
+  url: "https://github.com/mostrajs/docs",
   editBranch: "develop",
 }
 

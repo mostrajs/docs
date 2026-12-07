@@ -1,7 +1,5 @@
 ---
 import Layout from "@/layouts/Layout.astro"
-import SiteFooter from "@/components/site-footer.astro"
-import SiteHeader from "@/components/site-header.astro"
 
 /** The props of a product page's layout, the same as `Layout`'s. */
 interface Props {
@@ -12,33 +10,7 @@ interface Props {
 ---
 
 <Layout {...Astro.props}>
-  <!-- The docs keep the theme with next-themes, under the same `theme` key and the same `dark` class, so
-       a visitor sees one theme on both sides. This runs before the page draws, and again after each page
-       change of ClientRouter, which swaps the attributes of <html>. -->
-  <script is:inline slot="head">
-    ;(() => {
-      const applyTheme = () => {
-        let theme = null
-        try {
-          theme = localStorage.getItem("theme")
-        } catch {}
-        const isDark =
-          theme === "dark" ||
-          ((theme === null || theme === "system") &&
-            matchMedia("(prefers-color-scheme: dark)").matches)
-        document.documentElement.classList.toggle("dark", isDark)
-        document.documentElement.style.colorScheme = isDark ? "dark" : "light"
-      }
-      applyTheme()
-      if (!window.__mostraThemeListener) {
-        window.__mostraThemeListener = true
-        document.addEventListener("astro:after-swap", applyTheme)
-      }
-    })()
-  </script>
-  <SiteHeader />
   <main class="flex flex-1 flex-col">
     <slot />
   </main>
-  <SiteFooter />
 </Layout>

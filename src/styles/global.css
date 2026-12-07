@@ -125,6 +125,53 @@ html:not(.dark) #nd-sidebar {
   --tw-prose-size: 0.9375;
 }
 
+/*
+ * The docs and the tutorials sit between the site's header and footer. Spacious scrolls the page panel on
+ * its own, which would leave the footer behind a second scroll. Here the whole page scrolls, and the
+ * sidebar, the panel's bar and the table of contents stay in view under the header.
+ */
+@media (width >= 48rem) {
+  #fd-spacious-layout {
+    /* The site header's height, with its border. */
+    --fd-banner-height: calc(3.5rem + 1px);
+    height: auto;
+    overflow: visible;
+  }
+
+  #nd-sidebar {
+    position: sticky;
+    top: var(--fd-banner-height);
+    height: var(--fd-layout-height);
+  }
+
+  #nd-page-panel {
+    overflow: visible;
+  }
+
+  #nd-page-panel > header {
+    position: sticky;
+    top: var(--fd-banner-height);
+    border-radius: 1rem 1rem 0 0;
+  }
+
+  #nd-page-panel > header + div {
+    overflow: visible;
+    padding-top: 0;
+  }
+
+  #nd-toc {
+    top: calc(var(--fd-banner-height) + var(--fd-header-height));
+    height: calc(var(--fd-layout-height) - var(--fd-header-height));
+  }
+}
+
+/* On a phone the docs have a bar of their own that stays in view, so the site's header scrolls away. */
+@media (width < 48rem) {
+  :root:has(#fd-spacious-layout) [data-site-header] {
+    position: relative;
+  }
+}
+
 html {
   scrollbar-gutter: stable;
 }
