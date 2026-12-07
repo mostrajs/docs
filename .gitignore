@@ -31,9 +31,6 @@ yarn-error.log*
 .env
 .env.*
 
-# Netlify CLI
-.netlify/
-
 # Wrangler, Cloudflare's CLI
 .wrangler/
 

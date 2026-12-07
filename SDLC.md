@@ -36,7 +36,7 @@ CI in `.github/workflows/ci.yml` runs the gate on every pull request into `devel
 
 Branches:
 
-- `develop` - the default branch and the production branch on Netlify. There is no `main`.
+- `develop` - the default branch and the production branch on Cloudflare. There is no `main`.
 - Topic branches - `feat/<name>`, `fix/<name>`, `refactor/<name>`, `chore/<name>`, `docs/<name>`,
   `deps/<name>`; the prefix gives the PR its label.
 
@@ -63,15 +63,16 @@ CMS docs, fails on a link to a missing page or heading, and renders every page.
 
 ## Deploy
 
-Netlify builds the site with `netlify.toml`:
+Cloudflare Workers Builds runs `yarn run build`, then `npx wrangler deploy`, which reads `wrangler.jsonc`:
 
 1. **Every push to `develop`** - a merged PR - builds and publishes production.
 2. **A release of `@mostrajs/cms`** changes the docs without a change here. Its release workflow calls the
-   site's Netlify build hook once the package is published (secret `NETLIFY_BUILD_HOOK` in
-   mostrajs/mostra). When that step fails, start the build by hand in Netlify, "Trigger deploy".
+   site's Cloudflare deploy hook once the package is published (secret `DOCS_DEPLOY_HOOK` in
+   mostrajs/mostra). When that step fails, start the build by hand: in the Cloudflare dashboard, open the
+   Worker `docs` and retry its latest build of `develop`.
 
-A pull request gets no deploy preview, as previews are turned off in the Netlify settings. CI (`validate`)
-builds the site for it instead.
+A pull request gets no deploy preview, as preview builds are turned off in the Cloudflare settings. CI
+(`validate`) builds the site for it instead.
 
 The docs always come from the latest release tag of `@mostrajs/cms`, `@mostrajs/cms@<version>`
 (`scripts/sync-docs.ts`), so text merged
@@ -81,4 +82,8 @@ The features (`src/lib/features/constants/features.ts`) list what Mostra does to
 When a release of a Mostra package ships a coming feature, the next change of the site makes it
 `available`, with the docs page that explains it.
 
-A broken deploy is rolled back in Netlify by publishing the previous deploy, then fixed in a PR.
+A broken deploy is rolled back in the Cloudflare dashboard, under the **Deployments** of the Worker `docs`, to
+the previous version. Then it is fixed in a PR.
+
+Two settings live only in the Cloudflare dashboard: the redirect from `www.mostrajs.com`, and "Always Use
+HTTPS".

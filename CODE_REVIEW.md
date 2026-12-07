@@ -6,7 +6,7 @@ Review a file as if you were writing it. Every skill the Skill Router in [AGENTS
 file to is loaded and followed in full, and the skill decides which of its references apply.
 
 The stack under review: an Astro site with Fumadocs, React islands and Tailwind CSS, in TypeScript,
-deployed statically on Netlify; its CMS docs synced from mostrajs/mostra at build.
+deployed as static files on Cloudflare Workers; its CMS docs synced from mostrajs/mostra at build.
 
 ## What a review covers
 

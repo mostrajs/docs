@@ -9,6 +9,6 @@
     "index": ".ai/lessons.md",
     "modulesFrom": ".ai/specs",
     "areas": ["site", "docs-sync", "tooling"],
-    "topics": ["astro", "fumadocs", "mdx", "netlify", "tooling", "ui"]
+    "topics": ["astro", "cloudflare", "fumadocs", "mdx", "tooling", "ui"]
   }
 }

@@ -6,7 +6,7 @@ records whose areas or topics match the work.
 ## How to use this catalog
 
 1. Add every matching area: `site`, `docs-sync`, `tooling`.
-2. Use topics to narrow cross-cutting concerns such as `fumadocs`, `astro` or `netlify`.
+2. Use topics to narrow cross-cutting concerns such as `fumadocs`, `astro` or `cloudflare`.
 3. Open only the linked records that match; do not bulk-read `.ai/lessons/`.
 
 Add a lesson as one kebab-case record in `.ai/lessons/` plus one row here. Hard safety and
@@ -20,7 +20,7 @@ durable rule.
 
 ## docs-sync
 
-- [A change to the CMS docs map lands after its release](lessons/a-change-to-the-cms-docs-map-lands-after-its-release.md) - area:docs-sync; topic:netlify
+- [A change to the CMS docs map lands after its release](lessons/a-change-to-the-cms-docs-map-lands-after-its-release.md) - area:docs-sync; topic:cloudflare
 
 ## tooling
 
