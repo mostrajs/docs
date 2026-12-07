@@ -1,0 +1,3 @@
+# /docs has no page of its own: the CMS docs are its only product for now.
+/docs /docs/cms 301
+/docs/ /docs/cms 301

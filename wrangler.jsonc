@@ -1,0 +1,19 @@
+// Cloudflare Workers serves the built site as static files. Workers Builds runs `yarn build`, then
+// `wrangler deploy`, for every push to develop.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "docs",
+  "main": "src/worker/worker.ts",
+  "compatibility_date": "2026-12-07",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Serves docs/cms/fields.html at /docs/cms/fields, and redirects a trailing slash or .html to it.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // The videos need byte ranges, which static files do not support.
+    "run_worker_first": ["/videos/*"]
+  }
+}
