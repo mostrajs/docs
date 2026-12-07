@@ -33,7 +33,6 @@ export const tutorialsRoute = "/tutorials"
 /** The CMS's package on npm. */
 export const cmsPackage = {
   name: "@mostrajs/cms",
-  url: "https://www.npmjs.com/package/@mostrajs/cms",
 }
 
 /** The repository the CMS docs are written in, the Mostra monorepo, and the branch their edits go to. */

@@ -12,18 +12,21 @@ interface Props {
 const areaFeatures = listFeatures(Astro.props.area)
 
 /**
- * The grid's columns on a wide screen, chosen by how many cards the area has, so no row is left with one
- * card or an empty column: three in a row, and two in a row for two or four. The classes are written
- * out in full, as Tailwind finds a class only as a whole word in the source.
+ * Whether a wide screen shows three cards in a row, which it does when they fill every row. Otherwise it
+ * shows two, and the last card of an odd number takes the whole row, so no column is left empty.
  */
-const wideColumns =
-  areaFeatures.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-2"
+const hasThreeColumns = areaFeatures.length % 3 === 0
 ---
 
 <!-- Each card is a feature, with what it lets you do: a check for today, "Coming soon" for what comes.
      A feature that comes as a whole has a dashed border and no docs link. Every feature and capability
      has its slug as its anchor, with a margin that keeps it clear of the sticky header. -->
-<ul class:list={["grid gap-4 md:grid-cols-2", wideColumns]}>
+<ul
+  class:list={[
+    "grid gap-4 md:grid-cols-2",
+    hasThreeColumns && "lg:grid-cols-3",
+  ]}
+>
   {areaFeatures.map((feature) => (
     <li
       id={feature.slug}
@@ -32,6 +35,7 @@ const wideColumns =
         feature.status === "available"
           ? "border-fd-border bg-fd-card"
           : "border-dashed border-fd-border",
+        !hasThreeColumns && "md:last:odd:col-span-2",
       ]}
     >
       {feature.status === "coming-soon" && (

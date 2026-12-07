@@ -70,56 +70,58 @@ const otherTypes = [
 ]
 ---
 
-<section class="mx-auto w-full max-w-7xl px-6 py-14 md:py-20">
-  <div class="max-w-2xl">
-    <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">
-      Field types
-    </h2>
-    <p class="mt-3 text-fd-muted-foreground">
-      {formatWithNonBreakingSpaces(
-        "A field's type sets what the Admin shows and which column your model needs. When Medusa starts, Mostra checks the column of each field."
-      )}
-    </p>
-  </div>
+<section class="border-t border-fd-border">
+  <div class="mx-auto w-full max-w-7xl px-6 py-14 md:py-20">
+    <div class="max-w-2xl">
+      <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">
+        Field types
+      </h2>
+      <p class="mt-3 text-fd-muted-foreground">
+        {formatWithNonBreakingSpaces(
+          "A field's type sets what the Admin shows and which column your model needs. When Medusa starts, Mostra checks the column of each field."
+        )}
+      </p>
+    </div>
 
-  <div class="mt-10 grid gap-6 md:grid-cols-2">
-    {featuredTypes.map((field) => (
-      <a
-        id={field.type}
-        href={field.url}
-        class="group flex scroll-mt-20 flex-col overflow-hidden rounded-xl border border-fd-border bg-fd-card"
-      >
-        <Picture
-          src={field.image}
-          alt={field.imageAlt}
-          widths={[640, 1280]}
-          sizes="(min-width: 768px) 604px, 100vw"
-          formats={["avif", "webp"]}
-          class="h-auto w-full"
-        />
-        <div class="p-5">
-          <code class="text-sm font-semibold">{field.type}</code>
-          <p class="mt-2 text-sm text-fd-muted-foreground">
-            {formatWithNonBreakingSpaces(field.text)}
-          </p>
-        </div>
-      </a>
-    ))}
-  </div>
-
-  <ul class="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-    {otherTypes.map((field) => (
-      <li>
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      {featuredTypes.map((field) => (
         <a
+          id={field.type}
           href={field.url}
-          class="block h-full rounded-xl border border-fd-border p-3 transition-colors hover:bg-fd-accent sm:p-4"
+          class="group flex scroll-mt-20 flex-col overflow-hidden rounded-xl border border-fd-border bg-fd-card"
         >
-          <code class="text-sm font-semibold">{field.type}</code>
-          <p class="mt-1 text-sm text-fd-muted-foreground">
-            {formatWithNonBreakingSpaces(field.text)}
-          </p>
+          <Picture
+            src={field.image}
+            alt={field.imageAlt}
+            widths={[640, 1280]}
+            sizes="(min-width: 768px) 604px, 100vw"
+            formats={["avif", "webp"]}
+            class="h-auto w-full"
+          />
+          <div class="p-5">
+            <code class="text-sm font-semibold">{field.type}</code>
+            <p class="mt-2 text-sm text-fd-muted-foreground">
+              {formatWithNonBreakingSpaces(field.text)}
+            </p>
+          </div>
         </a>
-      </li>
-    ))}
-  </ul>
+      ))}
+    </div>
+
+    <ul class="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      {otherTypes.map((field) => (
+        <li>
+          <a
+            href={field.url}
+            class="block h-full rounded-xl border border-fd-border p-3 transition-colors hover:bg-fd-accent sm:p-4"
+          >
+            <code class="text-sm font-semibold">{field.type}</code>
+            <p class="mt-1 text-sm text-fd-muted-foreground">
+              {formatWithNonBreakingSpaces(field.text)}
+            </p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
 </section>

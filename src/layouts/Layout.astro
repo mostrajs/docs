@@ -9,9 +9,14 @@ interface Props {
   title: string
   description?: string
   image?: string
+  /**
+   * Whether the page is in the docs layout, as the docs and the tutorials are. Its header and footer span
+   * the window, and it has a dark theme. Every other page is always light.
+   */
+  isDocs?: boolean
 }
 
-const { title, description, image } = Astro.props
+const { title, description, image, isDocs = false } = Astro.props
 // Pages are built as files, so the pathname ends in .html: the page's address leaves it out.
 const pageUrl = new URL(
   Astro.url.pathname.replace(/(index)?\.html$/, ""),
@@ -24,7 +29,11 @@ const loadsAnalytics = process.env.WORKERS_CI_BRANCH === "develop"
 const analyticsBeacon = JSON.stringify({ token: cloudflareAnalyticsToken })
 ---
 
-<html lang="en" transition:animate="none">
+<html
+  lang="en"
+  data-has-dark-theme={isDocs ? "" : undefined}
+  transition:animate="none"
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -54,8 +63,8 @@ const analyticsBeacon = JSON.stringify({ token: cloudflareAnalyticsToken })
     }
     <ClientRouter />
     <!-- The docs and the tutorials keep the theme with next-themes, under the same `theme` key and the same
-         `dark` class, so a visitor sees one theme on every page. This runs before the page draws, and again after each page
-         change of ClientRouter, which swaps the attributes of <html>. -->
+         `dark` class. The other pages are light, whatever the visitor picked there. This runs before the page
+         draws, and again after each page change of ClientRouter, which swaps the attributes of <html>. -->
     <script is:inline>
       ;(() => {
         const applyTheme = () => {
@@ -64,9 +73,10 @@ const analyticsBeacon = JSON.stringify({ token: cloudflareAnalyticsToken })
             theme = localStorage.getItem("theme")
           } catch {}
           const isDark =
-            theme === "dark" ||
-            ((theme === null || theme === "system") &&
-              matchMedia("(prefers-color-scheme: dark)").matches)
+            document.documentElement.hasAttribute("data-has-dark-theme") &&
+            (theme === "dark" ||
+              ((theme === null || theme === "system") &&
+                matchMedia("(prefers-color-scheme: dark)").matches))
           document.documentElement.classList.toggle("dark", isDark)
           document.documentElement.style.colorScheme = isDark ? "dark" : "light"
         }
@@ -79,8 +89,8 @@ const analyticsBeacon = JSON.stringify({ token: cloudflareAnalyticsToken })
     </script>
   </head>
   <body class="flex flex-col min-h-screen">
-    <SiteHeader />
+    <SiteHeader isDocs={isDocs} />
     <slot />
-    <SiteFooter />
+    <SiteFooter isDocs={isDocs} />
   </body>
 </html>

@@ -2,7 +2,7 @@
 import AdminToStorefront from "@/components/features/admin-to-storefront.astro"
 import FeatureRow from "@/components/features/feature-row.astro"
 import ProductPage from "@/components/product-page.astro"
-import { cmsDocsRoute } from "@/lib/shared"
+import { cmsDocsRoute, tutorialsRoute } from "@/lib/shared"
 
 /** The React example of the docs' rendering page, which the row shows as it is. */
 const richTextExample = `import { RichText } from "@mostrajs/cms/shared/rich-text/renderers/react"
@@ -12,7 +12,14 @@ export default function Page({ page }) {
 }`
 ---
 
-<ProductPage area="storefront">
+<ProductPage
+  area="storefront"
+  nextStep={{
+    heading: "Show a page in your storefront",
+    text: "Read a published page by its slug, and draw each block with a component of your own",
+    link: { text: "Follow the tutorial", url: `${tutorialsRoute}/pages` },
+  }}
+>
   <AdminToStorefront />
   <section class="border-t border-fd-border">
     <div class="mx-auto w-full max-w-7xl px-6 py-14 md:py-20">
