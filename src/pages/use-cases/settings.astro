@@ -106,6 +106,7 @@ export const cmsConfig = defineConfig({
       label: "Model",
       code: `// src/modules/content/models/content-product-settings.ts
 import { model } from "@medusajs/framework/utils"
+import { collectionColumns } from "@mostrajs/cms"
 
 export const ContentProductSettings = model.define(
   "content_product_settings",
@@ -113,11 +114,8 @@ export const ContentProductSettings = model.define(
     id: model.id({ prefix: "cntprset" }).primaryKey(),
     // Rich text is kept as JSON in a text column
     shipping_returns: model.text().nullable(),
-    // Mostra writes these
-    status: model.enum(["draft", "published"]).default("draft"),
-    published_at: model.dateTime().nullable(),
-    created_by: model.text().nullable(),
-    updated_by: model.text().nullable(),
+    // The columns that Mostra writes
+    ...collectionColumns(),
   }
 )`,
     },
@@ -142,6 +140,7 @@ const steps: HowItWorksStep[] = [
     },
     fileName: "src/modules/content/models/content-site-settings.ts",
     code: `import { model } from "@medusajs/framework/utils"
+import { collectionColumns } from "@mostrajs/cms"
 import { ContentPage } from "./content-page"
 
 export const ContentSiteSettings = model.define(
@@ -154,11 +153,8 @@ export const ContentSiteSettings = model.define(
       .nullable(),
     seo_title: model.text().nullable(),
     // ...and the SEO description and share image
-    // Mostra writes these
-    status: model.enum(["draft", "published"]).default("draft"),
-    published_at: model.dateTime().nullable(),
-    created_by: model.text().nullable(),
-    updated_by: model.text().nullable(),
+    // The columns that Mostra writes
+    ...collectionColumns(),
   }
 )`,
     lang: "ts",
@@ -231,7 +227,7 @@ export const usePageOptions = (): OptionsHookResult => {
     queryFn: () =>
       sdk.client.fetch<PagesResponse>(
         "/admin/cms/collections/page/documents",
-        { query: { limit: 100, status: "published" } }
+        { query: { limit: 100, mostra_status: "published" } }
       ),
   })
 

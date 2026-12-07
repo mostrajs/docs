@@ -9,14 +9,17 @@ export const BLOCK_EXAMPLES: CodeExample[] = [
     label: "Text",
     code: `// src/modules/content/models/content-block-text.ts
 import { model } from "@medusajs/framework/utils"
+import { blockColumns } from "@mostrajs/cms"
 import { ContentArea } from "./content-area"
 
 export const ContentBlockText = model.define("content_block_text", {
   id: model.id({ prefix: "cnttext" }).primaryKey(),
   title: model.text().nullable(),
   body: model.text().nullable(),
-  area: model.belongsTo(() => ContentArea, { mappedBy: "texts" }),
-  rank: model.number().default(0),
+  mostra_area: model.belongsTo(() => ContentArea, {
+    mappedBy: "texts",
+  }),
+  ...blockColumns(),
 })
 
 // src/cms/blocks/text.ts
@@ -37,6 +40,7 @@ export const textBlock: BlockConfig = {
     label: "Image with text",
     code: `// src/modules/content/models/content-block-image-text.ts
 import { model } from "@medusajs/framework/utils"
+import { blockColumns } from "@mostrajs/cms"
 import { ContentArea } from "./content-area"
 
 export const ContentBlockImageText = model.define(
@@ -48,10 +52,10 @@ export const ContentBlockImageText = model.define(
     image: model.text().nullable(),
     image_alt: model.text().nullable(),
     image_position: model.text().nullable(),
-    area: model.belongsTo(() => ContentArea, {
+    mostra_area: model.belongsTo(() => ContentArea, {
       mappedBy: "image_texts",
     }),
-    rank: model.number().default(0),
+    ...blockColumns(),
   }
 )
 
@@ -83,6 +87,7 @@ export const imageTextBlock: BlockConfig = {
     label: "Hero",
     code: `// src/modules/content/models/content-block-hero.ts
 import { model } from "@medusajs/framework/utils"
+import { blockColumns } from "@mostrajs/cms"
 import { ContentArea } from "./content-area"
 
 export const ContentBlockHero = model.define("content_block_hero", {
@@ -93,8 +98,10 @@ export const ContentBlockHero = model.define("content_block_hero", {
   image_alt: model.text().nullable(),
   cta_label: model.text().nullable(),
   cta_href: model.text().nullable(),
-  area: model.belongsTo(() => ContentArea, { mappedBy: "heroes" }),
-  rank: model.number().default(0),
+  mostra_area: model.belongsTo(() => ContentArea, {
+    mappedBy: "heroes",
+  }),
+  ...blockColumns(),
 })
 
 // src/cms/blocks/hero.ts
@@ -119,6 +126,7 @@ export const heroBlock: BlockConfig = {
     label: "Category tiles",
     code: `// src/modules/content/models/content-block-category-tiles.ts
 import { model } from "@medusajs/framework/utils"
+import { blockColumns } from "@mostrajs/cms"
 import { ContentArea } from "./content-area"
 
 export const ContentBlockCategoryTiles = model.define(
@@ -127,10 +135,10 @@ export const ContentBlockCategoryTiles = model.define(
     id: model.id({ prefix: "cntctile" }).primaryKey(),
     title: model.text().nullable(),
     category_ids: model.array().nullable(),
-    area: model.belongsTo(() => ContentArea, {
+    mostra_area: model.belongsTo(() => ContentArea, {
       mappedBy: "category_tiles",
     }),
-    rank: model.number().default(0),
+    ...blockColumns(),
   }
 )
 
@@ -158,6 +166,7 @@ export const categoryTilesBlock: BlockConfig = {
     label: "Featured products",
     code: `// src/modules/content/models/content-block-featured-products.ts
 import { model } from "@medusajs/framework/utils"
+import { blockColumns } from "@mostrajs/cms"
 import { ContentArea } from "./content-area"
 
 export const ContentBlockFeaturedProducts = model.define(
@@ -168,10 +177,10 @@ export const ContentBlockFeaturedProducts = model.define(
     source: model.enum(["picked", "category"]).nullable(),
     product_ids: model.array().nullable(),
     category_id: model.text().nullable(),
-    area: model.belongsTo(() => ContentArea, {
+    mostra_area: model.belongsTo(() => ContentArea, {
       mappedBy: "featured_products",
     }),
-    rank: model.number().default(0),
+    ...blockColumns(),
   }
 )
 
@@ -215,6 +224,7 @@ export const featuredProductsBlock: BlockConfig = {
     label: "Cards",
     code: `// src/modules/content/models/content-block-card-grid.ts
 import { model } from "@medusajs/framework/utils"
+import { blockColumns } from "@mostrajs/cms"
 import { ContentArea } from "./content-area"
 
 export const ContentBlockCardGrid = model.define(
@@ -222,15 +232,16 @@ export const ContentBlockCardGrid = model.define(
   {
     id: model.id({ prefix: "cntcgrid" }).primaryKey(),
     title: model.text().nullable(),
-    area: model.belongsTo(() => ContentArea, {
+    mostra_area: model.belongsTo(() => ContentArea, {
       mappedBy: "card_grids",
     }),
-    rank: model.number().default(0),
+    ...blockColumns(),
   }
 )
 
 // src/modules/content/models/content-block-card.ts
 import { model } from "@medusajs/framework/utils"
+import { blockColumns } from "@mostrajs/cms"
 import { ContentArea } from "./content-area"
 
 export const ContentBlockCard = model.define("content_block_card", {
@@ -240,8 +251,10 @@ export const ContentBlockCard = model.define("content_block_card", {
   image: model.text().nullable(),
   image_alt: model.text().nullable(),
   link: model.text().nullable(),
-  area: model.belongsTo(() => ContentArea, { mappedBy: "cards" }),
-  rank: model.number().default(0),
+  mostra_area: model.belongsTo(() => ContentArea, {
+    mappedBy: "cards",
+  }),
+  ...blockColumns(),
 })
 
 // src/cms/blocks/cards.ts

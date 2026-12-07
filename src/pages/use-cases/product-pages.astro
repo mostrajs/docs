@@ -110,6 +110,7 @@ export const cmsConfig = defineConfig({
       label: "Product page",
       code: `// src/modules/content/models/content-product-page.ts
 import { model } from "@medusajs/framework/utils"
+import { collectionColumns } from "@mostrajs/cms"
 import { ContentArea } from "./content-area"
 
 export const ContentProductPage = model
@@ -117,21 +118,19 @@ export const ContentProductPage = model
     id: model.id({ prefix: "cntprod" }).primaryKey(),
     product_id: model.text().nullable(),
     // ...and the specification, brewing, and SEO columns
-    areas: model.hasMany(() => ContentArea, {
+    mostra_areas: model.hasMany(() => ContentArea, {
       mappedBy: "product_page",
     }),
-    // Mostra writes these
-    status: model.enum(["draft", "published"]).default("draft"),
-    published_at: model.dateTime().nullable(),
-    created_by: model.text().nullable(),
-    updated_by: model.text().nullable(),
+    // The columns that Mostra writes
+    ...collectionColumns(),
   })
-  .cascades({ delete: ["areas"] })`,
+  .cascades({ delete: ["mostra_areas"] })`,
     },
     {
       label: "Area",
       code: `// src/modules/content/models/content-area.ts
 import { model } from "@medusajs/framework/utils"
+import { areaColumns } from "@mostrajs/cms"
 import { ContentBlockImageText } from "./content-block-image-text"
 import { ContentBlockText } from "./content-block-text"
 import { ContentPage } from "./content-page"
@@ -140,18 +139,20 @@ import { ContentProductPage } from "./content-product-page"
 export const ContentArea = model
   .define("content_area", {
     id: model.id({ prefix: "cntarea" }).primaryKey(),
-    name: model.text(),
-    parent_id: model.text().nullable(),
+    // The columns that Mostra writes
+    ...areaColumns(),
     // An area belongs to a page or to a product page
     page: model
-      .belongsTo(() => ContentPage, { mappedBy: "areas" })
+      .belongsTo(() => ContentPage, { mappedBy: "mostra_areas" })
       .nullable(),
     product_page: model
-      .belongsTo(() => ContentProductPage, { mappedBy: "areas" })
+      .belongsTo(() => ContentProductPage, { mappedBy: "mostra_areas" })
       .nullable(),
-    texts: model.hasMany(() => ContentBlockText, { mappedBy: "area" }),
+    texts: model.hasMany(() => ContentBlockText, {
+      mappedBy: "mostra_area",
+    }),
     image_texts: model.hasMany(() => ContentBlockImageText, {
-      mappedBy: "area",
+      mappedBy: "mostra_area",
     }),
   })
   .cascades({ delete: ["texts", "image_texts"] })
@@ -181,6 +182,7 @@ const steps: HowItWorksStep[] = [
     link: { text: "See how models work", url: `${cmsDocsRoute}/models` },
     fileName: "src/modules/content/models/content-product-page.ts",
     code: `import { model } from "@medusajs/framework/utils"
+import { collectionColumns } from "@mostrajs/cms"
 
 export const ContentProductPage = model.define("content_product_page", {
   id: model.id({ prefix: "cntprod" }).primaryKey(),
@@ -189,11 +191,8 @@ export const ContentProductPage = model.define("content_product_page", {
   altitude: model.number().nullable(),
   process: model.text().nullable(),
   // ...and the brewing and SEO columns
-  // Mostra writes these
-  status: model.enum(["draft", "published"]).default("draft"),
-  published_at: model.dateTime().nullable(),
-  created_by: model.text().nullable(),
-  updated_by: model.text().nullable(),
+  // The columns that Mostra writes
+  ...collectionColumns(),
 })`,
     lang: "ts",
   },
