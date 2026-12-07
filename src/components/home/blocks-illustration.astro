@@ -1,0 +1,332 @@
+---
+/**
+ * How Mostra's content is put together: a field fills the last free place of a block, and the block
+ * moves down to its free place on a page. The blocks and their fields are the demo store's, from
+ * `apps/backend/src/modules/content/models` in medusa-backend-demo.
+ */
+const label =
+  "Fields make a block, and blocks make a page. The cta_label field fills the last free place in a Hero block, and the Hero block moves to its place on a page, above a Category tiles block and a Text block."
+
+/** The field that moves into the Hero block. Its cell in the block is drawn as a free place. */
+const MOVING_FIELD = "cta_label"
+
+/** The heights of a block's name bar, of its rows of fields, and of the page's title bar. */
+const BLOCK_BAR_HEIGHT = 26
+const ROW_HEIGHT = 32
+const PAGE_BAR_HEIGHT = 38
+
+/** The space between the page's blocks, and between them and the page's edges. */
+const BLOCK_GAP = 12
+const PAGE_PADDING = 16
+
+/** The Hero block. The page's blocks take its horizontal position and its width. */
+const hero = {
+  x: 176,
+  y: 27,
+  width: 310,
+  height: BLOCK_BAR_HEIGHT + 2 * ROW_HEIGHT,
+}
+const placedBlockHeight = BLOCK_BAR_HEIGHT + ROW_HEIGHT
+
+/** The page, under the Hero block, with room for the block and the two blocks already on it. */
+const page = {
+  x: 158,
+  y: 163,
+  width: 346,
+  height:
+    PAGE_BAR_HEIGHT +
+    hero.height +
+    2 * (BLOCK_GAP + placedBlockHeight) +
+    2 * PAGE_PADDING,
+}
+
+const freePlaceY = page.y + PAGE_BAR_HEIGHT + PAGE_PADDING
+const categoryTilesY = freePlaceY + hero.height + BLOCK_GAP
+const textY = categoryTilesY + placedBlockHeight + BLOCK_GAP
+
+/** The cells of each block, a row of widths adding up to the block's width. */
+const heroCells = [
+  ...buildCells(["title", "subtitle", "image"], [106, 104, 100], 0),
+  ...buildCells([MOVING_FIELD, "cta_href", "image_alt"], [100, 104, 106], 1),
+]
+const placedBlocks = [
+  {
+    name: "Category tiles",
+    y: categoryTilesY,
+    cells: buildCells(["title", "category_ids"], [106, 204], 0),
+  },
+  {
+    name: "Text",
+    y: textY,
+    cells: buildCells(["title", "body"], [106, 204], 0),
+  },
+]
+
+/** The moving field, level with its free place in the block's second row. */
+const field = { x: 1, y: hero.y + BLOCK_BAR_HEIGHT + ROW_HEIGHT, width: 100 }
+
+/** The tips of the two arrows: in the block's free place, and in the middle of the page's. */
+const fieldTip = { x: hero.x + 28, y: field.y + ROW_HEIGHT / 2 }
+const heroTip = {
+  x: hero.x + hero.width / 2,
+  y: freePlaceY + hero.height / 2,
+}
+
+/**
+ * Formats the path of the hard side to the right of a box and under it, which the style has in place
+ * of a shadow. The box starts at 0, 0.
+ *
+ * @param width - The box's width.
+ * @param height - The box's height.
+ * @param depth - How far the side reaches.
+ * @returns The path's `d` attribute.
+ */
+function formatHardSide(width: number, height: number, depth: number): string {
+  return `M${width} 0l${depth} ${depth}v${height}h${-width}l${-depth} ${-depth}h${width}z`
+}
+
+/**
+ * Builds the cells of a row of fields, each beside the one before it.
+ *
+ * @param names - The fields' names.
+ * @param widths - The cells' widths, in the order of the names.
+ * @param row - The row's index in the block.
+ * @returns The cells with their positions in the block.
+ */
+function buildCells(names: string[], widths: number[], row: number) {
+  return names.map((name, index) => ({
+    name,
+    width: widths[index],
+    x: widths.slice(0, index).reduce((sum, width) => sum + width, 0),
+    y: BLOCK_BAR_HEIGHT + row * ROW_HEIGHT,
+  }))
+}
+---
+
+<svg
+  viewBox="0 0 520 479"
+  role="img"
+  aria-label={label}
+  class="h-auto w-full overflow-visible"
+>
+  <!-- The page, with the blocks already on it and a free place for the next. -->
+  <g transform={`translate(${page.x} ${page.y})`}>
+    <path d={formatHardSide(page.width, page.height, 14)} class="side" />
+    <rect width={page.width} height={page.height} class="box" />
+    <rect width={page.width} height={PAGE_BAR_HEIGHT} class="box tint" />
+    <text x="14" y={PAGE_BAR_HEIGHT / 2} dy=".35em" class="name" font-size="15">
+      Page
+    </text>
+  </g>
+  <rect
+    x={hero.x}
+    y={freePlaceY}
+    width={hero.width}
+    height={hero.height}
+    class="free-place"
+    stroke-width="2"
+    stroke-dasharray="7 5"
+  />
+  {placedBlocks.map((block) => (
+    <g transform={`translate(${hero.x} ${block.y})`}>
+      <rect width={hero.width} height={BLOCK_BAR_HEIGHT} class="box tint" />
+      <text
+        x="12"
+        y={BLOCK_BAR_HEIGHT / 2}
+        dy=".35em"
+        class="name"
+        font-size="13"
+      >
+        {block.name}
+      </text>
+      {block.cells.map((cell) => (
+        <g transform={`translate(${cell.x} ${cell.y})`}>
+          <rect width={cell.width} height={ROW_HEIGHT} class="box" />
+          <text
+            x={cell.width / 2}
+            y={ROW_HEIGHT / 2}
+            dy=".35em"
+            class="field-name"
+            font-size="12.5"
+          >
+            {cell.name}
+          </text>
+        </g>
+      ))}
+    </g>
+  ))}
+
+  <!-- The Hero block, above its free place. The field and both arrows move with it, so they stay joined. -->
+  <g class="drop">
+    <g transform={`translate(${hero.x} ${hero.y})`}>
+      <text
+        x={hero.width}
+        y="-12"
+        class="name"
+        font-size="14"
+        text-anchor="end"
+      >
+        Block
+      </text>
+      <path d={formatHardSide(hero.width, hero.height, 10)} class="side" />
+      <rect width={hero.width} height={BLOCK_BAR_HEIGHT} class="box moving" />
+      <text
+        x="12"
+        y={BLOCK_BAR_HEIGHT / 2}
+        dy=".35em"
+        class="name on-brand"
+        font-size="13"
+      >
+        Hero
+      </text>
+      {heroCells.map((cell) => (
+        <g transform={`translate(${cell.x} ${cell.y})`}>
+          {cell.name === MOVING_FIELD ? (
+            <>
+              <rect width={cell.width} height={ROW_HEIGHT} class="box" />
+              <rect
+                x="5"
+                y="5"
+                width={cell.width - 10}
+                height={ROW_HEIGHT - 10}
+                class="free-place"
+                stroke-width="1.5"
+                stroke-dasharray="5 4"
+              />
+            </>
+          ) : (
+            <>
+              <rect width={cell.width} height={ROW_HEIGHT} class="box moving" />
+              <text
+                x={cell.width / 2}
+                y={ROW_HEIGHT / 2}
+                dy=".35em"
+                class="field-name on-brand"
+                font-size="12.5"
+              >
+                {cell.name}
+              </text>
+            </>
+          )}
+        </g>
+      ))}
+    </g>
+    <path
+      d={`M${heroTip.x} ${hero.y + hero.height + 10}V${heroTip.y - 8}`}
+      class="connector"
+    />
+    <path d={`M${heroTip.x} ${heroTip.y}l-6 -9h12z`} class="arrowhead" />
+
+    <!-- The field, beside its free place in the block. -->
+    <text x={field.x} y={field.y - 12} class="name" font-size="14">
+      Field
+    </text>
+    <g transform={`translate(${field.x} ${field.y})`}>
+      <path d={formatHardSide(field.width, ROW_HEIGHT, 8)} class="side" />
+      <rect width={field.width} height={ROW_HEIGHT} class="box moving" />
+      <text
+        x={field.width / 2}
+        y={ROW_HEIGHT / 2}
+        dy=".35em"
+        class="field-name on-brand"
+        font-size="12.5"
+      >
+        {MOVING_FIELD}
+      </text>
+    </g>
+    <path
+      d={`M${field.x + field.width + 8} ${fieldTip.y}H${fieldTip.x - 6}`}
+      class="connector"
+    />
+    <path d={`M${fieldTip.x} ${fieldTip.y}l-9 -6v12z`} class="arrowhead" />
+  </g>
+</svg>
+
+<style>
+  .box {
+    fill: var(--color-brand-surface);
+    stroke: var(--color-brand-ink);
+    stroke-width: 2;
+  }
+
+  .tint {
+    fill: #dbe6ff;
+  }
+
+  .moving {
+    fill: var(--color-brand);
+  }
+
+  .side {
+    fill: var(--color-brand-ink);
+    stroke: var(--color-brand-ink);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  .free-place {
+    fill: #eef3ff;
+    stroke: var(--color-brand);
+  }
+
+  .connector {
+    fill: none;
+    stroke: var(--color-brand);
+    stroke-width: 3;
+    stroke-linejoin: round;
+  }
+
+  .arrowhead {
+    fill: var(--color-brand);
+  }
+
+  .name {
+    fill: var(--color-brand-ink);
+    font-weight: 600;
+  }
+
+  .field-name {
+    fill: var(--color-brand-ink);
+    font-family: var(--font-mono);
+    font-weight: 500;
+    text-anchor: middle;
+  }
+
+  .on-brand {
+    fill: #ffffff;
+  }
+
+  /*
+   * The block comes down in three jumps and rests above its free place. Then it rises smoothly and
+   * starts again. It rests for most of the loop, so it does not distract from the text beside it.
+   */
+  .drop {
+    animation: drop 5s infinite;
+  }
+
+  @keyframes drop {
+    0% {
+      transform: translateY(-24px);
+      animation-timing-function: steps(3);
+    }
+
+    12% {
+      transform: translateY(0);
+    }
+
+    90% {
+      transform: translateY(0);
+      animation-timing-function: ease-in-out;
+    }
+
+    100% {
+      transform: translateY(-24px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .drop {
+      animation: none;
+    }
+  }
+</style>
