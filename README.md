@@ -1,7 +1,7 @@
 # mostrajs.com
 
 The website of Mostra: the landing page and the documentation of the Mostra packages, built with
-[Astro](https://astro.build) and [Fumadocs](https://fumadocs.dev), and deployed on Netlify.
+[Astro](https://astro.build) and [Fumadocs](https://fumadocs.dev), and deployed on Cloudflare Workers.
 
 ## Where the docs come from
 

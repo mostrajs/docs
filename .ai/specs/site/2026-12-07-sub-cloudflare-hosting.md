@@ -13,8 +13,8 @@ mostrajs.com moves from Netlify to Cloudflare Workers, as static files on the fr
 production deploys until about 2 January 2027, because the team's credits are used up. Its remaining
 credits only keep the sites online.
 
-The site is first checked on a temporary `workers.dev` address. Then the domain switches, and the release
-hook in mostrajs/mostra follows. Netlify stays as the way back for two weeks, then goes.
+The site is first checked on a temporary `workers.dev` address. Then the domain switches, the release hook in
+mostrajs/mostra follows, and Netlify goes.
 
 ## Problem
 
@@ -196,7 +196,7 @@ matches no file, and the visitor still has to get `404.html`.
 | A mail record is changed by mistake | high | mail on the domain | Export the zone first, and touch only the apex A and `www` records | None once compared with the export |
 | Videos do not play in Safari | medium | the home page and the use cases | The video script, checked in Safari before the switch | None once checked |
 | Cloudflare adds its own analytics script next to the site's | low | visit counts | Set Web Analytics to "Enable with JS Snippet installation" | None once checked |
-| The old host is gone when a rollback is needed | medium | the rollback | Keep the Netlify site for two weeks after the switch | Netlify may be offline by itself |
+| The old host is gone when a rollback is needed | medium | the rollback | Delete the Netlify site only after every check passes on the domain | No way back to Netlify. An earlier version in Cloudflare can still be restored |
 
 **Rollout:** the repository builds on both hosts first. The domain switches only after every check passes on
 the `workers.dev` address.
@@ -204,9 +204,8 @@ the `workers.dev` address.
 **Rollback:**
 
 - **A broken deploy** - roll back to an earlier version in Cloudflare, then fix it in a pull request.
-- **A failed move** - remove the domain from the Worker. Restore the A record `75.2.60.5` and the `www` CNAME
-  `mostrajs.netlify.app`, both not proxied. This works only while Netlify keeps the site online, and it brings
-  back the version from before PR #29.
+- **A failed move** - no longer possible to undo, as the user deleted the Netlify site after the checks passed on
+  `mostrajs.com` (user, 2026-12-07).
 
 ## Dependencies
 
@@ -217,15 +216,15 @@ the `workers.dev` address.
 
 ## Acceptance Criteria
 
-- [ ] `mostrajs.com` is served by Cloudflare and shows the `mostra_` names on `/use-cases/pages`.
-- [ ] Every address in "Target Behavior" answers as the table says.
+- [x] `mostrajs.com` is served by Cloudflare and shows the `mostra_` names on `/use-cases/pages`.
+- [x] Every address in "Target Behavior" answers as the table says.
 - [ ] The videos play in Safari on macOS and on iOS.
 - [ ] Search in the docs finds a page.
 - [ ] Each page has one analytics script, and a visit shows in Web Analytics.
-- [ ] A merge into `develop` is published with no manual step.
+- [x] A merge into `develop` is published with no manual step.
 - [ ] The release hook starts a build.
-- [ ] The MX and TXT records equal the export made before the switch.
-- [ ] No file outside `.ai/specs/` names Netlify, except `yarn.lock`.
+- [x] The MX and TXT records equal the ones read before the switch.
+- [x] No file outside `.ai/specs/` names Netlify, except `yarn.lock`.
 
 ## Phasing
 
@@ -304,8 +303,7 @@ the `workers.dev` address.
 3. **P2.3 - Analytics and Netlify's builds** (the user, in both dashboards)
    - **Outcome:** visits are counted once, and Netlify uses no credits on builds of this site.
    - **Areas:** Cloudflare Web Analytics, the build settings of the Netlify site
-   - **Changes:** set Web Analytics to the manual snippet. Stop the builds of the site in Netlify, and keep the
-     site.
+   - **Changes:** set Web Analytics to the manual snippet. The builds in Netlify ended with the site (P3.3).
    - **Verification:** the source of a live page has one analytics script.
 
 ### Phase 3
@@ -329,7 +327,7 @@ the `workers.dev` address.
    - **Verification:** the gate of `SDLC.md`. `git grep -i netlify` finds only specs and `yarn.lock`. After the
      merge, `mostrajs.com` answers and the `workers.dev` address does not.
 
-3. **P3.3 - Netlify goes** (the user, two weeks after P2.1)
+3. **P3.3 - Netlify goes** (the user)
    - **Outcome:** one host.
    - **Areas:** the Netlify site, the secrets of mostrajs/mostra
    - **Changes:** delete the site `mostrajs` in Netlify and the secret `NETLIFY_BUILD_HOOK`.
@@ -337,13 +335,16 @@ the `workers.dev` address.
 
 ## Short Tracker
 
-- `in_progress` - Phase 1 / P1.3: P1.1 and P1.2 are written and pass the gate. The merge starts the first deploy
-- `pending` - Phase 1 / P1.4: the check on `docs.dark-meadow-226e.workers.dev`
-- `pending` - Phase 2: the domain switches, best before 2 January 2027
-- `pending` - Phase 3: the release hook, then the removal of Netlify
+- `done` - Phase 1, except the check of the videos in Safari
+- `done` - Phase 2 / P2.1 and P2.2: `mostrajs.com` and `www.mostrajs.com` answer from Cloudflare
+- `in_progress` - Phase 3 / P3.1 and P3.2: the pull requests in mostrajs/mostra and in this repository
+- `pending` - Phase 3 / P3.1: one build started by the release hook
+- `pending` - Checks by the user: the videos in Safari, the docs search, and a visit in Web Analytics
+- `done` - Phase 3 / P3.3: the Netlify site and its secret are deleted
 
 ## Short Changelog
 
+- 2026-12-07 - The domain switched, and the Netlify site is deleted at once instead of after two weeks (user).
 - 2026-12-07 - Approved, with `wrangler` as a dev dependency, and phase 1 started (user).
 - 2026-12-07 - Workers, as the user connected the repository as the Worker `docs`. The build passed, and the
   deploy waits for `wrangler.jsonc`.

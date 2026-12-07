@@ -16,11 +16,9 @@ const pageUrl = new URL(
   Astro.site
 ).href
 const imageUrl = image && new URL(image, Astro.site).href
-// Only a host's build of the live site loads Cloudflare Web Analytics: Netlify sets CONTEXT, Cloudflare
-// sets WORKERS_CI_BRANCH. `yarn dev`, `yarn preview` and CI have neither.
-const loadsAnalytics =
-  process.env.CONTEXT === "production" ||
-  process.env.WORKERS_CI_BRANCH === "develop"
+// Cloudflare sets WORKERS_CI_BRANCH, and its build of develop goes live. `yarn dev`, `yarn preview` and
+// CI do not have it, so they send nothing to Cloudflare Web Analytics.
+const loadsAnalytics = process.env.WORKERS_CI_BRANCH === "develop"
 const analyticsBeacon = JSON.stringify({ token: cloudflareAnalyticsToken })
 ---
 

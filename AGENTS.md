@@ -71,7 +71,7 @@ explicit approval, `Never` has no exception. How a change lands and is deployed 
 - **Never run `yarn install`, `yarn dev`, or another long-running or dependency-install command.** The user
   runs them; tell them what to run and what to check.
 - **Never edit `content/docs/cms/**/*.mdx` or `public/docs-assets/`.** The next sync overwrites them.
-- **Never put a secret in the repository**: a Netlify build hook URL, a token or an `.env` value.
+- **Never put a secret in the repository**: a Cloudflare deploy hook URL, a token or an `.env` value.
 
 ---
 
