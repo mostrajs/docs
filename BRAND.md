@@ -32,6 +32,10 @@ Both know Medusa, so the text never explains Medusa. Both want to see what Mostr
 - With a link to the docs page that says the same in full.
 - With a number only when the number is true and checkable, such as the Medusa versions Mostra supports.
 
+An illustration proves nothing, so it never replaces a screen. It explains how things relate, such as
+fields that make a block. It uses the real names from the code and the Admin, and it is drawn as a scheme
+that nobody takes for a screen of the Admin.
+
 ## Words
 
 Use these:

@@ -1,6 +1,7 @@
 ---
 import { getImage } from "astro:assets"
 import heroVideoPoster from "@/assets/home/hero-video-poster.png"
+import BlocksIllustration from "@/components/home/blocks-illustration.astro"
 import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
 import { cmsRepository, cmsSetupRoute } from "@/lib/shared"
 
@@ -16,33 +17,40 @@ const poster = await getImage({
 })
 ---
 
-<section class="mx-auto flex w-full max-w-7xl flex-col items-center px-6 pt-10 pb-10 text-center md:pt-24 md:pb-12">
-  <h1 class="max-w-3xl text-3xl font-semibold tracking-tight text-balance md:text-5xl">
-    {formatWithNonBreakingSpaces(
-      "Content for your Medusa store, kept in your Medusa project"
-    )}
-  </h1>
-  <p class="mt-4 max-w-2xl text-base text-balance text-fd-muted-foreground md:mt-5 md:text-lg">
-    {formatWithNonBreakingSpaces(
-      "Mostra is a CMS that runs inside Medusa. You define content as data models, editors manage it in the Medusa Admin, and your storefront reads what they publish from the Store API."
-    )}
-  </p>
+<section class="mx-auto grid w-full max-w-7xl items-center gap-x-14 gap-y-10 px-6 pt-10 pb-10 md:gap-y-14 md:pt-20 md:pb-12 lg:grid-cols-[minmax(0,1fr)_460px] xl:grid-cols-[minmax(0,1fr)_520px]">
+  <div>
+    <h1 class="max-w-3xl text-3xl font-semibold tracking-tight text-balance md:text-5xl lg:text-4xl xl:text-5xl">
+      {formatWithNonBreakingSpaces(
+        "Content for your Medusa store, kept in your Medusa project"
+      )}
+    </h1>
+    <p class="mt-4 max-w-2xl text-base text-fd-muted-foreground md:mt-5 md:text-lg">
+      {formatWithNonBreakingSpaces(
+        "Mostra is a CMS that runs inside Medusa. You define content as data models, editors manage it in the Medusa Admin, and your storefront reads what they publish from the Store API."
+      )}
+    </p>
 
-  <div class="mt-6 flex flex-wrap justify-center gap-3 md:mt-8">
-    <a
-      href={cmsSetupRoute}
-      class="rounded-full bg-fd-primary px-5 py-2.5 text-sm font-medium text-fd-primary-foreground"
-    >
-      Get started
-    </a>
-    <a
-      href={cmsRepository.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="rounded-full border border-fd-border px-5 py-2.5 text-sm font-medium"
-    >
-      View on GitHub
-    </a>
+    <div class="mt-6 flex flex-wrap gap-3 md:mt-8">
+      <a
+        href={cmsSetupRoute}
+        class="rounded-full bg-fd-primary px-5 py-2.5 text-sm font-medium text-fd-primary-foreground"
+      >
+        Get started
+      </a>
+      <a
+        href={cmsRepository.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-full border border-fd-border px-5 py-2.5 text-sm font-medium"
+      >
+        View on GitHub
+      </a>
+    </div>
+  </div>
+
+  <!-- Only beside the text: in one column the video follows the text, as it shows the product itself. -->
+  <div class="hidden lg:block">
+    <BlocksIllustration />
   </div>
 
   <!--
@@ -50,7 +58,7 @@ const poster = await getImage({
     create-and-publish-page-site). It plays muted in a loop. When it has not started after a moment,
     as when a browser saves power or the visitor asks for less motion, a play button shows over it.
   -->
-  <div class="relative mt-10 w-full md:mt-14" data-hero-video>
+  <div class="relative w-full lg:col-span-2" data-hero-video>
     <video
       autoplay
       muted
