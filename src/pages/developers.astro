@@ -1,8 +1,10 @@
 ---
+import FieldTypes from "@/components/features/field-types.astro"
 import OwnModels from "@/components/features/own-models.astro"
 import LinkCardGrid from "@/components/link-card-grid.astro"
 import ProductPage from "@/components/product-page.astro"
 import { developersPage } from "@/lib/developers/constants/developers-page"
+import { firstCollectionStep } from "@/lib/developers/constants/first-collection-step"
 import { cmsDocsRoute } from "@/lib/shared"
 
 /**
@@ -38,8 +40,13 @@ const capabilities = [
 ]
 ---
 
-<ProductPage {...developersPage} image="/og/developers.webp">
+<ProductPage
+  {...developersPage}
+  image="/og/developers.webp"
+  nextStep={firstCollectionStep}
+>
   <OwnModels />
+  <FieldTypes />
   <LinkCardGrid
     heading="For your own code"
     text="Mostra runs inside Medusa, so your routes, subscribers, and Admin code use it the way they use the rest of Medusa"

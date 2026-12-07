@@ -45,6 +45,8 @@
   --color-brand: #1d4ed8;
   --color-brand-ink: #000319;
   --color-brand-surface: #ffffff;
+  /* The docs' frame, around the page panel, and the header and the footer of every page. */
+  --color-brand-frame: hsl(232, 20%, 95.5%);
 
   --color-fd-primary: #1d4ed8;
   --color-fd-primary-foreground: #ffffff;
@@ -66,12 +68,12 @@
 }
 
 /*
- * Dark mode is built on Codee's ink: the ink itself frames the docs and colors the sidebar, and the
- * page panel and the home page's background are a lighter navy. The brand blue is lightened to stay
- * readable on navy.
+ * Dark mode, which only the docs and the tutorials have, is built on Codee's ink: the ink itself frames
+ * the docs and colors the sidebar, and the page panel is a lighter navy. The brand blue is lightened to
+ * stay readable on navy.
  */
 .dark {
-  --color-brand-surface: hsl(232, 45%, 12%);
+  --color-brand-frame: #000319;
 
   --color-fd-primary: #5b8def;
   --color-fd-primary-foreground: #ffffff;
@@ -83,7 +85,7 @@
   --color-fd-muted-foreground: hsl(232, 18%, 70%);
   --color-fd-popover: hsl(232, 50%, 10%);
   --color-fd-popover-foreground: hsl(232, 20%, 88%);
-  --color-fd-card: #000319;
+  --color-fd-card: var(--color-brand-frame);
   --color-fd-card-foreground: hsl(232, 25%, 96%);
   --color-fd-border: hsla(232, 50%, 70%, 14%);
   --color-fd-secondary: hsl(232, 45%, 13%);
@@ -105,7 +107,7 @@
  */
 html:not(.dark) #fd-spacious-layout {
   --color-fd-background: #ffffff;
-  --color-fd-card: hsl(232, 20%, 95.5%);
+  --color-fd-card: var(--color-brand-frame);
   --color-fd-muted: hsl(232, 20%, 97%);
   --color-fd-muted-foreground: hsl(232, 8%, 40%);
   --color-fd-border: hsla(232, 20%, 80%, 55%);

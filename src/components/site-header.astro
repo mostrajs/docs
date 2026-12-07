@@ -1,8 +1,16 @@
 ---
 import ComingSoonLabel from "@/components/coming-soon-label.astro"
+import GithubIcon from "@/components/github-icon.astro"
 import { MostraWordmark } from "@/components/mostra-wordmark"
 import { siteMenus } from "@/lib/navigation/constants/site-menus"
 import { cmsRepository, cmsSetupRoute } from "@/lib/shared"
+
+interface Props {
+  /** Whether the page is in the docs layout: the header spans the window and has the theme button. */
+  isDocs?: boolean
+}
+
+const { isDocs = false } = Astro.props
 
 /** Opens a link to another site in a new tab. */
 const EXTERNAL_LINK_ATTRIBUTES = {
@@ -23,9 +31,14 @@ function isExternal(url: string): boolean {
 
 <header
   data-site-header
-  class="sticky top-0 z-40 border-b border-fd-border bg-fd-background/80 backdrop-blur-lg"
+  class="sticky top-0 z-40 border-b border-fd-border bg-brand-frame"
 >
-  <div class="mx-auto flex h-14 w-full max-w-7xl items-center gap-8 px-6">
+  <div
+    class:list={[
+      "mx-auto flex h-14 w-full items-center gap-8 px-6",
+      !isDocs && "max-w-7xl",
+    ]}
+  >
     <a href="/" class="shrink-0" aria-label="Mostra, home">
       <MostraWordmark />
     </a>
@@ -34,7 +47,7 @@ function isExternal(url: string): boolean {
       <ul class="flex items-center gap-1">
         {siteMenus.map((menu, menuIndex) =>
           menu.columns ? (
-            <li class="group relative" data-dropdown>
+            <li class="group relative flex h-14 items-center" data-dropdown>
               <div class="flex items-center">
                 {menu.url ? (
                   <>
@@ -91,14 +104,15 @@ function isExternal(url: string): boolean {
                 )}
               </div>
 
-              <!-- The padding above the panel keeps the hover alive on the way down from the item. -->
+              <!-- The item is as tall as the bar, so the panel hangs from the header's line, which is its top
+                   border, 1px below the item. The offset to the left sets its text under the item's. -->
               <div
                 id={`site-menu-${menuIndex}`}
-                class="invisible absolute top-full left-1/2 -translate-x-1/2 pt-2 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-data-open:visible group-data-open:opacity-100"
+                class="invisible absolute top-full -left-2.25 pt-px opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-data-open:visible group-data-open:opacity-100"
               >
-                <div class="flex gap-10 rounded-xl border border-fd-border bg-fd-popover p-5 text-fd-popover-foreground shadow-lg">
+                <div class="flex min-w-112 gap-10 rounded-b-xl border border-t-0 border-fd-border bg-fd-popover p-5 text-fd-popover-foreground shadow-lg">
                   {menu.columns.map((column) => (
-                    <div>
+                    <div class="flex-1">
                       <p class="text-xs font-medium tracking-[0.18em] whitespace-nowrap text-fd-muted-foreground uppercase">
                         {column.heading}
                       </p>
@@ -147,48 +161,43 @@ function isExternal(url: string): boolean {
         aria-label="Mostra on GitHub"
         class="rounded-md p-2 text-fd-muted-foreground transition-colors hover:text-fd-foreground"
       >
-        <svg
-          class="size-5"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          aria-hidden="true"
-        >
-          <path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"></path>
-        </svg>
+        <GithubIcon />
       </a>
 
-      <button
-        type="button"
-        data-theme-toggle
-        aria-label="Switch between light and dark"
-        class="rounded-md p-2 text-fd-muted-foreground transition-colors hover:text-fd-foreground"
-      >
-        <svg
-          class="size-5 dark:hidden"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
+      {isDocs && (
+        <button
+          type="button"
+          data-theme-toggle
+          aria-label="Switch between light and dark"
+          class="rounded-md p-2 text-fd-muted-foreground transition-colors hover:text-fd-foreground"
         >
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-        </svg>
-        <svg
-          class="hidden size-5 dark:block"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-        </svg>
-      </button>
+          <svg
+            class="size-5 dark:hidden"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg
+            class="hidden size-5 dark:block"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      )}
 
       <a
         href={cmsSetupRoute}
@@ -229,7 +238,10 @@ function isExternal(url: string): boolean {
   >
     <nav
       aria-label="Main"
-      class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 py-6"
+      class:list={[
+        "mx-auto flex w-full flex-col gap-6 px-6 py-6",
+        !isDocs && "max-w-7xl",
+      ]}
     >
       {siteMenus.map((menu) => (
         <div>
@@ -279,7 +291,7 @@ function isExternal(url: string): boolean {
 </header>
 
 <script>
-  /** The `localStorage` key the docs' next-themes reads, so both sides keep one theme. */
+  /** The `localStorage` key the docs' next-themes reads, so the button and the docs keep one theme. */
   const THEME_KEY = "theme"
 
   /**
@@ -327,7 +339,7 @@ function isExternal(url: string): boolean {
   }
 
   /**
-   * Switches between the light and the dark theme, and saves the choice for the docs too.
+   * Switches the docs between the light and the dark theme, and saves the choice.
    */
   function toggleTheme(): void {
     const isDark = !document.documentElement.classList.contains("dark")

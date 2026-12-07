@@ -1,6 +1,8 @@
 ---
 import FeatureGrid from "@/components/features/feature-grid.astro"
+import NextStep from "@/components/next-step.astro"
 import MarketingLayout from "@/layouts/MarketingLayout.astro"
+import { firstCollectionStep } from "@/lib/developers/constants/first-collection-step"
 import { featureAreas } from "@/lib/features/constants/feature-areas"
 import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
 
@@ -47,4 +49,6 @@ const description =
       </div>
     </section>
   ))}
+
+  <NextStep {...firstCollectionStep} surface />
 </MarketingLayout>

@@ -152,7 +152,7 @@ export const features: Feature[] = [
     slug: "field-types",
     title: "Fields for any content",
     summary: "Thirteen field types, from plain text to links between documents",
-    area: "customization",
+    area: "editing",
     status: "available",
     docsUrl: `${cmsDocsRoute}/fields`,
     capabilities: [
@@ -269,7 +269,7 @@ export const features: Feature[] = [
     slug: "own-fields",
     title: "Your own fields",
     summary: "Use Mostra's fields, or bring your own components",
-    area: "customization",
+    area: "editing",
     status: "available",
     docsUrl: `${cmsDocsRoute}/field-components`,
     capabilities: [
@@ -296,7 +296,7 @@ export const features: Feature[] = [
     title: "Your Content section",
     summary:
       "Arrange the Content section and its forms the way your team works",
-    area: "customization",
+    area: "editing",
     status: "available",
     docsUrl: `${cmsDocsRoute}/admin#routes`,
     capabilities: [

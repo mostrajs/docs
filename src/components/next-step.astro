@@ -1,0 +1,35 @@
+---
+import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
+
+/** The props of a page's next step: what the reader gets from it, and the page that takes them there. */
+interface Props {
+  heading: string
+  text: string
+  link: { text: string; url: string }
+  /** Sets the section on a background of its own, for a page where the section above has the page's. */
+  surface?: boolean
+}
+
+const { heading, text, link, surface = false } = Astro.props
+---
+
+<section
+  class:list={["border-t border-fd-border", surface && "bg-brand-surface"]}
+>
+  <div class="mx-auto flex w-full max-w-7xl flex-col items-start gap-6 px-6 py-12 md:flex-row md:items-center md:justify-between md:py-16">
+    <div class="max-w-2xl">
+      <h2 class="text-2xl font-semibold tracking-tight text-balance md:text-3xl">
+        {formatWithNonBreakingSpaces(heading)}
+      </h2>
+      <p class="mt-3 text-fd-muted-foreground">
+        {formatWithNonBreakingSpaces(text)}
+      </p>
+    </div>
+    <a
+      href={link.url}
+      class="shrink-0 rounded-full bg-fd-primary px-5 py-2.5 text-sm font-medium text-fd-primary-foreground"
+    >
+      {link.text}
+    </a>
+  </div>
+</section>

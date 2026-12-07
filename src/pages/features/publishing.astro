@@ -5,7 +5,7 @@ import moreValidation from "@/assets/home/more-validation.png"
 import publishingHeader from "@/assets/features/publishing-header.png"
 import FeatureRow from "@/components/features/feature-row.astro"
 import ProductPage from "@/components/product-page.astro"
-import { cmsDocsRoute } from "@/lib/shared"
+import { cmsDocsRoute, tutorialsRoute } from "@/lib/shared"
 
 /**
  * How content goes from a draft to the store, restated from the docs and linked to the page that
@@ -38,6 +38,14 @@ const rows: ComponentProps<typeof FeatureRow>[] = [
 
 <ProductPage
   area="publishing"
+  nextStep={{
+    heading: "Publish your first product page",
+    text: "Set up a collection with drafts, fill in a page, and publish it when it is ready",
+    link: {
+      text: "Follow the tutorial",
+      url: `${tutorialsRoute}/product-pages`,
+    },
+  }}
   headerImage={{
     src: publishingHeader,
     alt: "A draft page's status with its Publish button, and in front of it the same page published with changes, with Publish changes and Unpublish",
