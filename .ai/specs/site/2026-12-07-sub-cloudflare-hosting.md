@@ -2,6 +2,7 @@
 
 **Date:** 2026-12-07
 **Status:** active
+**Task:** MOS-54
 **Area:** tooling
 **Related:** [main-spec](./2026-12-05-main-spec.md)
 

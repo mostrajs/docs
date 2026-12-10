@@ -45,6 +45,7 @@ explicit approval, `Never` has no exception. How a change lands and is deployed 
   - Every other page: https://fumadocs.dev/llms.txt
 - **MUST keep the landing page Astro.** A section is an `.astro` component that ships no JavaScript; a
   React island (`client:*`) is added only for what needs interaction in the browser.
+- **Every spec has a `**Task:**` line.** The agent keeps the task in step with taskforce.
 - **MUST record non-obvious findings** as one kebab-case record in `.ai/lessons/` plus one row in the
   [.ai/lessons.md](.ai/lessons.md) catalog, per `codee-lessons`.
 - **MUST commit a rename before the content change**, so git records it as `R` and not `RM`.

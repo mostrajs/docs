@@ -9,8 +9,8 @@
       "sourceType": "github"
     },
     "codee-generate-pr-description": {
-      "commit": "7f38fe6c4c3646da219153b88949ff3d879c64b3",
-      "computedHash": "4002d39308aed807a5fa367c81262bf9928349e841ec6f3b85c33272780adfcf",
+      "commit": "45c2e0575584214df3a7c09b1529094dc1de6968",
+      "computedHash": "daa3faf161e2043633598d66382cd781c7cba43b2ed211a2e4a62a9ed2cfa3f8",
       "installMode": "copy",
       "skillPath": "general/codee-generate-pr-description/SKILL.md",
       "source": "codee-sh/codee-skills",
@@ -57,8 +57,8 @@
       "sourceType": "github"
     },
     "codee-spec-writing": {
-      "commit": "7f38fe6c4c3646da219153b88949ff3d879c64b3",
-      "computedHash": "8a6966969c7a696c4c58cb70756515dcb7759b348e2a6c72799a5760718797a0",
+      "commit": "45c2e0575584214df3a7c09b1529094dc1de6968",
+      "computedHash": "2ef0cf93662836adf0b8d60b60e9fab82146d3d553661642f038ff13bace486a",
       "installMode": "copy",
       "skillPath": "general/codee-spec-writing/SKILL.md",
       "source": "codee-sh/codee-skills",

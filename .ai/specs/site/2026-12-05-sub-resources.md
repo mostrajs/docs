@@ -2,6 +2,7 @@
 
 **Date:** 2026-12-05
 **Status:** active
+**Task:** MOS-39
 **Area:** frontend
 **Related:** [main-spec](./2026-12-05-main-spec.md)
 
