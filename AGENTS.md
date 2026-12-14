@@ -54,6 +54,26 @@ explicit approval, `Never` has no exception. How a change lands and is deployed 
 
 ---
 
+## Copy
+
+The voice, the words, the names and the calls to action are in the brand's pages:
+`taskforce docs show wiki/brand --space mostra`. This section holds only the rules of the site.
+
+The rules for the site's marketing text: the landing page and the site's other pages. The docs' prose
+follows `codee-technical-writing`, and the text the Admin shows follows `codee-ui-copy`.
+
+- **A screen of the demo store proves a claim**, never a mock-up.
+- **An illustration proves nothing**, so it never replaces a screen. It explains how things relate, such
+  as fields that make a block. It uses the real names from the code and the Admin, and it is drawn as a
+  scheme that nobody takes for a screen of the Admin.
+- **The trust strip gives the lowest Medusa version**, "For Medusa from 2.22.7", with Medusa's wordmark.
+- **Headings are in sentence case.**
+- **Paragraphs are short.** Prose argues better than a bullet list.
+- **No emoji, no decorative arrows, and no bold for emphasis** in running text.
+- **The site and the packages' descriptions are in English only.**
+
+---
+
 ## Ask First
 
 - **Before implementing anything.** Describing, analyzing, reviewing, and planning are the default. Create
@@ -99,9 +119,9 @@ listed skills. Report any unavailable skill, and any file no row matches.
 |------|-------|--------|
 | Bug report, before proposing or writing a fix | | `codee-root-cause` |
 | TypeScript implementation or review, naming a function or a file, placing a helper | `**/*.ts`, `**/*.tsx`, `**/*.astro` | `codee-ts-code-conventions` |
-| User-facing text on the site | `src/pages/**`, `src/components/**`, `src/layouts/**` | `codee-ui-copy`, and [BRAND.md](BRAND.md) for marketing text |
+| User-facing text on the site | `src/pages/**`, `src/components/**`, `src/layouts/**` | `codee-ui-copy`, and [Copy](#copy) for marketing text |
 | The text of a CMS docs page, in mostrajs/mostra | `content/docs/cms/**` | `codee-medusa-plugin-docs`, `codee-technical-writing`, `codee-writing-style` |
-| Any other English prose: a spec, a note, a lesson, a PR description, the site's marketing text, BRAND.md | `.ai/**/*.md`, `AGENTS.md`, `CODE_REVIEW.md`, `SDLC.md`, `README.md`, `BRAND.md` | `codee-writing-style` |
+| Any other English prose: a spec, a note, a lesson, a PR description, the site's marketing text | `.ai/**/*.md`, `AGENTS.md`, `CODE_REVIEW.md`, `SDLC.md`, `README.md` | `codee-writing-style` |
 | Write or restructure specifications | `.ai/specs/**` | `codee-spec-writing` |
 | Working notes | `.ai/notes/**` | `codee-spec-notes` |
 | Non-obvious finding worth recording, or looking one up | `.ai/lessons/**`, `.ai/lessons.md` | `codee-lessons` |
