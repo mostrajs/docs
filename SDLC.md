@@ -66,17 +66,17 @@ CMS docs, fails on a link to a missing page or heading, and renders every page.
 Cloudflare Workers Builds runs `yarn run build`, then `npx wrangler deploy`, which reads `wrangler.jsonc`:
 
 1. **Every push to `develop`** - a merged PR - builds and publishes production.
-2. **A release of `@mostrajs/cms`** changes the docs without a change here. Its release workflow calls the
-   site's Cloudflare deploy hook once the package is published (secret `DOCS_DEPLOY_HOOK` in
-   mostrajs/mostra). When that step fails, start the build by hand: in the Cloudflare dashboard, open the
-   Worker `docs` and retry its latest build of `develop`.
+2. **A push to `develop` of mostrajs/mostra that changes `packages/cms/docs/`** changes the docs without a
+   change here. Its workflow `.github/workflows/docs-site.yml` calls the site's Cloudflare deploy hook
+   (secret `DOCS_DEPLOY_HOOK` in mostrajs/mostra). When that step fails, start the build by hand: in the
+   Cloudflare dashboard, open the Worker `docs` and retry its latest build of `develop`.
 
 A pull request gets no deploy preview, as preview builds are turned off in the Cloudflare settings. CI
 (`validate`) builds the site for it instead.
 
-The docs always come from the latest release tag of `@mostrajs/cms`, `@mostrajs/cms@<version>`
-(`scripts/sync-docs.ts`), so text merged
-into its `develop` reaches the site only with its next release.
+The docs come from `develop` of mostrajs/mostra (`scripts/sync-docs.ts`). The docs of a feature are
+merged there once its release is out, as "Docs" in the SDLC.md of mostrajs/mostra says, and a fix to a
+page is merged when it is ready.
 
 The features (`src/lib/features/constants/features.ts`) list what Mostra does today and what comes soon.
 When a release of a Mostra package ships a coming feature, the next change of the site makes it

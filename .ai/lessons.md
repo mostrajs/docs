@@ -20,7 +20,7 @@ durable rule.
 
 ## docs-sync
 
-- [A change to the CMS docs map lands after its release](lessons/a-change-to-the-cms-docs-map-lands-after-its-release.md) - area:docs-sync; topic:cloudflare
+- [A change to the CMS docs map lands after the docs](lessons/a-change-to-the-cms-docs-map-lands-after-the-docs.md) - area:docs-sync; topic:cloudflare
 
 ## tooling
 

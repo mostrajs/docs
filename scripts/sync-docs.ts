@@ -13,10 +13,10 @@
  * the site does not render, or when two files become one route.
  *
  * Source, by precedence:
- * - CMS_DOCS_DIR: the root of a local checkout of mostrajs/mostra, to preview unreleased docs;
+ * - CMS_DOCS_DIR: the root of a local checkout of mostrajs/mostra, to preview docs not merged yet;
  * - CMS_DOCS_REF: a branch or tag to clone;
- * - otherwise the latest release tag, @mostrajs/cms@<major>.<minor>.<patch>, or before the first one,
- *   v<major>.<minor>.<patch>.
+ * - otherwise develop, where the docs of a feature are merged once its release is out (SDLC.md of
+ *   mostrajs/mostra, "Docs").
  *
  * A checkout with packages/cms/docs is the monorepo. One without it is a release from before the
  * monorepo, mostrajs/cms, whose docs/ sat at the root.
@@ -44,9 +44,6 @@ const PACKAGE_DIR = "packages/cms"
 const EDIT_BRANCH = "develop"
 const DOCS_ROUTE = "/docs/cms"
 const ASSETS_ROUTE = "/docs-assets/cms"
-const RELEASE_TAG_PATTERN = /^@mostrajs\/cms@(\d+)\.(\d+)\.(\d+)$/
-// The CMS's releases from before the monorepo, v0.1.0 to v0.2.2, read until the first tag above exists.
-const LEGACY_RELEASE_TAG_PATTERN = /^v(\d+)\.(\d+)\.(\d+)$/
 const GIT_TIMEOUT_MS = 60_000
 const GIT_MAX_ATTEMPTS = 3
 const GIT_RETRY_DELAY_MS = 2_000
@@ -235,58 +232,6 @@ async function fetchGitOutput(args: string[]): Promise<string> {
 }
 
 /**
- * Finds the highest version among the tags that match a pattern.
- *
- * @param tags - The repository's tag names.
- * @param pattern - A pattern whose three groups are the major, minor and patch version.
- * @returns The tag of the highest version, or undefined when no tag matches.
- */
-function findHighestTag(tags: string[], pattern: RegExp): string | undefined {
-  const releases = tags.flatMap((tag) => {
-    const version = tag.match(pattern)
-    return version ? [{ tag, parts: version.slice(1).map(Number) }] : []
-  })
-
-  releases.sort((left, right) => {
-    const index = left.parts.findIndex(
-      (part, partIndex) => part !== right.parts[partIndex]
-    )
-    return index === -1 ? 0 : left.parts[index] - right.parts[index]
-  })
-
-  return releases.at(-1)?.tag
-}
-
-/**
- * Reads the release tags of the source repository and returns the highest version of the CMS, or of
- * its releases from before the monorepo while it has none of its own.
- *
- * @returns The latest release tag, such as `@mostrajs/cms@0.2.3` or `v0.2.2`.
- */
-async function fetchLatestReleaseTag(): Promise<string> {
-  const output = await fetchGitOutput([
-    "ls-remote",
-    "--tags",
-    "--refs",
-    `${REPOSITORY_URL}.git`,
-  ])
-  const tags = output
-    .split("\n")
-    .flatMap((line) => line.split("refs/tags/")[1]?.trim() ?? [])
-  const tag =
-    findHighestTag(tags, RELEASE_TAG_PATTERN) ??
-    findHighestTag(tags, LEGACY_RELEASE_TAG_PATTERN)
-
-  if (!tag) {
-    throw new Error(
-      `${REPOSITORY_URL} has no release tag matching @mostrajs/cms@<major>.<minor>.<patch> or v<major>.<minor>.<patch>`
-    )
-  }
-
-  return tag
-}
-
-/**
  * Finds the CMS's folder in a checkout: the monorepo's package, or the root of a release from before
  * the monorepo.
  *
@@ -320,7 +265,7 @@ async function fetchSourceDir(): Promise<DocsSource> {
     }
   }
 
-  const ref = process.env.CMS_DOCS_REF || (await fetchLatestReleaseTag())
+  const ref = process.env.CMS_DOCS_REF || EDIT_BRANCH
   const dir = await mkdtemp(path.join(tmpdir(), "mostra-cms-docs-"))
   await fetchGitOutput([
     "clone",
