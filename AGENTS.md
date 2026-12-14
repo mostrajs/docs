@@ -33,9 +33,9 @@ explicit approval, `Never` has no exception. How a change lands and is deployed 
   parent's, with a `meta.json` of its own for its title. A page no `meta.json` names is built but left
   out of the sidebar; `yarn sync:docs` warns about it. A `meta.json` with `"root": true` lists `"index"`
   in its `pages` too: [a-fumadocs-root-folder-takes-no-index-page-by-itself](.ai/lessons/a-fumadocs-root-folder-takes-no-index-page-by-itself.md).
-- **MUST merge a change that follows a new CMS docs map after the `@mostrajs/cms` release that carries
-  it**, as the site syncs the latest release:
-  [a-change-to-the-cms-docs-map-lands-after-its-release](.ai/lessons/a-change-to-the-cms-docs-map-lands-after-its-release.md).
+- **MUST merge a change that follows a new CMS docs map after that map reaches `develop` of
+  mostrajs/mostra**, as the site syncs that branch:
+  [a-change-to-the-cms-docs-map-lands-after-the-docs](.ai/lessons/a-change-to-the-cms-docs-map-lands-after-the-docs.md).
 - **MUST check the Fumadocs docs before using its APIs.** They may differ from what you remember:
   - Writing pages: https://fumadocs.dev/docs/astro/markdown.md
   - Organizing pages and folders: https://fumadocs.dev/docs/astro/page-conventions.md
@@ -105,8 +105,8 @@ follows `codee-technical-writing`, and the text the Admin shows follows `codee-u
 | Format | `yarn format:check` |
 | Build, with the docs sync and its link check | `yarn build` |
 
-`yarn sync:docs` alone syncs the docs from the latest release of `@mostrajs/cms`. `CMS_DOCS_DIR=<path to a
-checkout> yarn sync:docs` syncs them from a local checkout instead, to preview docs not released yet.
+`yarn sync:docs` alone syncs the docs from `develop` of mostrajs/mostra. `CMS_DOCS_DIR=<path to a
+checkout> yarn sync:docs` syncs them from a local checkout instead, to preview docs not merged yet.
 
 ---
 

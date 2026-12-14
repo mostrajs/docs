@@ -9,10 +9,10 @@ The text of the CMS docs is written in `packages/cms/docs/` of
 [mostrajs/mostra](https://github.com/mostrajs/mostra), the Mostra monorepo. `scripts/sync-docs.ts` copies it into
 `content/docs/cms/` as MDX pages before every `yarn dev` and `yarn build`:
 
-- by default from the latest release tag of the CMS, `@mostrajs/cms@<version>`, or `v<version>` for a
-  release from before the monorepo, whose `docs/` sat at the root;
-- from a branch or tag with `CMS_DOCS_REF=<ref>`;
-- from a local checkout with `CMS_DOCS_DIR=<path to its root>`, to preview docs not released yet.
+- by default from `develop`, where the docs of a feature are merged once its release is out;
+- from a branch or tag with `CMS_DOCS_REF=<ref>`, or `v<version>` for a release from before the
+  monorepo, whose `docs/` sat at the root;
+- from a local checkout with `CMS_DOCS_DIR=<path to its root>`, to preview docs not merged yet.
 
 The sidebar's order and groups are the `meta.json` files under `content/docs/cms/`, which belong to this
 repository; the pages next to them are generated and not committed.
@@ -30,7 +30,7 @@ The docs are GitHub Markdown, so they read the same on GitHub and on the site. T
 | The first sentence of the first paragraph | The page's description, in its meta tags |
 | A relative link to a docs page, with its anchor | The page's route |
 | A relative link to an image or a video (`.png`, `.jpg`, `.gif`, `.webp`, `.avif`, `.svg`, `.mp4`, `.webm`, `.mov`) | A copy of the file under `/docs-assets/cms/` |
-| A relative link to any other file of the repository | The file on GitHub, at the synced tag |
+| A relative link to any other file of the repository | The file on GitHub, at the synced branch or tag |
 | A GitHub alert, `> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]` | A callout |
 | Code blocks in a row with `tab="<label>"` in their info string, such as ```` ```ts tab="JS SDK" ```` | One block with a tab per label |
 | An HTML comment | Nothing, as on GitHub |
