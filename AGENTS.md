@@ -127,4 +127,5 @@ listed skills. Report any unavailable skill, and any file no row matches.
 | Non-obvious finding worth recording, or looking one up | `.ai/lessons/**`, `.ai/lessons.md` | `codee-lessons` |
 | Code review of any scope: a change, the code a spec built, a domain, files, or a folder | the scope the user names | `codee-code-review` |
 | Pull request description | `.ai/pr-description.md` | `codee-generate-pr-description` |
+| The process: branches, the PR script, CI, the deploy | `SDLC.md`, `.github/**`, `scripts/create-pr.sh`, `package.json`, `wrangler.jsonc` | `codee-site-delivery` |
 | New agent skill | | `codee-skill-creator` |

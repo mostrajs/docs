@@ -40,6 +40,14 @@
       "source": "codee-sh/codee-skills",
       "sourceType": "github"
     },
+    "codee-site-delivery": {
+      "commit": "ba01eb7c1bd4f0724ae9de130bcf7bc87aa8e93a",
+      "computedHash": "97148c93bd7f682d38dbd7f0019e6c05c55590bd2022214a9f9a0358f76995ab",
+      "installMode": "copy",
+      "skillPath": "general/codee-site-delivery/SKILL.md",
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
+    },
     "codee-skill-creator": {
       "commit": "7f38fe6c4c3646da219153b88949ff3d879c64b3",
       "computedHash": "f082aa6b610fc8fd44eba1f4ff64e2697dddfbf711e7d3305cb67285443e9c48",
