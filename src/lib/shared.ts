@@ -5,7 +5,7 @@ export const appName = "Mostra"
 export const brandBlue = "#1D4ED8"
 /**
  * The home page's description, the opening sentence of the plugin's README without the Medusa version,
- * which BRAND.md keeps to the texts that state compatibility.
+ * which the brand keeps to the texts that state compatibility.
  */
 export const homeDescription =
   "Mostra is a CMS for Medusa that keeps your content in your store's own project."

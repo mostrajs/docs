@@ -16,7 +16,7 @@ Resources menu, after Developers, with three sections (user, 2026-12-05):
   Mostra". Not "Guides", as the docs already have the User guide.
 - **Blog** at `/blog/<slug>` - releases, announcements, decisions, and opinion.
 - **Compare** at `/compare/<tool>` - a page for each tool, kept up to date in place, with facts checked
-  against the tool's docs, its version, and the date of the check (BRAND.md).
+  against the tool's docs, its version, and the date of the check.
 
 They ship in that order. The tutorials come first, one for each use case: product pages, pages, and settings. Each takes
 the code off its use case.
