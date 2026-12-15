@@ -12,7 +12,6 @@ export const useCases: UseCase[] = [
     route: `${useCasesRoute}/pages`,
     docsUrl: `${cmsDocsRoute}/blocks`,
     tutorialUrl: `${tutorialsRoute}/pages`,
-    shareScreenshot: "src/assets/use-cases/pages-header.png",
   },
   {
     slug: "product-pages",
@@ -24,7 +23,6 @@ export const useCases: UseCase[] = [
     route: `${useCasesRoute}/product-pages`,
     docsUrl: `${cmsDocsRoute}/models`,
     tutorialUrl: `${tutorialsRoute}/product-pages`,
-    shareScreenshot: "src/assets/use-cases/product-pages-header.png",
   },
   {
     slug: "settings",
@@ -35,6 +33,5 @@ export const useCases: UseCase[] = [
     route: `${useCasesRoute}/settings`,
     docsUrl: `${cmsDocsRoute}/collections#singletons`,
     tutorialUrl: `${tutorialsRoute}/settings`,
-    shareScreenshot: "src/assets/use-cases/settings-header.png",
   },
 ]

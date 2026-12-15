@@ -16,5 +16,5 @@ export const GET: APIRoute<{ useCase: UseCase }> = ({ props }) =>
     eyebrow: "Use cases",
     title: props.useCase.title,
     description: props.useCase.summary,
-    screenshot: props.useCase.shareScreenshot,
+    illustration: props.useCase.slug,
   })

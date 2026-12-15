@@ -1,11 +1,15 @@
 import { readFileSync } from "node:fs"
 import path from "node:path"
 import { ImageResponse } from "takumi-js/response"
-import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
 import { brandBlue } from "@/lib/shared"
 
 const OG_WIDTH = 1200
 const OG_HEIGHT = 630
+
+const ILLUSTRATIONS_DIR = "src/assets/og/illustrations"
+const ILLUSTRATION_WIDTH = 480
+/** The length, in characters, from which a title beside a picture is smaller. */
+const LONG_TITLE_LENGTH = 20
 
 /**
  * Reads a PNG of the project as a data URL, as the image renderer takes no file path.
@@ -43,6 +47,12 @@ export type OgImageProps = {
    * image's edges. The text then keeps to the left half.
    */
   screenshot?: string
+  /**
+   * An illustration, as the name of its PNG in `src/assets/og/illustrations`, shown whole on a white card
+   * on the right. `scripts/render-illustration.ts` exports it at 480 px, and a change of the illustration
+   * needs a new export.
+   */
+  illustration?: string
 }
 
 /**
@@ -57,9 +67,14 @@ export function OgImage({
   title,
   description,
   screenshot,
+  illustration,
 }: OgImageProps) {
-  // Only the text's own column is narrowed, so a page without a screenshot keeps the full width.
-  const textWidth = screenshot ? "500px" : "100%"
+  const hasPicture = Boolean(screenshot ?? illustration)
+  // Only the text's own column is narrowed, so a page without a picture keeps the full width.
+  const textWidth = hasPicture ? "500px" : "100%"
+  // A long title, such as a tutorial's, takes three lines at most beside a picture.
+  const pictureTitleSize = title.length > LONG_TITLE_LENGTH ? "50px" : "64px"
+  const titleSize = hasPicture ? pictureTitleSize : "84px"
 
   return (
     <div
@@ -91,6 +106,34 @@ export function OgImage({
           }}
         />
       )}
+      {illustration && (
+        <div
+          style={{
+            position: "absolute",
+            left: "620px",
+            top: "0",
+            display: "flex",
+            alignItems: "center",
+            height: "100%",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              padding: "32px 24px",
+              borderRadius: "16px",
+              backgroundColor: "white",
+              boxShadow: "0 24px 64px rgba(0,0,0,0.35)",
+            }}
+          >
+            <img
+              src={readPngDataUrl(`${ILLUSTRATIONS_DIR}/${illustration}.png`)}
+              width={ILLUSTRATION_WIDTH}
+              alt=""
+            />
+          </div>
+        </div>
+      )}
       <div style={{ display: "flex", alignItems: "center", gap: "28px" }}>
         <img src={wordmark} width={194} height={40} alt="Mostra" />
         {eyebrow && (
@@ -110,12 +153,13 @@ export function OgImage({
           margin: 0,
           marginTop: "auto",
           maxWidth: textWidth,
-          fontSize: screenshot ? "64px" : "84px",
+          fontSize: titleSize,
+          textWrap: "balance",
           fontWeight: 600,
           lineHeight: 1.05,
         }}
       >
-        {formatWithNonBreakingSpaces(title)}
+        {title}
       </p>
       {description && (
         <p
@@ -123,12 +167,13 @@ export function OgImage({
             margin: 0,
             marginTop: "24px",
             maxWidth: textWidth,
-            fontSize: screenshot ? "32px" : "38px",
+            fontSize: hasPicture ? "30px" : "38px",
+            textWrap: "balance",
             lineHeight: 1.3,
             color: "rgba(255,255,255,0.85)",
           }}
         >
-          {formatWithNonBreakingSpaces(description)}
+          {description}
         </p>
       )}
     </div>

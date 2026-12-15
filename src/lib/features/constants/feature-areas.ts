@@ -9,7 +9,6 @@ export const featureAreas: FeatureArea[] = [
     summary:
       "Pages built from blocks, with rich text, media, and links between content",
     route: `${featuresRoute}/editing`,
-    shareScreenshot: "src/assets/home/feature-blocks.png",
   },
   {
     slug: "publishing",
@@ -17,7 +16,6 @@ export const featureAreas: FeatureArea[] = [
     summary:
       "Drafts, versions you can restore, and errors shown while editors type",
     route: `${featuresRoute}/publishing`,
-    shareScreenshot: "src/assets/home/feature-drafts.png",
   },
   {
     slug: "storefront",

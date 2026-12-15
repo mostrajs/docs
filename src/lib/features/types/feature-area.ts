@@ -8,9 +8,4 @@ export type FeatureArea = {
   /** One sentence: the area's description on its card, on `/features`, and under its page's heading. */
   summary: string
   route: string
-  /**
-   * A PNG's path from the project's root, shown in the area's share image. Left out, the image holds
-   * text only.
-   */
-  shareScreenshot?: string
 }
