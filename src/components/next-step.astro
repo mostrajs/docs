@@ -1,17 +1,22 @@
 ---
 import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
 
+/** A button: its text, and the page it opens. A page of another site, a full address, opens in a new tab. */
+interface NextStepLink {
+  text: string
+  url: string
+}
+
 /** The props of a page's next step: what the reader gets from it, and the page that takes them there. */
 interface Props {
   heading: string
   text: string
-  link: { text: string; url: string }
+  link: NextStepLink
+  /** A second, quieter button, for a step the reader can take in two ways. */
+  secondaryLink?: NextStepLink
   /** Sets the section on a background of its own, for a page where the section above has the page's. */
   surface?: boolean
-  /**
-   * Whether the slot `illustration` has a graphic. The button is then under the text, with the graphic
-   * beside them.
-   */
+  /** Whether the slot `illustration` has a graphic, which stands beside the text and the buttons. */
   hasIllustration?: boolean
 }
 
@@ -19,12 +24,23 @@ const {
   heading,
   text,
   link,
+  secondaryLink,
   surface = false,
   hasIllustration = false,
 } = Astro.props
 
-const buttonClass =
-  "shrink-0 rounded-full bg-fd-primary px-5 py-2.5 text-sm font-medium text-fd-primary-foreground"
+const buttons = [
+  { ...link, style: "bg-fd-primary text-fd-primary-foreground" },
+  ...(secondaryLink
+    ? [{ ...secondaryLink, style: "border border-fd-border bg-fd-background" }]
+    : []),
+].map((button) => ({
+  ...button,
+  newTab: button.url.startsWith("https://") && {
+    target: "_blank",
+    rel: "noopener noreferrer",
+  },
+}))
 ---
 
 <section
@@ -33,9 +49,8 @@ const buttonClass =
   <div
     class:list={[
       "mx-auto w-full max-w-7xl px-6 py-12 md:py-16",
-      hasIllustration
-        ? "grid items-center gap-x-14 lg:grid-cols-[minmax(0,1fr)_440px]"
-        : "flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between",
+      hasIllustration &&
+        "grid items-center gap-x-14 lg:grid-cols-[minmax(0,1fr)_440px]",
     ]}
   >
     <div class="max-w-2xl">
@@ -45,20 +60,25 @@ const buttonClass =
       <p class="mt-3 text-balance text-fd-muted-foreground">
         {formatWithNonBreakingSpaces(text)}
       </p>
-      {hasIllustration && (
-        <a href={link.url} class:list={[buttonClass, "mt-6 inline-block"]}>
-          {link.text}
-        </a>
-      )}
+      <div class="mt-6 flex flex-wrap gap-3">
+        {buttons.map((button) => (
+          <a
+            href={button.url}
+            {...button.newTab}
+            class:list={[
+              "rounded-full px-5 py-2.5 text-sm font-medium",
+              button.style,
+            ]}
+          >
+            {button.text}
+          </a>
+        ))}
+      </div>
     </div>
-    {hasIllustration ? (
+    {hasIllustration && (
       <div class="hidden lg:block">
         <slot name="illustration" />
       </div>
-    ) : (
-      <a href={link.url} class={buttonClass}>
-        {link.text}
-      </a>
     )}
   </div>
 </section>
