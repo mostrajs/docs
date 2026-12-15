@@ -1,6 +1,7 @@
 ---
 import FeatureGrid from "@/components/features/feature-grid.astro"
 import FeaturesIllustration from "@/components/illustrations/features-illustration.astro"
+import FirstCollectionIllustration from "@/components/illustrations/first-collection-illustration.astro"
 import NextStep from "@/components/next-step.astro"
 import ProductHero from "@/components/product-hero.astro"
 import MarketingLayout from "@/layouts/MarketingLayout.astro"
@@ -57,5 +58,7 @@ const description =
     </section>
   ))}
 
-  <NextStep {...firstCollectionStep} />
+  <NextStep {...firstCollectionStep} hasIllustration>
+    <FirstCollectionIllustration slot="illustration" />
+  </NextStep>
 </MarketingLayout>

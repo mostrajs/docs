@@ -27,7 +27,10 @@ type Props = (
    */
   headerImage?: { src: ImageMetadata; alt: string }
   /** What the reader does after this page, which closes it. Left out, the page ends on its content. */
-  nextStep?: Omit<ComponentProps<typeof NextStep>, "surface">
+  nextStep?: Omit<
+    ComponentProps<typeof NextStep>,
+    "surface" | "hasIllustration"
+  >
 }
 
 const page =
@@ -40,6 +43,7 @@ const page =
 const area = "area" in Astro.props ? Astro.props.area : undefined
 const { lead = page.summary, headerImage, nextStep } = Astro.props
 const hasIllustration = Astro.slots.has("illustration")
+const hasNextStepIllustration = Astro.slots.has("next-step-illustration")
 ---
 
 <MarketingLayout
@@ -105,5 +109,13 @@ const hasIllustration = Astro.slots.has("illustration")
     )
   }
 
-  {nextStep && <NextStep {...nextStep} surface />}
+  {nextStep && (
+    <NextStep {...nextStep} surface hasIllustration={hasNextStepIllustration}>
+      {hasNextStepIllustration && (
+        <Fragment slot="illustration">
+          <slot name="next-step-illustration" />
+        </Fragment>
+      )}
+    </NextStep>
+  )}
 </MarketingLayout>
