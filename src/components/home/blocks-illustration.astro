@@ -1,4 +1,7 @@
 ---
+import Illustration from "@/components/illustrations/illustration.astro"
+import { formatHardSide } from "@/lib/illustrations/format-hard-side"
+
 /**
  * How Mostra's content is put together: a field fills the last free place of a block, and the block
  * moves down to its free place on a page. The blocks and their fields are the demo store's, from
@@ -73,19 +76,6 @@ const heroTip = {
 }
 
 /**
- * Formats the path of the hard side to the right of a box and under it, which the style has in place
- * of a shadow. The box starts at 0, 0.
- *
- * @param width - The box's width.
- * @param height - The box's height.
- * @param depth - How far the side reaches.
- * @returns The path's `d` attribute.
- */
-function formatHardSide(width: number, height: number, depth: number): string {
-  return `M${width} 0l${depth} ${depth}v${height}h${-width}l${-depth} ${-depth}h${width}z`
-}
-
-/**
  * Builds the cells of a row of fields, each beside the one before it.
  *
  * @param names - The fields' names.
@@ -103,12 +93,7 @@ function buildCells(names: string[], widths: number[], row: number) {
 }
 ---
 
-<svg
-  viewBox="0 0 520 479"
-  role="img"
-  aria-label={label}
-  class="h-auto w-full overflow-visible"
->
+<Illustration viewBox="0 0 520 479" label={label}>
   <!-- The page, with the blocks already on it and a free place for the next. -->
   <g transform={`translate(${page.x} ${page.y})`}>
     <path d={formatHardSide(page.width, page.height, 14)} class="side" />
@@ -240,62 +225,9 @@ function buildCells(names: string[], widths: number[], row: number) {
     />
     <path d={`M${fieldTip.x} ${fieldTip.y}l-9 -6v12z`} class="arrowhead" />
   </g>
-</svg>
+</Illustration>
 
 <style>
-  .box {
-    fill: var(--color-brand-surface);
-    stroke: var(--color-brand-ink);
-    stroke-width: 2;
-  }
-
-  .tint {
-    fill: #dbe6ff;
-  }
-
-  .moving {
-    fill: var(--color-brand);
-  }
-
-  .side {
-    fill: var(--color-brand-ink);
-    stroke: var(--color-brand-ink);
-    stroke-width: 2;
-    stroke-linejoin: round;
-  }
-
-  .free-place {
-    fill: #eef3ff;
-    stroke: var(--color-brand);
-  }
-
-  .connector {
-    fill: none;
-    stroke: var(--color-brand);
-    stroke-width: 3;
-    stroke-linejoin: round;
-  }
-
-  .arrowhead {
-    fill: var(--color-brand);
-  }
-
-  .name {
-    fill: var(--color-brand-ink);
-    font-weight: 600;
-  }
-
-  .field-name {
-    fill: var(--color-brand-ink);
-    font-family: var(--font-mono);
-    font-weight: 500;
-    text-anchor: middle;
-  }
-
-  .on-brand {
-    fill: #ffffff;
-  }
-
   /*
    * The block comes down in three jumps and rests above its free place. Then it rises smoothly and
    * starts again. It rests for most of the loop, so it does not distract from the text beside it.

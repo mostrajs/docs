@@ -1,0 +1,32 @@
+---
+import IllustrationCell from "@/components/illustrations/illustration-cell.astro"
+import IllustrationWindow from "@/components/illustrations/illustration-window.astro"
+import Illustration from "@/components/illustrations/illustration.astro"
+
+const label =
+  "Your content's table, content_page, sits in the same database as Medusa's product, order, and customer tables."
+
+/** The tables, two in a row. `content_page` is the demo store's, beside Medusa's own. */
+const tables = [
+  { name: "product", x: 12, y: 56 },
+  { name: "order", x: 118, y: 56 },
+  { name: "customer", x: 12, y: 90 },
+  { name: "content_page", x: 118, y: 90, highlighted: true },
+]
+---
+
+<Illustration viewBox="0 0 256 166" label={label}>
+  <IllustrationWindow
+    x={2}
+    y={2}
+    width={236}
+    height={150}
+    title="Database"
+    barHeight={30}
+    sideDepth={12}
+  >
+    {tables.map((table) => (
+      <IllustrationCell {...table} width={106} height={34} />
+    ))}
+  </IllustrationWindow>
+</Illustration>

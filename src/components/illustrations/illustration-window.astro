@@ -1,0 +1,29 @@
+---
+import { formatHardSide } from "@/lib/illustrations/format-hard-side"
+
+/**
+ * The props of a window: a screen of the Admin, or another box with a name, as a scheme. What the slot
+ * holds is placed from the window's top left corner.
+ */
+interface Props {
+  x: number
+  y: number
+  width: number
+  height: number
+  title: string
+  barHeight: number
+  sideDepth: number
+}
+
+const { x, y, width, height, title, barHeight, sideDepth } = Astro.props
+---
+
+<g transform={`translate(${x} ${y})`}>
+  <path d={formatHardSide(width, height, sideDepth)} class="side"></path>
+  <rect width={width} height={height} class="box"></rect>
+  <rect width={width} height={barHeight} class="box tint"></rect>
+  <text x="12" y={barHeight / 2} dy=".35em" class="name" font-size="13">
+    {title}
+  </text>
+  <slot />
+</g>

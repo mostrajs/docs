@@ -1,0 +1,59 @@
+---
+/**
+ * Every illustration at one or two sizes, to compare their style and to look at a sketch before a page
+ * uses it. `astro.config.mjs` adds this page in `astro dev` only, so the built site does not have it.
+ */
+import BlocksIllustration from "@/components/home/blocks-illustration.astro"
+import AdminIllustration from "@/components/illustrations/admin-illustration.astro"
+import DatabaseIllustration from "@/components/illustrations/database-illustration.astro"
+import DeployIllustration from "@/components/illustrations/deploy-illustration.astro"
+import ProductsIllustration from "@/components/illustrations/products-illustration.astro"
+import MarketingLayout from "@/layouts/MarketingLayout.astro"
+
+/**
+ * The illustrations by kind, with the widths they show at here, in CSS pixels. A small kind shows at two.
+ * A large one shows once, at the smallest width it is readable at, as it takes much of the page.
+ */
+const kinds = [
+  {
+    name: "Card",
+    widths: [240, 480],
+    illustrations: [
+      DatabaseIllustration,
+      AdminIllustration,
+      DeployIllustration,
+      ProductsIllustration,
+    ],
+  },
+  {
+    name: "Hero",
+    widths: [480],
+    illustrations: [BlocksIllustration],
+  },
+]
+---
+
+<MarketingLayout title="Illustrations | Mostra">
+  <div class="mx-auto w-full max-w-7xl space-y-14 px-6 py-14">
+    <h1 class="text-3xl font-semibold tracking-tight">Illustrations</h1>
+    {kinds.map((kind) => (
+      <section>
+        <h2 class="text-2xl font-semibold tracking-tight">{kind.name}</h2>
+        {kind.widths.map((width) => (
+          <>
+            <h3 class="mt-8 text-sm text-fd-muted-foreground">{width} px</h3>
+            <div class="mt-3 flex flex-wrap gap-4">
+              {kind.illustrations.map((Graphic) => (
+                <div class="rounded-xl border border-brand-tint-strong bg-brand-surface p-5">
+                  <div style={`width: ${width}px`}>
+                    <Graphic />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        ))}
+      </section>
+    ))}
+  </div>
+</MarketingLayout>
