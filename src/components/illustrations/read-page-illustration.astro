@@ -1,0 +1,75 @@
+---
+import IllustrationRow from "@/components/illustrations/illustration-row.astro"
+import IllustrationWindow from "@/components/illustrations/illustration-window.astro"
+import Illustration from "@/components/illustrations/illustration.astro"
+
+/**
+ * How a storefront finds a page: it asks the Store API for the page's slug and gets its blocks. The route is
+ * the plugin's, and the page is the demo store's.
+ */
+const label =
+  "Your storefront asks the Store API for a page by its slug, brewing-guides, and gets the page with its blocks in order."
+
+const SLUG = "brewing-guides"
+
+const panel = { x: 2, y: 2, width: 360, height: 66 }
+const PANEL_BAR_HEIGHT = 28
+const CODE_Y = 53
+
+const BAR_HEIGHT = 30
+const ROW_HEIGHT = 30
+const page = { x: 66, y: 96, width: 360, height: BAR_HEIGHT + 3 * ROW_HEIGHT }
+const rows = [
+  { name: "Slug", value: SLUG, highlighted: true },
+  { name: "Text", value: "Start with the basics" },
+  { name: "Image with text", value: "Espresso" },
+]
+
+/** The middle of the part where the panel and the window overlap. */
+const connectorX = (page.x + panel.x + panel.width) / 2
+---
+
+<Illustration viewBox="0 0 440 228" label={label}>
+  <rect {...panel} class="panel"></rect>
+  <text x="14" y="16" dy=".35em" class="file-name" font-size="12">
+    Your storefront
+  </text>
+  <line
+    x1={panel.x}
+    y1={panel.y + PANEL_BAR_HEIGHT + 0.5}
+    x2={panel.x + panel.width}
+    y2={panel.y + PANEL_BAR_HEIGHT + 0.5}
+    class="panel-line"
+  ></line>
+  <text x="14" y={CODE_Y} class="code" font-size="12">
+    GET /store/cms/page/slug/
+  </text>
+  <rect x="195" y={CODE_Y - 12} width="107" height="16" class="moving"></rect>
+  <text x="198" y={CODE_Y} class="code on-brand" font-size="12">
+    {SLUG}
+  </text>
+
+  <path
+    d={`M${connectorX} ${panel.y + panel.height}V${page.y - 8}`}
+    class="connector"
+  ></path>
+  <path d={`M${connectorX} ${page.y - 1}l-6 -9h12z`} class="arrowhead"></path>
+
+  <IllustrationWindow
+    {...page}
+    title="Brewing guides"
+    titleSize={15}
+    barHeight={BAR_HEIGHT}
+    sideDepth={10}
+  >
+    {rows.map((row, index) => (
+      <IllustrationRow
+        {...row}
+        y={BAR_HEIGHT + index * ROW_HEIGHT}
+        width={page.width}
+        height={ROW_HEIGHT}
+        valueX={126}
+      />
+    ))}
+  </IllustrationWindow>
+</Illustration>

@@ -1,0 +1,93 @@
+---
+import IllustrationRow from "@/components/illustrations/illustration-row.astro"
+import IllustrationWindow from "@/components/illustrations/illustration-window.astro"
+import Illustration from "@/components/illustrations/illustration.astro"
+
+/**
+ * What the first publish of a product page changes: its status, and its history, which keeps the saved
+ * version. The product is the demo store's, and the versions are named as the Admin names them.
+ */
+const label =
+  "A product page starts as a draft with version 1. When an editor publishes it, its status becomes Published, and its history adds version 2."
+
+const PAGE_TITLE = "Peru Evening Natural"
+
+const BAR_HEIGHT = 30
+const ROW_HEIGHT = 30
+const SIDE_DEPTH = 10
+const WINDOW_WIDTH = 360
+
+/** The page before and after it is published, with its history, the newest version first. */
+const states = [
+  {
+    x: 2,
+    y: 2,
+    status: { name: "Draft", style: "status-draft", textX: 317 },
+    versions: ["Version 1: Saved"],
+  },
+  {
+    x: 66,
+    y: 104,
+    status: { name: "Published", style: "status-published", textX: 288 },
+    versions: ["Version 2: Published", "Version 1: Saved"],
+  },
+].map((state) => ({
+  ...state,
+  height: BAR_HEIGHT + state.versions.length * ROW_HEIGHT,
+}))
+const [draft, published] = states
+
+/** The middle of the part where the windows overlap. */
+const connectorX = (published.x + draft.x + WINDOW_WIDTH) / 2
+---
+
+<Illustration viewBox="0 0 440 206" label={label}>
+  {states.map((state) => (
+    <IllustrationWindow
+      x={state.x}
+      y={state.y}
+      width={WINDOW_WIDTH}
+      height={state.height}
+      title={PAGE_TITLE}
+      titleSize={15}
+      barHeight={BAR_HEIGHT}
+      sideDepth={SIDE_DEPTH}
+    >
+      <rect
+        x={state.status.textX - 18}
+        y={BAR_HEIGHT / 2 - 5}
+        width="10"
+        height="10"
+        rx="2"
+        class={state.status.style}
+      />
+      <text
+        x={state.status.textX}
+        y={BAR_HEIGHT / 2}
+        dy=".35em"
+        class="value"
+        font-size="13"
+      >
+        {state.status.name}
+      </text>
+      {state.versions.map((name, index) => (
+        <IllustrationRow
+          y={BAR_HEIGHT + index * ROW_HEIGHT}
+          width={WINDOW_WIDTH}
+          height={ROW_HEIGHT}
+          name={name}
+          highlighted={name === "Version 2: Published"}
+        />
+      ))}
+    </IllustrationWindow>
+  ))}
+
+  <path
+    d={`M${connectorX} ${draft.y + draft.height + SIDE_DEPTH}V${published.y - 8}`}
+    class="connector"
+  ></path>
+  <path
+    d={`M${connectorX} ${published.y - 1}l-6 -9h12z`}
+    class="arrowhead"
+  ></path>
+</Illustration>

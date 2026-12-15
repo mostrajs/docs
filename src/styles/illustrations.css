@@ -76,6 +76,10 @@
   fill: #a1a1aa;
 }
 
+.illustration .status-published {
+  fill: #10b981;
+}
+
 .illustration .status-changes {
   fill: #f97316;
 }
