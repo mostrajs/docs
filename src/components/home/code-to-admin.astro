@@ -60,9 +60,9 @@ const storeAnswer = `{
       <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-balance">
         {formatWithNonBreakingSpaces("Write a config, get a form in the Admin")}
       </h2>
-      <p class="mt-3 text-white/70">
+      <p class="mt-3 text-balance text-white/70">
         {formatWithNonBreakingSpaces(
-          "You describe the fields in a typed config. Mostra turns it into the form your editors fill in."
+          "You describe the fields of your data model in a typed config, with their labels and validation. Mostra builds the form from it and checks every save."
         )}
       </p>
       <a
@@ -93,11 +93,13 @@ const storeAnswer = `{
     <div class="mt-16 grid items-center gap-6 lg:grid-cols-2">
       <div class="max-w-xl">
         <h3 class="text-xl font-semibold tracking-tight md:text-2xl">
-          {formatWithNonBreakingSpaces("Read it in your storefront")}
-        </h3>
-        <p class="mt-3 text-white/70">
           {formatWithNonBreakingSpaces(
-            "When an editor publishes the page, your storefront reads it from the Store API. You choose which fields it gets."
+            "Your storefront gets what editors publish"
+          )}
+        </h3>
+        <p class="mt-3 text-balance text-white/70">
+          {formatWithNonBreakingSpaces(
+            "Drafts stay in the Admin. The Store API returns the published version, with the fields you ask for."
           )}
         </p>
         <a

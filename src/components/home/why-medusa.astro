@@ -16,22 +16,22 @@ const reasons = [
   {
     Graphic: DatabaseIllustration,
     title: "Your database",
-    text: "Your content sits in the same database as your products and orders. You have nothing to sync.",
+    text: "Your content is in the same database as your products and orders, so there is nothing to sync.",
   },
   {
     Graphic: AdminIllustration,
     title: "Your Admin",
-    text: "Your team edits content in the same place it manages products and orders. No separate login.",
+    text: "Editors find Content next to products and orders, and use the account they already have.",
   },
   {
     Graphic: DeployIllustration,
     title: "Your deploy",
-    text: "The CMS goes live when you deploy your backend, on Medusa Cloud or your own servers. You have nothing extra to host or pay for.",
+    text: "You deploy Mostra with your backend, to Medusa Cloud or your own servers. There is no second service to host or pay for.",
   },
   {
     Graphic: ProductsIllustration,
     title: "Your products",
-    text: "Editors pick the product a page is about. Its title and price stay in Medusa, so nobody copies them by hand.",
+    text: "Editors pick the product a page is about. The product's title and prices stay in Medusa, so nobody copies them by hand.",
   },
 ]
 ---
@@ -40,7 +40,7 @@ const reasons = [
 <section class="bg-brand-tint">
   <div class="mx-auto w-full max-w-7xl px-6 py-14 md:py-20">
     <h2 class="max-w-2xl text-2xl md:text-3xl font-semibold tracking-tight text-balance">
-      {formatWithNonBreakingSpaces("One system for your store and its content")}
+      {formatWithNonBreakingSpaces("Your store and your content in one place")}
     </h2>
 
     <!-- Four in a row only from 1280 px: in narrower cards the graphics' text would be too small. -->
@@ -53,7 +53,7 @@ const reasons = [
           <h3 class="font-semibold">
             {formatWithNonBreakingSpaces(reason.title)}
           </h3>
-          <p class="mt-2 text-sm text-fd-muted-foreground">
+          <p class="mt-2 text-sm text-pretty text-fd-muted-foreground">
             {formatWithNonBreakingSpaces(reason.text)}
           </p>
         </li>

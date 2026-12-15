@@ -10,8 +10,9 @@ export const brandBlue = "#1D4ED8"
 export const homeDescription =
   "Mostra is a CMS for Medusa that keeps your content in your store's own project."
 /**
- * The line of the share images of the home page and the docs' overview: the hero's heading. The
- * overview's own description, the README's opening sentence, names the Medusa version.
+ * The line of the share images of the home page and the docs' overview. It does not say "CMS", as the
+ * title over it on the home page's image does. The overview's own description, the README's opening
+ * sentence, names the Medusa version.
  */
 export const shareImageTagline =
   "Content for your Medusa store, kept in your Medusa project."

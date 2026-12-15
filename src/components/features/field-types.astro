@@ -34,7 +34,7 @@ const featuredTypes = [
 const otherTypes = [
   {
     type: "relationship",
-    text: "Points at a document of another collection, or of the same one",
+    text: "Links to a document of another collection, or of the same one",
     url: `${cmsDocsRoute}/relationships`,
   },
   { type: "text", text: "A one-line input", url: fieldsRoute },
@@ -76,7 +76,7 @@ const otherTypes = [
       <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">
         Field types
       </h2>
-      <p class="mt-3 text-fd-muted-foreground">
+      <p class="mt-3 text-balance text-fd-muted-foreground">
         {formatWithNonBreakingSpaces(
           "A field's type sets what the Admin shows and which column your model needs. When Medusa starts, Mostra checks the column of each field."
         )}
@@ -100,7 +100,7 @@ const otherTypes = [
           />
           <div class="p-5">
             <code class="text-sm font-semibold">{field.type}</code>
-            <p class="mt-2 text-sm text-fd-muted-foreground">
+            <p class="mt-2 text-sm text-pretty text-fd-muted-foreground">
               {formatWithNonBreakingSpaces(field.text)}
             </p>
           </div>
@@ -116,7 +116,7 @@ const otherTypes = [
             class="block h-full rounded-xl border border-fd-border p-3 transition-colors hover:bg-fd-accent sm:p-4"
           >
             <code class="text-sm font-semibold">{field.type}</code>
-            <p class="mt-1 text-sm text-fd-muted-foreground">
+            <p class="mt-1 text-sm text-pretty text-fd-muted-foreground">
               {formatWithNonBreakingSpaces(field.text)}
             </p>
           </a>
