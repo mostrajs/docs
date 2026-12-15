@@ -3,6 +3,8 @@ import { createGetUrl } from "fumadocs-core/source"
 export const appName = "Mostra"
 /** Mostra's blue, the background of the logo and of the share images. */
 export const brandBlue = "#1D4ED8"
+/** The dark of the illustrations and of the docs' share images, `--color-brand-ink` in the styles. */
+export const brandInk = "#000319"
 /**
  * The home page's description, the opening sentence of the plugin's README without the Medusa version,
  * which the brand keeps to the texts that state compatibility.

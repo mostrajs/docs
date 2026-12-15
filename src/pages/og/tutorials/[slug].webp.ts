@@ -21,7 +21,6 @@ export const GET: APIRoute<InferGetStaticPropsType<typeof getStaticPaths>> = ({
   props: { page },
 }) =>
   buildOgImageResponse({
-    eyebrow: "Tutorial",
     title: page.data.heading,
     description: page.data.description,
     illustration: ILLUSTRATIONS[page.slugs.join("/")],

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 import path from "node:path"
 import { ImageResponse } from "takumi-js/response"
-import { brandBlue } from "@/lib/shared"
+import { brandBlue, brandInk } from "@/lib/shared"
 
 const OG_WIDTH = 1200
 const OG_HEIGHT = 630
@@ -38,8 +38,11 @@ const fonts = [
 }))
 
 export type OgImageProps = {
-  /** The line beside the wordmark, such as `Documentation`. Left out, the wordmark stands alone. */
-  eyebrow?: string
+  /**
+   * Whether the page is part of the docs. Its image is dark and has "Documentation" beside the wordmark, so
+   * a link to the docs looks different from one to the site's other pages, which are on the brand blue.
+   */
+  isDocs?: boolean
   title: string
   description?: string
   /**
@@ -56,14 +59,14 @@ export type OgImageProps = {
 }
 
 /**
- * The link preview of a page: the Mostra wordmark on the brand blue, with the page's title and
- * description.
+ * The link preview of a page: the Mostra wordmark, with the page's title and description, and a picture
+ * beside them.
  *
  * @param props - What the image says.
  * @returns The image's element tree.
  */
 export function OgImage({
-  eyebrow,
+  isDocs = false,
   title,
   description,
   screenshot,
@@ -87,7 +90,7 @@ export function OgImage({
         padding: "72px",
         overflow: "hidden",
         fontFamily: "Inter",
-        backgroundColor: brandBlue,
+        backgroundColor: isDocs ? brandInk : brandBlue,
         color: "white",
       }}
     >
@@ -136,7 +139,7 @@ export function OgImage({
       )}
       <div style={{ display: "flex", alignItems: "center", gap: "28px" }}>
         <img src={wordmark} width={194} height={40} alt="Mostra" />
-        {eyebrow && (
+        {isDocs && (
           <p
             style={{
               margin: 0,
@@ -144,7 +147,7 @@ export function OgImage({
               color: "rgba(255,255,255,0.75)",
             }}
           >
-            {eyebrow}
+            Documentation
           </p>
         )}
       </div>
