@@ -7,7 +7,11 @@ import BlocksIllustration from "@/components/home/blocks-illustration.astro"
 import AdminIllustration from "@/components/illustrations/admin-illustration.astro"
 import DatabaseIllustration from "@/components/illustrations/database-illustration.astro"
 import DeployIllustration from "@/components/illustrations/deploy-illustration.astro"
+import DevelopersIllustration from "@/components/illustrations/developers-illustration.astro"
+import EditingIllustration from "@/components/illustrations/editing-illustration.astro"
 import ProductsIllustration from "@/components/illustrations/products-illustration.astro"
+import PublishingIllustration from "@/components/illustrations/publishing-illustration.astro"
+import StorefrontIllustration from "@/components/illustrations/storefront-illustration.astro"
 import MarketingLayout from "@/layouts/MarketingLayout.astro"
 
 /**
@@ -28,7 +32,13 @@ const kinds = [
   {
     name: "Hero",
     widths: [480],
-    illustrations: [BlocksIllustration],
+    illustrations: [
+      BlocksIllustration,
+      EditingIllustration,
+      PublishingIllustration,
+      StorefrontIllustration,
+      DevelopersIllustration,
+    ],
   },
 ]
 ---

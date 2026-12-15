@@ -1,0 +1,152 @@
+---
+import IllustrationWindow from "@/components/illustrations/illustration-window.astro"
+import Illustration from "@/components/illustrations/illustration.astro"
+
+/**
+ * What publishing means for the storefront: it shows the published version of a page, and a newer one
+ * waits in the Admin. The versions are named as the Admin's History names them, and the published
+ * title and button are those of the demo store's homepage.
+ */
+const label =
+  "The storefront shows the published version of a page. Version 3 of the Home page is saved as a draft in the Admin, and the storefront keeps showing version 2 until an editor publishes the changes."
+
+/** The published title, the same in the Admin and in the storefront. */
+const PUBLISHED_TITLE = "Coffee and tea, roasted to order"
+
+const BAR_HEIGHT = 34
+const SIDE_DEPTH = 12
+/** The space from a window's edge to its text, as in its title bar. */
+const PADDING = 12
+const VERSION_HEIGHT = 54
+const BANNER_HEIGHT = 92
+
+const admin = {
+  x: 2,
+  y: 2,
+  width: 360,
+  height: BAR_HEIGHT + 2 * VERSION_HEIGHT,
+}
+const storefront = {
+  x: 66,
+  y: 190,
+  width: 360,
+  height: BAR_HEIGHT + BANNER_HEIGHT,
+}
+
+/** The page's versions, the newest first, as in the Admin. Only the published one is blue. */
+const versions = [
+  { name: "Version 3: Saved", title: "New coffees for winter", isDraft: true },
+  {
+    name: "Version 2: Published",
+    title: PUBLISHED_TITLE,
+    isDraft: false,
+  },
+]
+
+/** The middle of the part where the windows overlap, where the connector goes straight down. */
+const connectorX = (storefront.x + admin.x + admin.width) / 2
+---
+
+<Illustration viewBox="0 0 440 330" label={label}>
+  <IllustrationWindow
+    {...admin}
+    title="Home"
+    titleSize={15}
+    barHeight={BAR_HEIGHT}
+    sideDepth={SIDE_DEPTH}
+  >
+    <rect
+      x="184"
+      y="12"
+      width="10"
+      height="10"
+      rx="2"
+      class="status-changes"
+    ></rect>
+    <text x="202" y={BAR_HEIGHT / 2} dy=".35em" class="value" font-size="13">
+      Published with changes
+    </text>
+    {versions.map((version, index) => (
+      <g transform={`translate(0 ${BAR_HEIGHT + index * VERSION_HEIGHT})`}>
+        <rect
+          width={admin.width}
+          height={VERSION_HEIGHT}
+          class:list={["box", { moving: !version.isDraft }]}
+        />
+        <text
+          x={PADDING}
+          y="18"
+          dy=".35em"
+          class:list={["name", { "on-brand": !version.isDraft }]}
+          font-size="14"
+        >
+          {version.name}
+        </text>
+        <text
+          x={PADDING}
+          y="37"
+          dy=".35em"
+          class:list={["value", { "on-brand": !version.isDraft }]}
+          font-size="14"
+        >
+          {version.title}
+        </text>
+        {version.isDraft && (
+          <>
+            <rect
+              x="299"
+              y="13"
+              width="10"
+              height="10"
+              rx="2"
+              class="status-draft"
+            />
+            <text x="317" y="18" dy=".35em" class="value" font-size="13">
+              Draft
+            </text>
+          </>
+        )}
+      </g>
+    ))}
+  </IllustrationWindow>
+
+  <!-- From the published version to the storefront. The draft has no connector, as it waits. -->
+  <path
+    d={`M${connectorX} ${admin.y + admin.height + SIDE_DEPTH}V${storefront.y - 8}`}
+    class="connector"
+  ></path>
+  <path
+    d={`M${connectorX} ${storefront.y - 1}l-6 -9h12z`}
+    class="arrowhead"
+  ></path>
+
+  <IllustrationWindow
+    {...storefront}
+    title="Your storefront"
+    titleSize={15}
+    barHeight={BAR_HEIGHT}
+    sideDepth={SIDE_DEPTH}
+  >
+    <g transform={`translate(0 ${BAR_HEIGHT})`}>
+      <rect
+        width={storefront.width}
+        height={BANNER_HEIGHT}
+        class="box moving"
+      ></rect>
+      <text x={PADDING} y="27" dy=".35em" class="name on-brand" font-size="20">
+        {PUBLISHED_TITLE}
+      </text>
+      <rect x={PADDING} y="50" width="126" height="28" class="box"></rect>
+      <text
+        x={PADDING + 63}
+        y="64"
+        dy=".35em"
+        class="name"
+        font-size="13"
+        text-anchor="middle"
+      >
+        Shop the store
+      </text>
+    </g>
+  </IllustrationWindow>
+</Illustration>

@@ -1,0 +1,131 @@
+---
+import IllustrationWindow from "@/components/illustrations/illustration-window.astro"
+import Illustration from "@/components/illustrations/illustration.astro"
+
+/**
+ * How a storefront shows a page: the Store API returns the page's blocks in order, and the storefront
+ * renders each with the component for its type. The blocks, the route, and the components are the demo
+ * store's, from `cms-sections` in `apps/storefront` of medusa-backend-demo.
+ */
+const label =
+  "The Store API returns a page's blocks in order, and your storefront renders each with a component of your own. The hero block becomes a HeroBlock, and the category_tiles block becomes a CategoryTilesBlock."
+
+const panel = { x: 2, y: 2, width: 384, height: 150 }
+const PANEL_BAR_HEIGHT = 28
+
+/** The lines of the answer, each with its indent. The hero's type is drawn apart, as it is blue. */
+const CODE_INDENT = 14
+const LINE_HEIGHT = 18.5
+const FIRST_LINE_Y = 49
+const codeLines = [
+  { text: '"sections": [', indent: 0 },
+  { text: '{ "mostra_block_type":', indent: 1 },
+  { text: '"title": "Coffee and tea, roasted to order" },', indent: 2 },
+  { text: '{ "mostra_block_type": "category_tiles",', indent: 1 },
+  { text: '"title": "Shop by category" }', indent: 2 },
+  { text: "]", indent: 0 },
+]
+const heroTypeY = FIRST_LINE_Y + LINE_HEIGHT
+
+const BAR_HEIGHT = 34
+const ROW_HEIGHT = 48
+const storefront = {
+  x: 66,
+  y: 186,
+  width: 360,
+  height: BAR_HEIGHT + 2 * ROW_HEIGHT,
+}
+
+/** What the storefront renders, in the order of the answer. Only the hero is blue. */
+const renderedBlocks = [
+  {
+    title: "Coffee and tea, roasted to order",
+    component: "<HeroBlock />",
+    isHero: true,
+  },
+  {
+    title: "Shop by category",
+    component: "<CategoryTilesBlock />",
+    isHero: false,
+  },
+]
+
+/** The middle of the part where the panel and the window overlap. */
+const connectorX = (storefront.x + panel.x + panel.width) / 2
+---
+
+<Illustration viewBox="0 0 440 330" label={label}>
+  <rect {...panel} class="panel"></rect>
+  <text x="14" y="16" dy=".35em" class="file-name" font-size="12">
+    GET /store/cms/page/slug/home
+  </text>
+  <line
+    x1={panel.x}
+    y1={panel.y + PANEL_BAR_HEIGHT + 0.5}
+    x2={panel.x + panel.width}
+    y2={panel.y + PANEL_BAR_HEIGHT + 0.5}
+    class="panel-line"
+  ></line>
+  {codeLines.map((line, index) => (
+    <text
+      x={14 + line.indent * CODE_INDENT}
+      y={FIRST_LINE_Y + index * LINE_HEIGHT}
+      class="code"
+      font-size="12"
+    >
+      {line.text}
+    </text>
+  ))}
+  <rect x="193" y={heroTypeY - 13} width="50" height="18" class="moving"></rect>
+  <text x="196" y={heroTypeY} class="code on-brand" font-size="12">
+    "hero"
+  </text>
+  <text x="244" y={heroTypeY} class="code" font-size="12">
+    ,
+  </text>
+
+  <path
+    d={`M${connectorX} ${panel.y + panel.height}V${storefront.y - 8}`}
+    class="connector"
+  ></path>
+  <path
+    d={`M${connectorX} ${storefront.y - 1}l-6 -9h12z`}
+    class="arrowhead"
+  ></path>
+
+  <IllustrationWindow
+    {...storefront}
+    title="Your storefront"
+    titleSize={15}
+    barHeight={BAR_HEIGHT}
+    sideDepth={12}
+  >
+    {renderedBlocks.map((block, index) => (
+      <g transform={`translate(0 ${BAR_HEIGHT + index * ROW_HEIGHT})`}>
+        <rect
+          width={storefront.width}
+          height={ROW_HEIGHT}
+          class:list={["box", { moving: block.isHero }]}
+        />
+        <text
+          x="12"
+          y="16"
+          dy=".35em"
+          class:list={["name", { "on-brand": block.isHero }]}
+          font-size="14"
+        >
+          {block.title}
+        </text>
+        <text
+          x="12"
+          y="34"
+          dy=".35em"
+          class:list={["component-name", { "on-brand": block.isHero }]}
+          font-size="12.5"
+        >
+          {block.component}
+        </text>
+      </g>
+    ))}
+  </IllustrationWindow>
+</Illustration>

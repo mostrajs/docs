@@ -18,7 +18,12 @@ type Props = (
   | { area: FeatureAreaSlug }
   | { title: string; summary: string; route: string; image: string }
 ) & {
-  /** A screenshot of the page's subject, shown under its title and summary. */
+  /** The text under the title, for a page that says more there than its summary. */
+  lead?: string
+  /**
+   * A 16:9 screenshot of the page's subject, under the header and partly over it. The page's first
+   * section then needs the white surface, which the screenshot stands on.
+   */
   headerImage?: { src: ImageMetadata; alt: string }
   /** What the reader does after this page, which closes it. Left out, the page ends on its content. */
   nextStep?: Omit<ComponentProps<typeof NextStep>, "surface">
@@ -32,7 +37,8 @@ const page =
       }
     : Astro.props
 const area = "area" in Astro.props ? Astro.props.area : undefined
-const { headerImage, nextStep } = Astro.props
+const { lead = page.summary, headerImage, nextStep } = Astro.props
+const hasIllustration = Astro.slots.has("illustration")
 ---
 
 <MarketingLayout
@@ -44,25 +50,53 @@ const { headerImage, nextStep } = Astro.props
   <slot name="header">
     <section class="border-b border-fd-border">
       <div class="mx-auto w-full max-w-7xl px-6 pt-14 pb-10 md:pt-20 md:pb-14">
-        <h1 class="max-w-3xl text-3xl font-semibold tracking-tight text-balance md:text-5xl">
-          {page.title}
-        </h1>
-        <p class="mt-4 max-w-2xl text-lg text-balance text-fd-muted-foreground">
-          {formatWithNonBreakingSpaces(page.summary)}
-        </p>
-        {headerImage && (
-          <Picture
-            src={headerImage.src}
-            alt={headerImage.alt}
-            widths={[1232, 1920]}
-            sizes="(min-width: 1280px) 1232px, 100vw"
-            formats={["avif", "webp"]}
-            loading="eager"
-            class="mt-10 h-auto w-full rounded-xl shadow-lg md:mt-14"
-          />
-        )}
+        <div
+          class:list={[
+            hasIllustration &&
+              "grid items-center gap-x-14 lg:grid-cols-[minmax(0,1fr)_440px]",
+          ]}
+        >
+          <div>
+            <h1 class="max-w-3xl text-3xl font-semibold tracking-tight text-balance md:text-5xl">
+              {page.title}
+            </h1>
+            <p class="mt-4 max-w-2xl text-lg text-balance text-fd-muted-foreground">
+              {formatWithNonBreakingSpaces(lead)}
+            </p>
+          </div>
+          {/* Only beside the text: in one column its labels would be too small to read. */}
+          {hasIllustration && (
+            <div class="hidden lg:block">
+              <slot name="illustration" />
+            </div>
+          )}
+        </div>
+        {/* Room for the part of the screenshot that overlaps the header. */}
+        {headerImage && <div class="pb-[11.25%]" />}
       </div>
     </section>
+    <!--
+      The screenshot joins the header and the white section under it: 20% of its height is over the
+      header. A margin in percent counts from the width, and the screenshots are 16:9, so that is 11.25%.
+      The flow-root keeps the margin inside the section, so its background does not move up too.
+    -->
+    {headerImage && (
+      <section class="flow-root bg-brand-surface">
+        <div class="mx-auto w-full max-w-7xl px-6">
+          <div class="relative mt-[-11.25%]">
+            <Picture
+              src={headerImage.src}
+              alt={headerImage.alt}
+              widths={[1232, 1920]}
+              sizes="(min-width: 1280px) 1232px, 100vw"
+              formats={["avif", "webp"]}
+              loading="eager"
+              class="h-auto w-full rounded-xl shadow-lg"
+            />
+          </div>
+        </div>
+      </section>
+    )}
   </slot>
 
   <slot />

@@ -11,18 +11,29 @@ interface Props {
   width: number
   height: number
   title: string
+  /** The title's font size. A card's window leaves it out. */
+  titleSize?: number
   barHeight: number
   sideDepth: number
 }
 
-const { x, y, width, height, title, barHeight, sideDepth } = Astro.props
+const {
+  x,
+  y,
+  width,
+  height,
+  title,
+  titleSize = 13,
+  barHeight,
+  sideDepth,
+} = Astro.props
 ---
 
 <g transform={`translate(${x} ${y})`}>
   <path d={formatHardSide(width, height, sideDepth)} class="side"></path>
   <rect width={width} height={height} class="box"></rect>
   <rect width={width} height={barHeight} class="box tint"></rect>
-  <text x="12" y={barHeight / 2} dy=".35em" class="name" font-size="13">
+  <text x="12" y={barHeight / 2} dy=".35em" class="name" font-size={titleSize}>
     {title}
   </text>
   <slot />

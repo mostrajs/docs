@@ -1,6 +1,7 @@
 ---
 import AdminToStorefront from "@/components/features/admin-to-storefront.astro"
 import FeatureRow from "@/components/features/feature-row.astro"
+import StorefrontIllustration from "@/components/illustrations/storefront-illustration.astro"
 import ProductPage from "@/components/product-page.astro"
 import { cmsDocsRoute, tutorialsRoute } from "@/lib/shared"
 
@@ -14,12 +15,14 @@ export default function Page({ page }) {
 
 <ProductPage
   area="storefront"
+  lead="Your storefront reads the published content from the Store API, and renders each block with a component of your own. Mostra renders rich text for you, as React or HTML."
   nextStep={{
     heading: "Show a page in your storefront",
     text: "Read a published page by its slug, and render each block with a component of your own",
     link: { text: "Follow the tutorial", url: `${tutorialsRoute}/pages` },
   }}
 >
+  <StorefrontIllustration slot="illustration" />
   <AdminToStorefront />
   <section class="border-t border-fd-border">
     <div class="mx-auto w-full max-w-7xl px-6 py-14 md:py-20">

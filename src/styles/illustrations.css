@@ -59,6 +59,27 @@
   text-anchor: middle;
 }
 
+/* What an editor wrote, or a status's name. */
+.illustration .value {
+  fill: var(--color-brand-ink);
+}
+
+/* A component of the storefront, as its code names it. */
+.illustration .component-name {
+  fill: var(--color-brand-ink);
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+/* The squares of a document's status, in the Admin's colors. */
+.illustration .status-draft {
+  fill: #a1a1aa;
+}
+
+.illustration .status-changes {
+  fill: #f97316;
+}
+
 /* A dark panel of code, with its file's name over a line. */
 .illustration .panel {
   fill: var(--color-brand-ink);

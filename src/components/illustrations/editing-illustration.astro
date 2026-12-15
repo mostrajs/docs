@@ -1,0 +1,158 @@
+---
+import IllustrationWindow from "@/components/illustrations/illustration-window.astro"
+import Illustration from "@/components/illustrations/illustration.astro"
+import { formatHardSide } from "@/lib/illustrations/format-hard-side"
+
+/**
+ * How blocks nest: a card moves to its free place in a Cards block, which is itself a block of a page.
+ * The blocks and their titles are those of the demo store, from `build-pages.ts` in medusa-backend-demo.
+ */
+const label =
+  "A block can have blocks of its own. The Espresso card moves to its free place in the Cards block of a page, above the Pour-over and Loose-leaf tea cards."
+
+const BAR_HEIGHT = 34
+/** The height of a block's name bar, which is all a collapsed block shows. */
+const BLOCK_HEIGHT = 30
+const CARD_GAP = 6
+/** The space between a window or a block and what is inside it. */
+const PADDING = 10
+
+const page = { x: 66, y: 71, width: 360 }
+const cardsBlock = {
+  x: PADDING,
+  y: BAR_HEIGHT + PADDING,
+  width: page.width - 2 * PADDING,
+  height: BLOCK_HEIGHT + 2 * PADDING + 3 * BLOCK_HEIGHT + 2 * CARD_GAP,
+}
+const textBlockY = cardsBlock.y + cardsBlock.height + PADDING
+const pageHeight = textBlockY + BLOCK_HEIGHT + PADDING
+
+/** The cards of the Cards block, placed from its corner. The first place is free. */
+const card = { x: PADDING, width: cardsBlock.width - 2 * PADDING }
+const freePlaceY = BLOCK_HEIGHT + PADDING
+const placedCards = ["Pour-over", "Loose-leaf tea"].map((title, index) => ({
+  title,
+  y: freePlaceY + (index + 1) * (BLOCK_HEIGHT + CARD_GAP),
+}))
+
+/** The card that moves, above the page and to the left of its free place. */
+const movingCard = { x: 22, y: 2 }
+
+/** The connector's tip, in the middle of the free place's height and right of every title it passes. */
+const tip = {
+  x: 326,
+  y: page.y + cardsBlock.y + freePlaceY + BLOCK_HEIGHT / 2,
+}
+---
+
+<Illustration viewBox="0 0 440 330" label={label}>
+  <IllustrationWindow
+    x={page.x}
+    y={page.y}
+    width={page.width}
+    height={pageHeight}
+    title="Page"
+    titleSize={15}
+    barHeight={BAR_HEIGHT}
+    sideDepth={12}
+  >
+    <g transform={`translate(${cardsBlock.x} ${cardsBlock.y})`}>
+      <rect
+        width={cardsBlock.width}
+        height={cardsBlock.height}
+        class="box"
+      ></rect>
+      <rect
+        width={cardsBlock.width}
+        height={BLOCK_HEIGHT}
+        class="box tint"
+      ></rect>
+      <text x="12" y={BLOCK_HEIGHT / 2} dy=".35em" class="name" font-size="13">
+        Cards
+      </text>
+      <text x="60" y={BLOCK_HEIGHT / 2} dy=".35em" class="value" font-size="13">
+        New to brewing at home?
+      </text>
+      <rect
+        x={card.x}
+        y={freePlaceY}
+        width={card.width}
+        height={BLOCK_HEIGHT}
+        class="free-place"
+        stroke-width="2"
+        stroke-dasharray="7 5"
+      ></rect>
+      {placedCards.map((placedCard) => (
+        <g transform={`translate(${card.x} ${placedCard.y})`}>
+          <rect width={card.width} height={BLOCK_HEIGHT} class="box" />
+          <text
+            x="12"
+            y={BLOCK_HEIGHT / 2}
+            dy=".35em"
+            class="name"
+            font-size="13"
+          >
+            Card
+          </text>
+          <text
+            x="50"
+            y={BLOCK_HEIGHT / 2}
+            dy=".35em"
+            class="value"
+            font-size="13"
+          >
+            {placedCard.title}
+          </text>
+        </g>
+      ))}
+    </g>
+    <g transform={`translate(${cardsBlock.x} ${textBlockY})`}>
+      <rect
+        width={cardsBlock.width}
+        height={BLOCK_HEIGHT}
+        class="box tint"
+      ></rect>
+      <text x="12" y={BLOCK_HEIGHT / 2} dy=".35em" class="name" font-size="13">
+        Image with text
+      </text>
+      <text
+        x="122"
+        y={BLOCK_HEIGHT / 2}
+        dy=".35em"
+        class="value"
+        font-size="13"
+      >
+        Roasted in small batches
+      </text>
+    </g>
+  </IllustrationWindow>
+
+  <!-- The card that moves, the size of its free place. -->
+  <g transform={`translate(${movingCard.x} ${movingCard.y})`}>
+    <path d={formatHardSide(card.width, BLOCK_HEIGHT, 10)} class="side"></path>
+    <rect width={card.width} height={BLOCK_HEIGHT} class="box moving"></rect>
+    <text
+      x="12"
+      y={BLOCK_HEIGHT / 2}
+      dy=".35em"
+      class="name on-brand"
+      font-size="13"
+    >
+      Card
+    </text>
+    <text
+      x="50"
+      y={BLOCK_HEIGHT / 2}
+      dy=".35em"
+      class="value on-brand"
+      font-size="13"
+    >
+      Espresso
+    </text>
+  </g>
+  <path
+    d={`M${tip.x} ${movingCard.y + BLOCK_HEIGHT + 10}V${tip.y - 8}`}
+    class="connector"
+  ></path>
+  <path d={`M${tip.x} ${tip.y}l-6 -9h12z`} class="arrowhead"></path>
+</Illustration>

@@ -1,0 +1,131 @@
+---
+import IllustrationWindow from "@/components/illustrations/illustration-window.astro"
+import Illustration from "@/components/illustrations/illustration.astro"
+
+/**
+ * How a config becomes a form: each field in the code is a field the editor fills in. The config is the
+ * one of the docs' Getting started, without its validation, and the values are a page of the demo store.
+ */
+const label =
+  "Two fields in the config, title and slug, become the Title and Slug fields of a form in the Medusa Admin."
+
+const panel = { x: 2, y: 2, width: 384, height: 150 }
+const PANEL_BAR_HEIGHT = 28
+
+/** The lines of the config, each with its indent. The keys of the fields are drawn apart, as they are blue. */
+const CODE_X = 14
+const CODE_INDENT = 14
+const LINE_HEIGHT = 18.5
+const FIRST_LINE_Y = 49
+const codeLines = [
+  { text: "fields: {", indent: 0 },
+  { key: "title", text: ': { type: "text", label: "Title" },', indent: 1 },
+  { key: "slug", text: ": {", indent: 1 },
+  { text: 'type: "slug", label: "Slug", from: "title",', indent: 2 },
+  { text: "},", indent: 1 },
+  { text: "}", indent: 0 },
+].map((line, index) => ({
+  ...line,
+  x: CODE_X + line.indent * CODE_INDENT,
+  y: FIRST_LINE_Y + index * LINE_HEIGHT,
+  // A character of the code is about 7.3 wide, and the box reaches 4 past the key on both sides.
+  keyWidth: line.key ? line.key.length * 7.3 + 8 : 0,
+}))
+
+const BAR_HEIGHT = 34
+const PADDING = 12
+const FIELD_HEIGHT = 58
+const form = {
+  x: 66,
+  y: 186,
+  width: 360,
+  height: BAR_HEIGHT + FIELD_HEIGHT + 2 * PADDING,
+}
+
+/** The fields of the form, side by side. */
+const FIELD_WIDTH = (form.width - 3 * PADDING) / 2
+const formFields = [
+  { label: "Title", labelWidth: 46, value: "Brewing guides" },
+  { label: "Slug", labelWidth: 44, value: "brewing-guides" },
+].map((field, index) => ({
+  ...field,
+  x: PADDING + index * (FIELD_WIDTH + PADDING),
+}))
+
+/** The middle of the part where the panel and the window overlap. */
+const connectorX = (form.x + panel.x + panel.width) / 2
+---
+
+<Illustration viewBox="0 0 440 330" label={label}>
+  <rect {...panel} class="panel"></rect>
+  <text x={CODE_X} y="16" dy=".35em" class="file-name" font-size="12">
+    src/cms/config.ts
+  </text>
+  <line
+    x1={panel.x}
+    y1={panel.y + PANEL_BAR_HEIGHT + 0.5}
+    x2={panel.x + panel.width}
+    y2={panel.y + PANEL_BAR_HEIGHT + 0.5}
+    class="panel-line"
+  ></line>
+  {codeLines.map((line) => (
+    <>
+      {line.key && (
+        <>
+          <rect
+            x={line.x - 4}
+            y={line.y - 12}
+            width={line.keyWidth}
+            height="16"
+            class="moving"
+          />
+          <text x={line.x} y={line.y} class="code on-brand" font-size="12">
+            {line.key}
+          </text>
+        </>
+      )}
+      <text
+        x={line.key ? line.x - 3 + line.keyWidth : line.x}
+        y={line.y}
+        class="code"
+        font-size="12"
+      >
+        {line.text}
+      </text>
+    </>
+  ))}
+
+  <path
+    d={`M${connectorX} ${panel.y + panel.height}V${form.y - 8}`}
+    class="connector"
+  ></path>
+  <path d={`M${connectorX} ${form.y - 1}l-6 -9h12z`} class="arrowhead"></path>
+
+  <IllustrationWindow
+    {...form}
+    title="Medusa Admin"
+    titleSize={15}
+    barHeight={BAR_HEIGHT}
+    sideDepth={12}
+  >
+    {formFields.map((field) => (
+      <g transform={`translate(${field.x} ${BAR_HEIGHT + PADDING})`}>
+        <rect width={FIELD_WIDTH} height={FIELD_HEIGHT} class="box" />
+        <rect width={field.labelWidth} height="22" class="box moving" />
+        <text
+          x={field.labelWidth / 2}
+          y="11"
+          dy=".35em"
+          class="name on-brand"
+          font-size="12.5"
+          text-anchor="middle"
+        >
+          {field.label}
+        </text>
+        <text x="10" y="41" dy=".35em" class="value" font-size="14">
+          {field.value}
+        </text>
+      </g>
+    ))}
+  </IllustrationWindow>
+</Illustration>

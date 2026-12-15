@@ -1,6 +1,7 @@
 ---
 import FieldTypes from "@/components/features/field-types.astro"
 import OwnModels from "@/components/features/own-models.astro"
+import DevelopersIllustration from "@/components/illustrations/developers-illustration.astro"
 import LinkCardGrid from "@/components/link-card-grid.astro"
 import ProductPage from "@/components/product-page.astro"
 import { developersPage } from "@/lib/developers/constants/developers-page"
@@ -43,8 +44,10 @@ const capabilities = [
 <ProductPage
   {...developersPage}
   image="/og/developers.webp"
+  lead="Describe your content in code, and editors get a form for it in the Medusa Admin. Your models, validation rules, and extensions stay in your own project."
   nextStep={firstCollectionStep}
 >
+  <DevelopersIllustration slot="illustration" />
   <OwnModels />
   <FieldTypes />
   <LinkCardGrid
