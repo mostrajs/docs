@@ -2,6 +2,7 @@
 import FieldTypes from "@/components/features/field-types.astro"
 import OwnModels from "@/components/features/own-models.astro"
 import DevelopersIllustration from "@/components/illustrations/developers-illustration.astro"
+import WorkflowIllustration from "@/components/illustrations/workflow-illustration.astro"
 import LinkCardGrid from "@/components/link-card-grid.astro"
 import ProductPage from "@/components/product-page.astro"
 import { developersPage } from "@/lib/developers/constants/developers-page"
@@ -49,10 +50,12 @@ const capabilities = [
 >
   <DevelopersIllustration slot="illustration" />
   <OwnModels />
-  <FieldTypes />
   <LinkCardGrid
-    heading="For your own code"
-    text="Mostra runs inside Medusa, so your routes, subscribers, and Admin code use it the way they use the rest of Medusa"
+    heading="Extend Mostra with your code"
+    text="Your routes and subscribers save content through the same workflows as the Admin, so it gets the same checks, history, and events. You can also add rules, field components, and a media provider of your own."
     cards={capabilities}
-  />
+  >
+    <WorkflowIllustration slot="illustration" />
+  </LinkCardGrid>
+  <FieldTypes />
 </ProductPage>
