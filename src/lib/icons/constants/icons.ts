@@ -106,6 +106,80 @@ export const icons = {
     { x: 3, y: 11, width: 22, height: 22, depth: 4 },
     { path: "M14 22l18-18M21 4.5h11.5v11.5", style: "blue-line" },
   ],
+
+  /** A mark that something needs a correction. */
+  error: [
+    { x: 3, y: 3, width: 30, height: 30, depth: 4 },
+    { path: "M15.5 8h5v12h-5zM15.5 23h5v5h-5z", style: "blue-fill" },
+  ],
+  /** A form with fields of different sizes. */
+  form: [
+    { x: 3, y: 3, width: 30, height: 30, depth: 4 },
+    { x: 8, y: 8, width: 8, height: 8, fill: "blue" },
+    { x: 20, y: 8, width: 8, height: 8 },
+    { x: 8, y: 21, width: 20, height: 7 },
+  ],
+  /** A list with one row found. */
+  table: [
+    { x: 3, y: 4, width: 30, height: 29, depth: 4 },
+    { x: 3, y: 4, width: 30, height: 7, fill: "tint" },
+    { x: 3, y: 18, width: 30, height: 8, fill: "blue" },
+    { path: "M14 4v29", style: "ink-line" },
+  ],
+  /** A component of your own, as the brackets of its tag. */
+  component: [
+    { x: 3, y: 3, width: 30, height: 30, depth: 4 },
+    { path: "M14.5 11l-7 7 7 7M21.5 11l7 7-7 7", style: "blue-line" },
+  ],
+  /** The Admin's menu, with one item open beside it. */
+  menu: [
+    { x: 3, y: 4, width: 30, height: 29, depth: 4 },
+    { x: 3, y: 4, width: 12, height: 29, fill: "tint" },
+    { x: 3, y: 13, width: 12, height: 8, fill: "blue" },
+    { path: "M20 12h8M20 18.5h8M20 25h8", style: "ink-line" },
+  ],
+  /** An answer of an API, as the braces of its JSON. */
+  json: [
+    { x: 3, y: 3, width: 30, height: 30, depth: 4 },
+    {
+      path: "M15.5 9.5h-4v6l-3 2.5 3 2.5v6h4M20.5 9.5h4v6l3 2.5-3 2.5v6h-4",
+      style: "blue-line",
+    },
+  ],
+  /** A formatted text on a store's page. */
+  rendered_text: [
+    { x: 3, y: 4, width: 30, height: 29, depth: 4 },
+    { x: 3, y: 4, width: 30, height: 7, fill: "tint" },
+    { path: "M8 15h11v4h-3.5v9h-4v-9h-3.5z", style: "blue-fill" },
+    { path: "M22 21h6M22 27h6", style: "ink-line" },
+  ],
+  /** The menu over a store's page. */
+  navigation: [
+    { x: 3, y: 4, width: 30, height: 29, depth: 4 },
+    { x: 3, y: 4, width: 30, height: 11, fill: "blue" },
+    { path: "M7 9.5h5M15.5 9.5h5M24 9.5h5", style: "white-line" },
+  ],
+  /** Two sources that go through one workflow. */
+  workflow: [
+    { path: "M9 13v5.5h19v-5.5M18.5 18.5v5", style: "ink-line" },
+    { x: 3, y: 4, width: 12, height: 9 },
+    { x: 22, y: 4, width: 12, height: 9 },
+    { x: 9, y: 24, width: 19, height: 9, fill: "blue", depth: 4 },
+  ],
+  /** A text and its version in another language. */
+  translation: [
+    { x: 3, y: 3, width: 20, height: 17 },
+    { path: "M8 9h10", style: "ink-line" },
+    { x: 13, y: 13, width: 20, height: 20, fill: "blue", depth: 4 },
+    { path: "M18 29l5-12 5 12M19.5 25.5h7", style: "white-line" },
+  ],
+  /** Two shelves where files are kept. */
+  storage: [
+    { x: 3, y: 5, width: 30, height: 14, depth: 4 },
+    { x: 3, y: 19, width: 30, height: 14, depth: 4 },
+    { path: "M8 9h6v6h-6zM8 23h6v6h-6z", style: "blue-fill" },
+    { path: "M19 12h9M19 26h9", style: "ink-line" },
+  ],
 } satisfies Record<string, IconShape[]>
 
 /** The name of an icon. */

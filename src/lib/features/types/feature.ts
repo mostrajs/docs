@@ -1,4 +1,5 @@
 import type { FeatureAreaSlug } from "@/lib/features/types/feature-area"
+import type { IconName } from "@/lib/icons/constants/icons"
 
 /** One thing a feature lets you do, which works today or comes soon. */
 export type FeatureCapability = {
@@ -14,6 +15,8 @@ export type FeatureCapability = {
 type FeatureBase = {
   /** The feature's anchor on `/features`, unique among every feature and capability. */
   slug: string
+  /** The icon over the feature's title on its card. */
+  icon: IconName
   title: string
   /** One line that says what the feature gives a developer or an editor. */
   summary: string

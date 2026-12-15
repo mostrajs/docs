@@ -1,4 +1,5 @@
 ---
+import type { ComponentProps } from "astro/types"
 import FieldTypes from "@/components/features/field-types.astro"
 import OwnModels from "@/components/features/own-models.astro"
 import DevelopersIllustration from "@/components/illustrations/developers-illustration.astro"
@@ -14,29 +15,34 @@ import { cmsDocsRoute } from "@/lib/shared"
  * What a developer's own code can do with the CMS, restated from the docs' "Features" and linked to
  * the page that explains each.
  */
-const capabilities = [
+const capabilities: ComponentProps<typeof LinkCardGrid>["cards"] = [
   {
     title: "Validation",
+    icon: "error",
     text: "Zod schemas check every save on the server, and the Admin shows their messages as the editor types. Your own rules can reject a save.",
     url: `${cmsDocsRoute}/validation`,
   },
   {
     title: "Workflows",
+    icon: "workflow",
     text: "Mostra exports its workflows, so your own routes and subscribers read and write documents",
     url: `${cmsDocsRoute}/workflows`,
   },
   {
     title: "Admin extensions",
+    icon: "component",
     text: "Replace a field's input with a component of your own, load options from a hook, and add widgets to Mostra's pages",
     url: `${cmsDocsRoute}/field-components`,
   },
   {
     title: "Translations",
+    icon: "translation",
     text: "Translate the labels, hints, and messages of your config into your editors' language",
     url: `${cmsDocsRoute}/translations`,
   },
   {
     title: "Media providers",
+    icon: "storage",
     text: "Files go through Medusa's File Module, or through a media provider of your own",
     url: `${cmsDocsRoute}/media`,
   },

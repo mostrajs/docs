@@ -8,6 +8,7 @@ import { cmsDocsRoute } from "@/lib/shared"
 export const features: Feature[] = [
   {
     slug: "page-builder",
+    icon: "editing",
     title: "Page builder",
     summary: "Editors build each page from the blocks you define",
     area: "editing",
@@ -33,6 +34,7 @@ export const features: Feature[] = [
   },
   {
     slug: "drafts-and-history",
+    icon: "publishing",
     title: "Drafts, publishing, and history",
     summary:
       "Work on a draft, publish when it is ready, and go back to any version",
@@ -79,6 +81,7 @@ export const features: Feature[] = [
   },
   {
     slug: "validation",
+    icon: "error",
     title: "Errors before you save",
     summary:
       "Editors see what is wrong while they type, before anything is saved",
@@ -110,6 +113,7 @@ export const features: Feature[] = [
   },
   {
     slug: "rich-text",
+    icon: "richtext",
     title: "Rich text editor",
     summary: "Write formatted text, with only the tools each field needs",
     area: "editing",
@@ -150,6 +154,7 @@ export const features: Feature[] = [
   },
   {
     slug: "field-types",
+    icon: "form",
     title: "Fields for any content",
     summary: "Thirteen field types, from plain text to links between documents",
     area: "editing",
@@ -195,6 +200,7 @@ export const features: Feature[] = [
   },
   {
     slug: "media",
+    icon: "media",
     title: "Images and files",
     summary: "Images and files, stored through Medusa's File Module",
     area: "editing",
@@ -226,6 +232,7 @@ export const features: Feature[] = [
   },
   {
     slug: "tables",
+    icon: "table",
     title: "Content lists",
     summary: "Find any page or post in a list you can filter, sort, and search",
     area: "editing",
@@ -267,6 +274,7 @@ export const features: Feature[] = [
   },
   {
     slug: "own-fields",
+    icon: "component",
     title: "Your own fields",
     summary: "Use Mostra's fields, or bring your own components",
     area: "editing",
@@ -293,6 +301,7 @@ export const features: Feature[] = [
   },
   {
     slug: "routes-and-singletons",
+    icon: "menu",
     title: "Your Content section",
     summary:
       "Arrange the Content section and its forms the way your team works",
@@ -329,6 +338,7 @@ export const features: Feature[] = [
   },
   {
     slug: "read-content",
+    icon: "json",
     title: "Store API",
     summary:
       "Your storefront reads what editors publish through Medusa's Store API",
@@ -365,6 +375,7 @@ export const features: Feature[] = [
   },
   {
     slug: "rendering",
+    icon: "rendered_text",
     title: "Rich text in your storefront",
     summary: "Show what editors write on your storefront, as React or HTML",
     area: "storefront",
@@ -386,6 +397,7 @@ export const features: Feature[] = [
   },
   {
     slug: "navigation",
+    icon: "navigation",
     title: "Storefront menus",
     summary:
       "Editors build the header and footer menus from pages, products, and categories",
