@@ -14,6 +14,4 @@ export type UseCase = {
   docsUrl: string
   /** The tutorial that builds the use case, with all of its code. */
   tutorialUrl: string
-  /** A PNG's path from the project's root, shown in the use case's share image. */
-  shareScreenshot: string
 }

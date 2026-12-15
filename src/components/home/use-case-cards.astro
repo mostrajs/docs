@@ -3,10 +3,8 @@ import ScreenshotCardGrid from "@/components/features/screenshot-card-grid.astro
 import { listUseCaseCards } from "@/lib/use-cases/list-use-case-cards"
 ---
 
-<!-- The trust strip above draws its own line, so this section takes the surface in place of a second
-     line. -->
 <ScreenshotCardGrid
-  heading="What you build with Mostra"
+  heading="What you can build with Mostra"
   cards={listUseCaseCards()}
   surface
 />

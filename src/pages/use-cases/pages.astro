@@ -5,6 +5,7 @@ import pagesFeaturedProducts from "@/assets/use-cases/pages-featured-products.pn
 import pagesHeader from "@/assets/use-cases/pages-header.png"
 import type FeatureRow from "@/components/features/feature-row.astro"
 import ScreenshotCardGrid from "@/components/features/screenshot-card-grid.astro"
+import PagesIllustration from "@/components/illustrations/pages-illustration.astro"
 import ProductPage from "@/components/product-page.astro"
 import ExampleCards, {
   type ExampleCard,
@@ -24,6 +25,7 @@ const useCase = getUseCase("pages")
  */
 const pageExamples: ExampleCard[] = [
   {
+    icon: "storefront",
     title: "A homepage",
     text: "Shows what the store sells, in the order editors choose",
     ordered: true,
@@ -37,6 +39,7 @@ const pageExamples: ExampleCard[] = [
     ],
   },
   {
+    icon: "rendered_text",
     title: "A text page",
     text: "Explains something in words and images, such as how to brew coffee",
     ordered: true,
@@ -63,8 +66,8 @@ const rows: ComponentProps<typeof FeatureRow>[] = [
       "The Home page in the Medusa Admin with its Image with text block open: a title, rich text, an image, its description, and the image's position",
   },
   {
-    title: "Blocks that know your store",
-    text: "An editor picks a category, such as Tea. The block keeps only the category. Your storefront reads its products and prices from Medusa, so no one copies them into the page.",
+    title: "Blocks that use your store's data",
+    text: "An editor picks a category, such as Tea. The block stores only the category. Your storefront reads its products and prices from Medusa, so no one copies them into the page.",
     link: {
       text: "See how a field picks categories",
       url: `${cmsDocsRoute}/options/hooks#built-in-hooks`,
@@ -87,15 +90,9 @@ const rows: ComponentProps<typeof FeatureRow>[] = [
     useCase={useCase}
     image={pagesHeader}
     imageAlt="The Home page's blocks in the Medusa Admin, and in front of them its Hero block open to its title, subtitle, image, and button"
-    builtFrom={[
-      "page-builder",
-      "rich-text",
-      "media",
-      "drafts-and-history",
-      "slugs",
-      "read-content",
-    ]}
-  />
+  >
+    <PagesIllustration />
+  </UseCaseHero>
   <ExampleCards
     heading="One set of blocks, different pages"
     text="Each block is defined once, and editors use it on any page. These are two pages of an example coffee store, block by block."
@@ -106,5 +103,6 @@ const rows: ComponentProps<typeof FeatureRow>[] = [
   <ScreenshotCardGrid
     heading="More to build with Mostra"
     cards={listUseCaseCards(useCase.slug)}
+    surface
   />
 </ProductPage>

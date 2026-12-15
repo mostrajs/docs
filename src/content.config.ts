@@ -14,10 +14,11 @@ export const collections = {
     loader: pageLoader("tutorials"),
     // `title` is the short name the sidebar, the list and the search show, the same as its use case's.
     // `heading` is the full title, on the page and in search engines. `writtenFor` is the versions the code
-    // is for and the day it was written.
+    // is for and the day it was written. `buildsOn` is the slug of the tutorial whose project this one needs.
     schema: pageSchema.extend({
       heading: z.string(),
       description: z.string(),
+      buildsOn: z.string().optional(),
       writtenFor: z.object({
         cms: z.string(),
         medusa: z.string(),

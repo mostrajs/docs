@@ -1,0 +1,86 @@
+---
+import IllustrationRow from "@/components/illustrations/illustration-row.astro"
+import Illustration from "@/components/illustrations/illustration.astro"
+import { formatHardSide } from "@/lib/illustrations/format-hard-side"
+
+/**
+ * Why content saved by a project's own code is as safe as an editor's: both go through one workflow. What
+ * the workflow does is from the docs' Workflows page, for a collection with drafts.
+ */
+const label =
+  "The Medusa Admin and your own route save a document through the same workflow, updateCmsDocumentWorkflow. It checks the fields, records a version, and emits the cms.document.updated event."
+
+const ROW_HEIGHT = 30
+const SIDE_DEPTH = 10
+
+/** What saves the document, equal in size, so neither looks preferred. */
+const SOURCE_WIDTH = 200
+const SOURCE_Y = 2
+const sources = [
+  { name: "Medusa Admin", x: 2 },
+  { name: "Your API route", x: 228 },
+]
+
+const workflow = { x: 2, y: 84, width: 426, height: 4 * ROW_HEIGHT }
+const steps = [
+  { name: "Check", value: "Zod schemas and your own rules" },
+  { name: "Version", value: "Version 3: Saved" },
+  { name: "Event", value: "cms.document.updated" },
+]
+
+/** Where the two connectors meet and go down to the workflow as one. */
+const JUNCTION = { x: workflow.x + workflow.width / 2, y: 58 }
+---
+
+<Illustration viewBox="0 0 440 216" label={label}>
+  {sources.map((source) => (
+    <>
+      <g transform={`translate(${source.x} ${SOURCE_Y})`}>
+        <path
+          d={formatHardSide(SOURCE_WIDTH, ROW_HEIGHT, SIDE_DEPTH)}
+          class="side"
+        />
+        <IllustrationRow
+          y={0}
+          width={SOURCE_WIDTH}
+          height={ROW_HEIGHT}
+          name={source.name}
+        />
+      </g>
+      <path
+        d={`M${source.x + SOURCE_WIDTH / 2} ${SOURCE_Y + ROW_HEIGHT + SIDE_DEPTH}V${JUNCTION.y}H${JUNCTION.x}V${workflow.y - 8}`}
+        class="connector"
+      />
+    </>
+  ))}
+  <path
+    d={`M${JUNCTION.x} ${workflow.y - 1}l-6 -9h12z`}
+    class="arrowhead"
+  ></path>
+
+  <g transform={`translate(${workflow.x} ${workflow.y})`}>
+    <path
+      d={formatHardSide(workflow.width, workflow.height, SIDE_DEPTH)}
+      class="side"
+    ></path>
+    <rect width={workflow.width} height={ROW_HEIGHT} class="box moving"></rect>
+    <text
+      x="12"
+      y={ROW_HEIGHT / 2}
+      dy=".35em"
+      class="component-name on-brand"
+      font-size="13"
+    >
+      updateCmsDocumentWorkflow
+    </text>
+    {steps.map((step, index) => (
+      <IllustrationRow
+        {...step}
+        y={(index + 1) * ROW_HEIGHT}
+        width={workflow.width}
+        height={ROW_HEIGHT}
+        valueX={84}
+      />
+    ))}
+  </g>
+</Illustration>

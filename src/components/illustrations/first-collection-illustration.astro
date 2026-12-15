@@ -1,0 +1,85 @@
+---
+import IllustrationRow from "@/components/illustrations/illustration-row.astro"
+import IllustrationWindow from "@/components/illustrations/illustration-window.astro"
+import Illustration from "@/components/illustrations/illustration.astro"
+
+/**
+ * What it takes to add a first collection, and what comes of it. The files and the command are those of
+ * the docs' Getting started.
+ */
+const label =
+  "Three steps in your project, a model, a config, and a migration, add the Pages collection to Content in the Medusa Admin."
+
+const BAR_HEIGHT = 30
+const ROW_HEIGHT = 30
+const SIDE_DEPTH = 10
+
+const steps = [
+  { name: "Model", value: "models/content-page.ts" },
+  { name: "Config", value: "src/cms/config.ts" },
+  { name: "Tables", value: "npx medusa db:migrate" },
+]
+
+const project = {
+  x: 2,
+  y: 2,
+  width: 360,
+  height: BAR_HEIGHT + steps.length * ROW_HEIGHT,
+}
+const content = {
+  x: 66,
+  y: 160,
+  width: 360,
+  height: BAR_HEIGHT + ROW_HEIGHT,
+}
+
+/** The middle of the part where the windows overlap. */
+const connectorX = (content.x + project.x + project.width) / 2
+---
+
+<Illustration viewBox="0 0 440 232" label={label}>
+  <IllustrationWindow
+    {...project}
+    title="Your Medusa project"
+    titleSize={15}
+    barHeight={BAR_HEIGHT}
+    sideDepth={SIDE_DEPTH}
+  >
+    {steps.map((step, index) => (
+      <IllustrationRow
+        {...step}
+        y={BAR_HEIGHT + index * ROW_HEIGHT}
+        width={project.width}
+        height={ROW_HEIGHT}
+        valueX={74}
+      />
+    ))}
+  </IllustrationWindow>
+
+  <path
+    d={`M${connectorX} ${project.y + project.height + SIDE_DEPTH}V${content.y - 8}`}
+    class="connector"
+  ></path>
+  <path
+    d={`M${connectorX} ${content.y - 1}l-6 -9h12z`}
+    class="arrowhead"
+  ></path>
+
+  <IllustrationWindow
+    {...content}
+    title="Content in the Admin"
+    titleSize={15}
+    barHeight={BAR_HEIGHT}
+    sideDepth={SIDE_DEPTH}
+  >
+    <IllustrationRow
+      y={BAR_HEIGHT}
+      width={content.width}
+      height={ROW_HEIGHT}
+      name="Pages"
+      value="Your first collection"
+      valueX={74}
+      highlighted
+    />
+  </IllustrationWindow>
+</Illustration>

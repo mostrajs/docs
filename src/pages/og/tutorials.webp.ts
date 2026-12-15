@@ -8,4 +8,5 @@ export const GET: APIRoute = () =>
   buildOgImageResponse({
     title: tutorialsPage.title,
     description: tutorialsPage.summary,
+    illustration: "tutorial",
   })

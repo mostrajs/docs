@@ -5,6 +5,7 @@ import productPagesBlocks from "@/assets/use-cases/product-pages-blocks.png"
 import productPagesHeader from "@/assets/use-cases/product-pages-header.png"
 import type FeatureRow from "@/components/features/feature-row.astro"
 import ScreenshotCardGrid from "@/components/features/screenshot-card-grid.astro"
+import ProductPagesIllustration from "@/components/illustrations/product-pages-illustration.astro"
 import ProductPage from "@/components/product-page.astro"
 import ExampleCards, {
   type ExampleCard,
@@ -21,6 +22,7 @@ const useCase = getUseCase("product-pages")
 /** One coffee of the demo store, Peru Evening Natural: what Medusa keeps of it, and what its page adds. */
 const productExample: ExampleCard[] = [
   {
+    icon: "product",
     title: "In Medusa",
     text: "What the store sells, under Products",
     items: [
@@ -31,6 +33,7 @@ const productExample: ExampleCard[] = [
     ],
   },
   {
+    icon: "rendered_text",
     title: "On its product page",
     text: "What shoppers read about it, under Content",
     items: [
@@ -80,34 +83,19 @@ const rows: ComponentProps<typeof FeatureRow>[] = [
     useCase={useCase}
     image={productPagesHeader}
     imageAlt="A coffee's product page in the Medusa Admin, on its Product tab, with the list of the store's products open"
-    builtFrom={[
-      "medusa-fields",
-      "sections-and-tabs",
-      "media",
-      "drafts-and-history",
-      "read-content",
-    ]}
-  />
+  >
+    <ProductPagesIllustration />
+  </UseCaseHero>
   <ExampleCards
     heading="The product stays in Medusa"
     text="Prices, variants, and categories stay where they are. The page adds what you want to say about the product. This is one coffee of an example store."
     cards={productExample}
   />
   <UseCaseRows rows={rows} />
-  <section class="border-t border-fd-border">
-    <div class="mx-auto w-full max-w-7xl px-6 py-12">
-      <p class="mb-3 w-fit rounded-full bg-fd-primary/10 px-2.5 py-0.5 text-xs font-medium text-fd-primary">
-        Coming soon
-      </p>
-      <p class="max-w-2xl text-fd-muted-foreground">
-        A document for each product, category, and collection, edited on its own
-        page in the Admin, next to Medusa's fields.
-      </p>
-    </div>
-  </section>
   <TutorialLink useCase={useCase} />
   <ScreenshotCardGrid
     heading="More to build with Mostra"
     cards={listUseCaseCards(useCase.slug)}
+    surface
   />
 </ProductPage>

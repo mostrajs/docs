@@ -6,14 +6,12 @@ export const useCases: UseCase[] = [
   {
     slug: "pages",
     title: "Pages",
-    summary:
-      "A homepage, guides, and other pages, made of blocks your editors arrange",
+    summary: "A homepage, guides, and other pages, built from your own blocks",
     heading: "Editors build pages from your own blocks",
     lead: "You define the blocks once, in code. Editors use them to build the homepage, guides, and other pages in the Medusa Admin, and publish without a deploy.",
     route: `${useCasesRoute}/pages`,
     docsUrl: `${cmsDocsRoute}/blocks`,
     tutorialUrl: `${tutorialsRoute}/pages`,
-    shareScreenshot: "src/assets/use-cases/pages-header.png",
   },
   {
     slug: "product-pages",
@@ -25,18 +23,15 @@ export const useCases: UseCase[] = [
     route: `${useCasesRoute}/product-pages`,
     docsUrl: `${cmsDocsRoute}/models`,
     tutorialUrl: `${tutorialsRoute}/product-pages`,
-    shareScreenshot: "src/assets/use-cases/product-pages-header.png",
   },
   {
     slug: "settings",
     title: "Settings",
-    summary:
-      "One place for what every page shares: the homepage and the default SEO",
+    summary: "The homepage and the default SEO, changed without a deploy",
     heading: "Change the homepage without a deploy",
-    lead: "Site settings name the homepage and hold the SEO every page falls back to. Editors change them in the Medusa Admin, and your storefront reads them from the Store API.",
+    lead: "Site settings set the homepage and the default SEO for every page. Editors change them in the Medusa Admin, and your storefront reads them from the Store API.",
     route: `${useCasesRoute}/settings`,
     docsUrl: `${cmsDocsRoute}/collections#singletons`,
     tutorialUrl: `${tutorialsRoute}/settings`,
-    shareScreenshot: "src/assets/use-cases/settings-header.png",
   },
 ]

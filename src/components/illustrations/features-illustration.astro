@@ -1,0 +1,71 @@
+---
+import IllustrationRow from "@/components/illustrations/illustration-row.astro"
+import IllustrationWindow from "@/components/illustrations/illustration-window.astro"
+import Illustration from "@/components/illustrations/illustration.astro"
+
+/**
+ * How the feature areas follow each other: an editor fills in a block, publishes the page, and the
+ * storefront shows it. The block is the first of the demo store's homepage.
+ */
+const label =
+  "Content goes through three areas. In Editing, an editor fills in a Hero block. In Publishing, its page becomes a published version. In Storefront, shoppers see its title."
+
+const BLOCK_TITLE = "Coffee and tea, roasted to order"
+
+const BAR_HEIGHT = 30
+const SIDE_DEPTH = 10
+const ROW_HEIGHT = 30
+const WINDOW_WIDTH = 300
+const WINDOW_HEIGHT = BAR_HEIGHT + ROW_HEIGHT
+
+/** Each area's window, lower and further right than the one before it. Their rows are the same content. */
+const areas = [
+  { title: "Editing", name: "Hero", value: BLOCK_TITLE, valueX: 54 },
+  { title: "Publishing", name: "Version 2: Published" },
+  { title: "Storefront", name: BLOCK_TITLE },
+].map((area, index) => ({ ...area, x: 2 + index * 63, y: 2 + index * 94 }))
+
+/** The connectors, each in the middle of the part where a window and the next one overlap. */
+const connectors = areas.slice(1).map((area, index) => ({
+  x: (area.x + areas[index].x + WINDOW_WIDTH) / 2,
+  startY: areas[index].y + WINDOW_HEIGHT + SIDE_DEPTH,
+  endY: area.y,
+}))
+---
+
+<Illustration viewBox="0 0 440 262" label={label}>
+  {areas.map((area) => (
+    <IllustrationWindow
+      x={area.x}
+      y={area.y}
+      width={WINDOW_WIDTH}
+      height={WINDOW_HEIGHT}
+      title={area.title}
+      titleSize={15}
+      barHeight={BAR_HEIGHT}
+      sideDepth={SIDE_DEPTH}
+    >
+      <IllustrationRow
+        y={BAR_HEIGHT}
+        width={WINDOW_WIDTH}
+        height={ROW_HEIGHT}
+        name={area.name}
+        value={area.value}
+        valueX={area.valueX}
+        highlighted
+      />
+    </IllustrationWindow>
+  ))}
+  {connectors.map((connector) => (
+    <>
+      <path
+        d={`M${connector.x} ${connector.startY}V${connector.endY - 8}`}
+        class="connector"
+      />
+      <path
+        d={`M${connector.x} ${connector.endY - 1}l-6 -9h12z`}
+        class="arrowhead"
+      />
+    </>
+  ))}
+</Illustration>

@@ -31,8 +31,8 @@
 
 /*
  * Mostra's colors over Fumadocs' neutral theme. The brand blue colors primary buttons, links, and focus
- * rings. Codee's ink, a near-black with a blue cast, colors text and dark bands, and a white surface
- * sets sections apart from the page's light gray. The blue matches brandBlue in src/lib/shared.ts,
+ * rings. Codee's ink, a near-black with a blue cast, colors text and dark bands, and a light gray
+ * sets every other section apart from the white page. The blue matches brandBlue in src/lib/shared.ts,
  * which the share images read.
  *
  * The grays take the hue of Codee's ink, 232, at a low saturation, for a faint cool cast. In light
@@ -44,15 +44,24 @@
 
   --color-brand: #1d4ed8;
   --color-brand-ink: #000319;
+  /* The white of the illustrations' windows, and of the card they stand on in a tutorial. */
   --color-brand-surface: #ffffff;
+  /* The light gray of every other section of a marketing page, whose background is white. */
+  --color-brand-section: hsl(232, 8%, 97.5%);
   /* The docs' frame, around the page panel, and the header and the footer of every page. */
   --color-brand-frame: hsl(232, 20%, 95.5%);
+  /*
+   * The light blues of the illustrations, which tint a box of the marketing pages: the
+   * tint as a background, the strong tint as its border or a bar.
+   */
+  --color-brand-tint: #eef3ff;
+  --color-brand-tint-strong: #dbe6ff;
 
   --color-fd-primary: #1d4ed8;
   --color-fd-primary-foreground: #ffffff;
   --color-fd-ring: #1d4ed8;
 
-  --color-fd-background: hsl(232, 8%, 97.5%);
+  --color-fd-background: #ffffff;
   --color-fd-foreground: #000319;
   --color-fd-muted: hsl(232, 8%, 97.5%);
   --color-fd-muted-foreground: hsl(232, 6%, 39%);
@@ -101,9 +110,14 @@
   --color-fd-muted-foreground: hsl(232, 18%, 70%);
 }
 
+/* The cards of a gray section are white, as those on the white page are gray. */
+.bg-brand-section {
+  --color-fd-card: #ffffff;
+}
+
 /*
- * In light mode the docs page panel is white in a cool gray frame. It is set on the docs layout only:
- * the home page keeps its light gray background, which its white sections stand out from.
+ * In light mode the docs page panel is white in a cool gray frame. The grays are set on the docs layout
+ * only, as the marketing pages have their own.
  */
 html:not(.dark) #fd-spacious-layout {
   --color-fd-background: #ffffff;

@@ -1,0 +1,31 @@
+---
+/** The props of a cell, a box with the name of a field or a table in its middle. */
+interface Props {
+  x: number
+  y: number
+  width: number
+  height: number
+  name: string
+  /** Whether the cell is the one the graphic is about, drawn in blue. */
+  highlighted?: boolean
+}
+
+const { x, y, width, height, name, highlighted = false } = Astro.props
+---
+
+<g transform={`translate(${x} ${y})`}>
+  <rect
+    width={width}
+    height={height}
+    class:list={["box", { moving: highlighted }]}
+  ></rect>
+  <text
+    x={width / 2}
+    y={height / 2}
+    dy=".35em"
+    class:list={["field-name", { "on-brand": highlighted }]}
+    font-size="12.5"
+  >
+    {name}
+  </text>
+</g>

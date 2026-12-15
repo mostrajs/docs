@@ -1,0 +1,89 @@
+---
+import IllustrationRow from "@/components/illustrations/illustration-row.astro"
+import IllustrationWindow from "@/components/illustrations/illustration-window.astro"
+import Illustration from "@/components/illustrations/illustration.astro"
+
+/**
+ * What can come of an idea in GitHub Discussions: a place among the coming features. Ideas is the name of
+ * the category there, and the features are those the site marks as coming soon, from `features.ts`.
+ */
+const label =
+  "An idea you share under Ideas in GitHub Discussions can take a free place among the features coming soon to Mostra, such as Storefront menus."
+
+const BAR_HEIGHT = 30
+const ROW_HEIGHT = 30
+const SIDE_DEPTH = 10
+/** The space around the free place. */
+const PADDING = 6
+
+const comingFeatures = [
+  "Storefront menus",
+  "Preview a draft on your storefront",
+]
+
+const ideas = { x: 2, y: 2, width: 360, height: BAR_HEIGHT + ROW_HEIGHT }
+/** Where the first feature starts, under the free place. */
+const featuresY = BAR_HEIGHT + ROW_HEIGHT + 2 * PADDING
+const comingSoon = {
+  x: 66,
+  y: 100,
+  width: 360,
+  height: featuresY + comingFeatures.length * ROW_HEIGHT,
+}
+
+/** The connector's tip: the middle of the part where the windows overlap, inside the free place. */
+const tip = {
+  x: (comingSoon.x + ideas.x + ideas.width) / 2,
+  y: comingSoon.y + BAR_HEIGHT + PADDING + ROW_HEIGHT / 2,
+}
+---
+
+<Illustration viewBox="0 0 440 244" label={label}>
+  <IllustrationWindow
+    {...ideas}
+    title="Ideas"
+    titleSize={15}
+    barHeight={BAR_HEIGHT}
+    sideDepth={SIDE_DEPTH}
+  >
+    <IllustrationRow
+      y={BAR_HEIGHT}
+      width={ideas.width}
+      height={ROW_HEIGHT}
+      name="Your idea"
+      highlighted
+    />
+  </IllustrationWindow>
+
+  <IllustrationWindow
+    {...comingSoon}
+    title="Coming soon"
+    titleSize={15}
+    barHeight={BAR_HEIGHT}
+    sideDepth={SIDE_DEPTH}
+  >
+    <rect
+      x={PADDING}
+      y={BAR_HEIGHT + PADDING}
+      width={comingSoon.width - 2 * PADDING}
+      height={ROW_HEIGHT}
+      class="free-place"
+      stroke-width="2"
+      stroke-dasharray="7 5"
+    ></rect>
+    {comingFeatures.map((name, index) => (
+      <IllustrationRow
+        y={featuresY + index * ROW_HEIGHT}
+        width={comingSoon.width}
+        height={ROW_HEIGHT}
+        name={name}
+      />
+    ))}
+  </IllustrationWindow>
+
+  <path
+    d={`M${tip.x} ${ideas.y + ideas.height + SIDE_DEPTH}V${tip.y - 8}`}
+    class="connector"
+  ></path>
+  <path d={`M${tip.x} ${tip.y}l-6 -9h12z`} class="arrowhead"></path>
+</Illustration>

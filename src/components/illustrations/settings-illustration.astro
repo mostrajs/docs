@@ -1,0 +1,117 @@
+---
+import IllustrationRow from "@/components/illustrations/illustration-row.astro"
+import IllustrationWindow from "@/components/illustrations/illustration-window.astro"
+import Illustration from "@/components/illustrations/illustration.astro"
+
+/**
+ * What a setting changes: the page an editor picks in the site settings is the one the store opens with.
+ * The pages are the demo store's, and the pick is the one the page's clip shows.
+ */
+const label =
+  "In the site settings, an editor picks About us as the homepage, and the storefront opens with that page."
+
+const BAR_HEIGHT = 34
+const SIDE_DEPTH = 12
+const ROW_HEIGHT = 30
+const PADDING = 12
+const BANNER_HEIGHT = 80
+const PICKED_PAGE = "About us"
+
+/** The pages the Homepage field offers, under the field's label. */
+const options = ["Home", PICKED_PAGE, "Brewing guides"]
+const LABEL_HEIGHT = 30
+const listHeight = options.length * ROW_HEIGHT
+
+const settings = {
+  x: 2,
+  y: 2,
+  width: 330,
+  height: BAR_HEIGHT + LABEL_HEIGHT + listHeight + PADDING,
+}
+const storefront = {
+  x: 66,
+  y: 201,
+  width: 360,
+  height: BAR_HEIGHT + BANNER_HEIGHT,
+}
+
+/** The connector leaves the settings beside the picked page, and turns down to the storefront. */
+const pickedY =
+  settings.y +
+  BAR_HEIGHT +
+  LABEL_HEIGHT +
+  (options.indexOf(PICKED_PAGE) + 0.5) * ROW_HEIGHT
+const connectorX = 386
+---
+
+<Illustration viewBox="0 0 440 330" label={label}>
+  <IllustrationWindow
+    {...settings}
+    title="Site settings"
+    titleSize={15}
+    barHeight={BAR_HEIGHT}
+    sideDepth={SIDE_DEPTH}
+  >
+    <text
+      x={PADDING}
+      y={BAR_HEIGHT + LABEL_HEIGHT / 2}
+      dy=".35em"
+      class="value"
+      font-size="13"
+    >
+      Homepage
+    </text>
+    {options.map((name, index) => (
+      <IllustrationRow
+        x={PADDING}
+        y={BAR_HEIGHT + LABEL_HEIGHT + index * ROW_HEIGHT}
+        width={settings.width - 2 * PADDING}
+        height={ROW_HEIGHT}
+        name={name}
+        highlighted={name === PICKED_PAGE}
+      />
+    ))}
+  </IllustrationWindow>
+
+  <path
+    d={`M${settings.x + settings.width + SIDE_DEPTH} ${pickedY}H${connectorX}V${storefront.y - 8}`}
+    class="connector"
+  ></path>
+  <path
+    d={`M${connectorX} ${storefront.y - 1}l-6 -9h12z`}
+    class="arrowhead"
+  ></path>
+
+  <IllustrationWindow
+    {...storefront}
+    title="Your storefront"
+    titleSize={15}
+    barHeight={BAR_HEIGHT}
+    sideDepth={SIDE_DEPTH}
+  >
+    <rect
+      y={BAR_HEIGHT}
+      width={storefront.width}
+      height={BANNER_HEIGHT}
+      class="box moving"
+    ></rect>
+    <text
+      x={PADDING}
+      y={BAR_HEIGHT + 29}
+      dy=".35em"
+      class="name on-brand"
+      font-size="20"
+    >
+      {PICKED_PAGE}
+    </text>
+    <text
+      x={PADDING}
+      y={BAR_HEIGHT + 55}
+      dy=".35em"
+      class="value on-brand"
+      font-size="14"
+    >
+      A small roastery
+    </text>
+  </IllustrationWindow>
+</Illustration>

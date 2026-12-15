@@ -13,8 +13,7 @@ export const getStaticPaths = (() =>
 
 export const GET: APIRoute<{ area: FeatureArea }> = ({ props }) =>
   buildOgImageResponse({
-    eyebrow: "Product",
     title: props.area.title,
     description: props.area.summary,
-    screenshot: props.area.shareScreenshot,
+    illustration: props.area.slug,
   })

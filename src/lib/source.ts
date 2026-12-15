@@ -20,6 +20,9 @@ export const tutorialsSource = loader({
   baseUrl: tutorialsRoute,
 })
 
+/** The tag of a tutorial's illustration, which Markdown cannot show, with the empty line after it. */
+const TUTORIAL_RESULT_TAG = /<TutorialResult [^>]*\/>\n*/g
+
 /**
  * Renders a page as Markdown, under its title and address.
  *
@@ -34,7 +37,7 @@ const renderPage = async (page: {
   }
 }): Promise<string> => `# ${page.data.title} (${page.url})
 
-${await page.data.getText("processed")}`
+${(await page.data.getText("processed")).replace(TUTORIAL_RESULT_TAG, "")}`
 
 export const docsLlms = llms(source, { renderPage })
 

@@ -1,0 +1,87 @@
+---
+import IllustrationCell from "@/components/illustrations/illustration-cell.astro"
+import IllustrationWindow from "@/components/illustrations/illustration-window.astro"
+import Illustration from "@/components/illustrations/illustration.astro"
+
+/**
+ * Two models of a blog, the example in the text beside the graphic: a post keeps the id of its category.
+ * Tags have no connector, as a post picks them in a combobox, not through a relation.
+ */
+const label =
+  "A blog's post and category are data models of your own. The post's category_id field has the id of its category."
+
+const BAR_HEIGHT = 34
+const SIDE_DEPTH = 12
+const CELL_HEIGHT = 32
+const WINDOW_WIDTH = 360
+const CELL_WIDTH = WINDOW_WIDTH / 2
+
+const post = {
+  x: 2,
+  y: 2,
+  width: WINDOW_WIDTH,
+  height: BAR_HEIGHT + 2 * CELL_HEIGHT,
+}
+const category = {
+  x: 66,
+  y: 150,
+  width: WINDOW_WIDTH,
+  height: BAR_HEIGHT + CELL_HEIGHT,
+}
+
+/** The models' fields, two in a row. The one that links them is blue in both. */
+const postFields = ["title", "excerpt", "tags", "category_id"]
+const categoryFields = ["id", "name"]
+
+/** The middle of the part where the windows overlap, under category_id and over id. */
+const connectorX = (category.x + post.x + post.width) / 2
+---
+
+<Illustration viewBox="0 0 440 230" label={label}>
+  <IllustrationWindow
+    {...post}
+    title="Post"
+    titleSize={15}
+    barHeight={BAR_HEIGHT}
+    sideDepth={SIDE_DEPTH}
+  >
+    {postFields.map((name, index) => (
+      <IllustrationCell
+        x={(index % 2) * CELL_WIDTH}
+        y={BAR_HEIGHT + Math.floor(index / 2) * CELL_HEIGHT}
+        width={CELL_WIDTH}
+        height={CELL_HEIGHT}
+        name={name}
+        highlighted={name === "category_id"}
+      />
+    ))}
+  </IllustrationWindow>
+
+  <path
+    d={`M${connectorX} ${post.y + post.height + SIDE_DEPTH}V${category.y - 8}`}
+    class="connector"
+  ></path>
+  <path
+    d={`M${connectorX} ${category.y - 1}l-6 -9h12z`}
+    class="arrowhead"
+  ></path>
+
+  <IllustrationWindow
+    {...category}
+    title="Category"
+    titleSize={15}
+    barHeight={BAR_HEIGHT}
+    sideDepth={SIDE_DEPTH}
+  >
+    {categoryFields.map((name, index) => (
+      <IllustrationCell
+        x={index * CELL_WIDTH}
+        y={BAR_HEIGHT}
+        width={CELL_WIDTH}
+        height={CELL_HEIGHT}
+        name={name}
+        highlighted={name === "id"}
+      />
+    ))}
+  </IllustrationWindow>
+</Illustration>

@@ -20,7 +20,7 @@ interface Props {
   link?: { text: string; url: string }
   /**
    * Sets the section on a background of its own, for a page where the sections around it share the
-   * same one or draw a line of their own. Without it, a line marks where the section starts.
+   * same one.
    */
   surface?: boolean
 }
@@ -35,7 +35,9 @@ const { heading, cards, link, surface = false } = Astro.props
 const wideColumns = cards.length % 3 === 0 ? "lg:grid-cols-3" : ""
 ---
 
-<section class={surface ? "bg-brand-surface" : "border-t border-fd-border"}>
+<section
+  class:list={["border-t border-fd-border", surface && "bg-brand-section"]}
+>
   <div class="mx-auto w-full max-w-7xl px-6 py-14 md:py-20">
     <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-balance">
       {formatWithNonBreakingSpaces(heading)}
@@ -46,10 +48,7 @@ const wideColumns = cards.length % 3 === 0 ? "lg:grid-cols-3" : ""
         <li>
           <a
             href={card.url}
-            class:list={[
-              "flex h-full flex-col overflow-hidden rounded-xl border border-fd-border transition-colors hover:border-fd-primary",
-              surface ? "bg-fd-background" : "bg-fd-card",
-            ]}
+            class="flex h-full flex-col overflow-hidden rounded-xl border border-fd-border bg-fd-card transition-colors hover:border-fd-primary"
           >
             <Picture
               src={card.image}
@@ -63,7 +62,7 @@ const wideColumns = cards.length % 3 === 0 ? "lg:grid-cols-3" : ""
               <h3 class="font-semibold">
                 {formatWithNonBreakingSpaces(card.title)}
               </h3>
-              <p class="mt-2 text-sm text-fd-muted-foreground">
+              <p class="mt-2 text-sm text-pretty text-fd-muted-foreground">
                 {formatWithNonBreakingSpaces(card.text)}
               </p>
             </div>

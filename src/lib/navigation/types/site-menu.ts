@@ -8,11 +8,10 @@ export type SiteMenuColumn = {
 }
 
 /**
- * One item of the product pages' navigation: a plain link, or a menu whose dropdown holds columns of
- * links. A menu with a `url` opens that page too.
+ * One item of the product pages' navigation: a menu whose dropdown has columns of links. Its label opens
+ * the dropdown, never a page, so every item works the same way.
  */
 export type SiteMenu = {
   label: string
-  url?: string
-  columns?: SiteMenuColumn[]
+  columns: SiteMenuColumn[]
 }

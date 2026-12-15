@@ -1,11 +1,12 @@
 ---
+import OwnModelsIllustration from "@/components/illustrations/own-models-illustration.astro"
 import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
 import { cmsDocsRoute } from "@/lib/shared"
 ---
 
-<!-- It opens the Developers page, under the header's line, so it needs no line of its own. -->
-<section>
-  <div class="mx-auto w-full max-w-7xl px-6 py-14 md:py-20">
+<!-- It opens the Developers page, on the gray background under the white header, as on the features' pages. -->
+<section class="bg-brand-section">
+  <div class="mx-auto grid w-full max-w-7xl items-center gap-x-14 px-6 py-14 md:py-20 lg:grid-cols-[440px_minmax(0,1fr)]">
     <div class="max-w-2xl">
       <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-balance">
         {formatWithNonBreakingSpaces("Shaped by your own models")}
@@ -16,9 +17,9 @@ import { cmsDocsRoute } from "@/lib/shared"
           "Pages and product pages are what the example store needs. Each collection is a Medusa data model in a module of your own. You define it with <code>model.define</code>, like any other model, and Medusa generates its migrations."
         )}
       />
-      <p class="mt-3 text-fd-muted-foreground">
+      <p class="mt-3 text-balance text-fd-muted-foreground">
         {formatWithNonBreakingSpaces(
-          "A blog, for example, adds three models: posts, categories, and tags. A post points at its category through a relationship field, and picks its tags in a combobox."
+          "A blog, for example, adds three models: posts, categories, and tags. A post links to its category through a relationship field, and picks its tags in a combobox."
         )}
       </p>
       <a
@@ -27,6 +28,10 @@ import { cmsDocsRoute } from "@/lib/shared"
       >
         See how a collection's model is defined
       </a>
+    </div>
+    <!-- Only beside the text, as in the heroes, but on its left, so it does not repeat the hero above it. -->
+    <div class="hidden lg:order-first lg:block">
+      <OwnModelsIllustration />
     </div>
   </div>
 </section>

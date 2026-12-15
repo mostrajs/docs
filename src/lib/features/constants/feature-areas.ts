@@ -6,21 +6,22 @@ export const featureAreas: FeatureArea[] = [
   {
     slug: "editing",
     title: "Editing",
-    summary: "What editors use to write and arrange your content",
+    summary:
+      "Pages built from blocks, with rich text, media, and links between content",
     route: `${featuresRoute}/editing`,
-    shareScreenshot: "src/assets/home/feature-blocks.png",
   },
   {
     slug: "publishing",
     title: "Publishing",
-    summary: "From a first draft to a page on your storefront",
+    summary:
+      "Drafts, versions you can restore, and errors shown while editors type",
     route: `${featuresRoute}/publishing`,
-    shareScreenshot: "src/assets/home/feature-drafts.png",
   },
   {
     slug: "storefront",
     title: "Storefront",
-    summary: "How your storefront reads and shows what editors publish",
+    summary:
+      "Published content from the Store API, and rich text rendered as React or HTML",
     route: `${featuresRoute}/storefront`,
   },
 ]

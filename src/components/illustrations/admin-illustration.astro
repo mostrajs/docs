@@ -1,0 +1,49 @@
+---
+import IllustrationWindow from "@/components/illustrations/illustration-window.astro"
+import Illustration from "@/components/illustrations/illustration.astro"
+
+const label =
+  "The Medusa Admin's menu lists Content next to Orders, Products, and Customers."
+
+/** The menu's items over the one the graphic is about, and the space from one to the next. */
+const items = ["Orders", "Products", "Customers"]
+const FIRST_ITEM_Y = 50
+const ITEM_GAP = 25
+
+/** The middle of the blue bar, in the place of the menu's next item. */
+const contentY = FIRST_ITEM_Y + items.length * ITEM_GAP
+---
+
+<Illustration viewBox="0 0 256 166" label={label}>
+  <IllustrationWindow
+    x={2}
+    y={2}
+    width={236}
+    height={150}
+    title="Medusa Admin"
+    barHeight={30}
+    sideDepth={12}
+  >
+    {items.map((item, index) => (
+      <text
+        x="24"
+        y={FIRST_ITEM_Y + index * ITEM_GAP}
+        dy=".35em"
+        class="menu-item"
+        font-size="13"
+      >
+        {item}
+      </text>
+    ))}
+    <rect
+      x="12"
+      y={contentY - 13}
+      width="212"
+      height="26"
+      class="moving"
+    ></rect>
+    <text x="24" y={contentY} dy=".35em" class="name on-brand" font-size="13">
+      Content
+    </text>
+  </IllustrationWindow>
+</Illustration>

@@ -1,0 +1,85 @@
+---
+import IllustrationRow from "@/components/illustrations/illustration-row.astro"
+import IllustrationWindow from "@/components/illustrations/illustration-window.astro"
+import Illustration from "@/components/illustrations/illustration.astro"
+
+/**
+ * What the tutorial about pages builds: two blocks, each a model in the project, and a page made of them.
+ * The files and the titles are the tutorial's.
+ */
+const label =
+  "You add two blocks to your project, Hero and Featured products, and editors build the Home page from them."
+
+const BAR_HEIGHT = 30
+const ROW_HEIGHT = 30
+const SIDE_DEPTH = 10
+const VALUE_X = 138
+
+const blocks = [
+  { name: "Hero", value: "content-block-hero.ts" },
+  {
+    name: "Featured products",
+    value: "content-block-featured-products.ts",
+    highlighted: true,
+  },
+]
+const pageBlocks = [
+  { name: "Hero", value: "Coffee and tea, roasted to order" },
+  {
+    name: "Featured products",
+    value: "From the tea garden",
+    highlighted: true,
+  },
+]
+
+const windowSize = { width: 374, height: BAR_HEIGHT + 2 * ROW_HEIGHT }
+const project = { x: 2, y: 2, ...windowSize }
+const page = { x: 52, y: 130, ...windowSize }
+
+/** The middle of the part where the windows overlap. */
+const connectorX = (page.x + project.x + project.width) / 2
+---
+
+<Illustration viewBox="0 0 440 232" label={label}>
+  <IllustrationWindow
+    {...project}
+    title="Your blocks"
+    titleSize={15}
+    barHeight={BAR_HEIGHT}
+    sideDepth={SIDE_DEPTH}
+  >
+    {blocks.map((block, index) => (
+      <IllustrationRow
+        {...block}
+        y={BAR_HEIGHT + index * ROW_HEIGHT}
+        width={project.width}
+        height={ROW_HEIGHT}
+        valueX={VALUE_X}
+      />
+    ))}
+  </IllustrationWindow>
+
+  <path
+    d={`M${connectorX} ${project.y + project.height + SIDE_DEPTH}V${page.y - 8}`}
+    class="connector"
+  ></path>
+  <path d={`M${connectorX} ${page.y - 1}l-6 -9h12z`} class="arrowhead"></path>
+
+  <IllustrationWindow
+    {...page}
+    title="Home"
+    titleSize={15}
+    barHeight={BAR_HEIGHT}
+    sideDepth={SIDE_DEPTH}
+  >
+    {pageBlocks.map((block, index) => (
+      <IllustrationRow
+        {...block}
+        y={BAR_HEIGHT + index * ROW_HEIGHT}
+        width={page.width}
+        height={ROW_HEIGHT}
+        valueX={VALUE_X}
+      />
+    ))}
+  </IllustrationWindow>
+</Illustration>

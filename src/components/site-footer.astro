@@ -2,8 +2,8 @@
 import GithubIcon from "@/components/github-icon.astro"
 import { MostraWordmark } from "@/components/mostra-wordmark"
 import { useCases } from "@/lib/use-cases/constants/use-cases"
-import { developersPage } from "@/lib/developers/constants/developers-page"
 import { communityLinks } from "@/lib/navigation/constants/community-links"
+import { developerLinks } from "@/lib/navigation/constants/developer-links"
 import { docsLinks } from "@/lib/navigation/constants/docs-links"
 import { featureLinks } from "@/lib/navigation/constants/feature-links"
 import {
@@ -26,7 +26,7 @@ const EXTERNAL_LINK_ATTRIBUTES = {
 }
 
 /**
- * The footer's columns: the features, the use cases, the page for developers with the docs, the
+ * The footer's columns: the features, the use cases, the pages for developers with the docs, the
  * resources that exist already, and the places to follow and join the work.
  */
 const columns = [
@@ -43,7 +43,7 @@ const columns = [
   },
   {
     heading: "Developers",
-    links: [{ text: "Overview", url: developersPage.route }, ...docsLinks],
+    links: [...developerLinks, ...docsLinks],
   },
   {
     heading: "Resources",

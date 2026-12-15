@@ -1,6 +1,9 @@
 ---
 import FeatureGrid from "@/components/features/feature-grid.astro"
+import FeaturesIllustration from "@/components/illustrations/features-illustration.astro"
+import FirstCollectionIllustration from "@/components/illustrations/first-collection-illustration.astro"
 import NextStep from "@/components/next-step.astro"
+import ProductHero from "@/components/product-hero.astro"
 import MarketingLayout from "@/layouts/MarketingLayout.astro"
 import { firstCollectionStep } from "@/lib/developers/constants/first-collection-step"
 import { featureAreas } from "@/lib/features/constants/feature-areas"
@@ -15,19 +18,24 @@ const description =
   description={description}
   image="/og/features.webp"
 >
-  <section class="border-b border-fd-border">
-    <div class="mx-auto w-full max-w-7xl px-6 pt-14 pb-10 md:pt-20 md:pb-14">
-      <h1 class="text-3xl font-semibold tracking-tight md:text-5xl">
-        Features
-      </h1>
-      <p class="mt-4 max-w-2xl text-lg text-fd-muted-foreground">
-        {formatWithNonBreakingSpaces(description)}
-      </p>
-    </div>
-  </section>
+  <ProductHero hasIllustration hasMedia={false}>
+    <h1 class="text-3xl font-semibold tracking-tight md:text-5xl">Features</h1>
+    <p class="mt-4 max-w-2xl text-lg text-balance text-fd-muted-foreground">
+      {formatWithNonBreakingSpaces(
+        "Editors build a page, publish it when it is ready, and your storefront shows it. See everything Mostra does today, and what comes soon."
+      )}
+    </p>
+    <FeaturesIllustration slot="illustration" />
+  </ProductHero>
 
   {featureAreas.map((area, index) => (
-    <section class:list={[index > 0 && "border-t border-fd-border"]}>
+    <section
+      class:list={[
+        index > 0 && "border-t border-fd-border",
+        // Gray and white in turn, from gray under the white hero.
+        index % 2 === 0 && "bg-brand-section",
+      ]}
+    >
       <div class="mx-auto w-full max-w-7xl px-6 py-14 md:py-16">
         <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <h2 class="text-2xl font-semibold tracking-tight md:text-3xl">
@@ -40,7 +48,7 @@ const description =
             {area.title} in detail
           </a>
         </div>
-        <p class="mt-3 max-w-2xl text-fd-muted-foreground">
+        <p class="mt-3 max-w-2xl text-balance text-fd-muted-foreground">
           {formatWithNonBreakingSpaces(area.summary)}
         </p>
         <div class="mt-8">
@@ -50,5 +58,7 @@ const description =
     </section>
   ))}
 
-  <NextStep {...firstCollectionStep} surface />
+  <NextStep {...firstCollectionStep} hasIllustration>
+    <FirstCollectionIllustration slot="illustration" />
+  </NextStep>
 </MarketingLayout>

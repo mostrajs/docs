@@ -1,0 +1,132 @@
+/*
+ * The parts every illustration is drawn from. The classes work only inside the Illustration component,
+ * whose <svg> has the class they start with.
+ *
+ * scripts/render-illustration.ts reads this file as it is, so it holds plain rules: no nesting, no
+ * Tailwind directives, and no variables beyond those of the theme.
+ */
+.illustration .box {
+  fill: var(--color-brand-surface);
+  stroke: var(--color-brand-ink);
+  stroke-width: 2;
+}
+
+.illustration .tint {
+  fill: var(--color-brand-tint-strong);
+}
+
+.illustration .moving {
+  fill: var(--color-brand);
+}
+
+.illustration .side {
+  fill: var(--color-brand-ink);
+  stroke: var(--color-brand-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.illustration .free-place {
+  fill: var(--color-brand-tint);
+  stroke: var(--color-brand);
+}
+
+.illustration .connector {
+  fill: none;
+  stroke: var(--color-brand);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.illustration .arrowhead {
+  fill: var(--color-brand);
+}
+
+.illustration .name {
+  fill: var(--color-brand-ink);
+  font-weight: 600;
+}
+
+.illustration .menu-item {
+  fill: var(--color-brand-ink);
+  font-weight: 500;
+}
+
+.illustration .field-name {
+  fill: var(--color-brand-ink);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  text-anchor: middle;
+}
+
+/* What an editor wrote, or a status's name. */
+.illustration .value {
+  fill: var(--color-brand-ink);
+}
+
+/* A component of the storefront, as its code names it. */
+.illustration .component-name {
+  fill: var(--color-brand-ink);
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+/* The squares of a document's status, in the Admin's colors. */
+.illustration .status-draft {
+  fill: #a1a1aa;
+}
+
+.illustration .status-published {
+  fill: #10b981;
+}
+
+.illustration .status-changes {
+  fill: #f97316;
+}
+
+/* A dark panel of code, with its file's name over a line. */
+.illustration .panel {
+  fill: var(--color-brand-ink);
+}
+
+.illustration .panel-line {
+  stroke: #3a3d55;
+}
+
+.illustration .file-name {
+  fill: #a6a9bd;
+  font-family: var(--font-mono);
+}
+
+.illustration .code {
+  fill: #d5d8e8;
+  font-family: var(--font-mono);
+}
+
+/* The lines and shapes inside an icon. */
+.illustration .ink-line {
+  fill: none;
+  stroke: var(--color-brand-ink);
+  stroke-width: 2;
+}
+
+.illustration .blue-line {
+  fill: none;
+  stroke: var(--color-brand);
+  stroke-width: 3;
+}
+
+.illustration .white-line {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.5;
+}
+
+.illustration .blue-fill {
+  fill: var(--color-brand);
+}
+
+/* Last, as it turns the text of any part white when the part is blue. */
+.illustration .on-brand {
+  fill: #ffffff;
+}

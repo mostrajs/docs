@@ -1,4 +1,5 @@
 ---
+import Icon from "@/components/icon.astro"
 import { listFeatures } from "@/lib/features/list-features"
 import type { FeatureAreaSlug } from "@/lib/features/types/feature-area"
 import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
@@ -43,10 +44,11 @@ const hasThreeColumns = areaFeatures.length % 3 === 0
           Coming soon
         </p>
       )}
+      <Icon name={feature.icon} class="mb-4 size-12" />
       <h3 class="text-lg font-semibold">
         {formatWithNonBreakingSpaces(feature.title)}
       </h3>
-      <p class="mt-1 text-sm text-fd-muted-foreground">
+      <p class="mt-1 text-sm text-pretty text-fd-muted-foreground">
         {formatWithNonBreakingSpaces(feature.summary)}
       </p>
 

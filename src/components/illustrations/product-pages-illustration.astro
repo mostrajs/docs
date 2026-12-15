@@ -1,0 +1,85 @@
+---
+import IllustrationRow from "@/components/illustrations/illustration-row.astro"
+import IllustrationWindow from "@/components/illustrations/illustration-window.astro"
+import Illustration from "@/components/illustrations/illustration.astro"
+
+/**
+ * What a product page adds to a product: the page has what shoppers read, and links to the product, whose
+ * variants and prices stay in Medusa. The values are those of one coffee of the demo store.
+ */
+const label =
+  "A product page has the specification and the brewing notes, and links to its product, Peru Evening Natural. The product's title, variants, and prices stay in Medusa."
+
+const PRODUCT_TITLE = "Peru Evening Natural"
+
+const BAR_HEIGHT = 34
+const SIDE_DEPTH = 12
+const ROW_HEIGHT = 30
+const VALUE_X = 112
+
+/** The product is the last row of the page, next to the connector, and the first of the product. */
+const pageRows = [
+  { name: "Specification", value: "Cusco, 1900 m, natural" },
+  { name: "Brewing", value: "94 °C, 2:30 to 3:30 min" },
+  { name: "Product", value: PRODUCT_TITLE, highlighted: true },
+]
+const productRows = [
+  { name: "Title", value: PRODUCT_TITLE, highlighted: true },
+  { name: "Variants", value: "250 g and 1 kg" },
+  { name: "Prices", value: "€10.90 and €36.90" },
+]
+
+const windowHeight = BAR_HEIGHT + 3 * ROW_HEIGHT
+const page = { x: 2, y: 2, width: 360, height: windowHeight }
+const product = { x: 66, y: 184, width: 360, height: windowHeight }
+
+/** The middle of the part where the windows overlap. */
+const connectorX = (product.x + page.x + page.width) / 2
+---
+
+<Illustration viewBox="0 0 440 330" label={label}>
+  <IllustrationWindow
+    {...page}
+    title="Product page"
+    titleSize={15}
+    barHeight={BAR_HEIGHT}
+    sideDepth={SIDE_DEPTH}
+  >
+    {pageRows.map((row, index) => (
+      <IllustrationRow
+        {...row}
+        y={BAR_HEIGHT + index * ROW_HEIGHT}
+        width={page.width}
+        height={ROW_HEIGHT}
+        valueX={VALUE_X}
+      />
+    ))}
+  </IllustrationWindow>
+
+  <path
+    d={`M${connectorX} ${page.y + page.height + SIDE_DEPTH}V${product.y - 8}`}
+    class="connector"
+  ></path>
+  <path
+    d={`M${connectorX} ${product.y - 1}l-6 -9h12z`}
+    class="arrowhead"
+  ></path>
+
+  <IllustrationWindow
+    {...product}
+    title="Product in Medusa"
+    titleSize={15}
+    barHeight={BAR_HEIGHT}
+    sideDepth={SIDE_DEPTH}
+  >
+    {productRows.map((row, index) => (
+      <IllustrationRow
+        {...row}
+        y={BAR_HEIGHT + index * ROW_HEIGHT}
+        width={product.width}
+        height={ROW_HEIGHT}
+        valueX={VALUE_X}
+      />
+    ))}
+  </IllustrationWindow>
+</Illustration>

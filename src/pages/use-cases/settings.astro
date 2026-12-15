@@ -6,6 +6,8 @@ import settingsSeo from "@/assets/use-cases/settings-seo.png"
 import settingsShippingReturns from "@/assets/use-cases/settings-shipping-returns.png"
 import type FeatureRow from "@/components/features/feature-row.astro"
 import ScreenshotCardGrid from "@/components/features/screenshot-card-grid.astro"
+import DefaultSeoIllustration from "@/components/illustrations/default-seo-illustration.astro"
+import SettingsIllustration from "@/components/illustrations/settings-illustration.astro"
 import ProductPage from "@/components/product-page.astro"
 import ExampleCards, {
   type ExampleCard,
@@ -19,9 +21,10 @@ import { listUseCaseCards } from "@/lib/use-cases/list-use-case-cards"
 
 const useCase = getUseCase("settings")
 
-/** The demo store's two singletons, with what they hold. */
+/** The demo store's two singletons, with what they have. The shipping and returns texts are shortened. */
 const settingsExamples: ExampleCard[] = [
   {
+    icon: "settings",
     title: "Site settings",
     text: "The homepage, and the SEO the store falls back to",
     items: [
@@ -38,18 +41,19 @@ const settingsExamples: ExampleCard[] = [
     ],
   },
   {
+    icon: "product",
     title: "Product page settings",
-    text: "What every product page shows alike",
+    text: "What every product page shows",
     items: [
       {
         label: "Shipping",
         value:
-          "Shipping costs 10 EUR per order. We ship within one working day, and delivery takes 2 to 3 working days.",
+          "Shipping costs 10 EUR per order. We ship within one working day.",
       },
       {
         label: "Returns",
         value:
-          "You can return an order within 30 days: coffee and tea while the bag or tin is sealed, brewing gear unused and in its box. You pay for the return shipping.",
+          "You can return an order within 30 days. You pay for the return shipping.",
       },
     ],
   },
@@ -58,7 +62,7 @@ const settingsExamples: ExampleCard[] = [
 /** What an editor sets for the whole store, as the demo store's Admin shows it. */
 const rows: ComponentProps<typeof FeatureRow>[] = [
   {
-    title: "Point at the homepage",
+    title: "Choose the homepage",
     text: "The editor picks which page is the homepage and saves. The change is live at once, with no draft to publish and no deploy.",
     link: {
       text: "See how relationships work",
@@ -70,7 +74,7 @@ const rows: ComponentProps<typeof FeatureRow>[] = [
   },
   {
     title: "Set the default SEO",
-    text: "The settings hold a title, a description, and a share image. Your storefront uses them for every page that sets none of its own.",
+    text: "The settings have a title, a description, and a share image. Your storefront uses them for every page that has none of its own.",
     link: {
       text: "See how singletons look in the Admin",
       url: `${cmsDocsRoute}/collections#singletons-in-the-admin`,
@@ -81,7 +85,7 @@ const rows: ComponentProps<typeof FeatureRow>[] = [
   },
   {
     title: "One text for every product",
-    text: "Shipping and returns are the same for the whole store, so the text lives in settings of its own. An editor changes it once, and your storefront shows it on every product page.",
+    text: "Shipping and returns are the same for the whole store, so the text has settings of its own. An editor changes it once, and your storefront shows it on every product page.",
     link: {
       text: "See how to show rich text",
       url: `${cmsDocsRoute}/rich-text/rendering`,
@@ -105,17 +109,21 @@ const rows: ComponentProps<typeof FeatureRow>[] = [
     video="/videos/choose-homepage/choose-homepage-site-web.mp4"
     poster={chooseHomepagePoster}
     videoLabel="In the Medusa Admin, an editor opens the site settings, edits the homepage, picks About us in place of Home, and saves"
-    builtFrom={["singletons", "relationships", "media", "read-content"]}
-  />
+  >
+    <SettingsIllustration />
+  </UseCaseHero>
   <ExampleCards
     heading="Set once, used across the store"
     text="Some content belongs to the whole store, not to one page. These are the settings of an example coffee store."
     cards={settingsExamples}
-  />
+  >
+    <DefaultSeoIllustration slot="illustration" />
+  </ExampleCards>
   <UseCaseRows rows={rows} />
   <TutorialLink useCase={useCase} />
   <ScreenshotCardGrid
     heading="More to build with Mostra"
     cards={listUseCaseCards(useCase.slug)}
+    surface
   />
 </ProductPage>

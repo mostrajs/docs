@@ -1,0 +1,24 @@
+---
+import "@/styles/illustrations.css"
+
+/**
+ * The props of the frame every illustration has: an image to a screen reader, as wide as its container.
+ */
+interface Props {
+  /** The size the graphic is drawn in. */
+  viewBox: string
+  /** What the graphic explains, for screen readers. */
+  label: string
+}
+
+const { viewBox, label } = Astro.props
+---
+
+<svg
+  viewBox={viewBox}
+  role="img"
+  aria-label={label}
+  class="illustration h-auto w-full overflow-visible"
+>
+  <slot />
+</svg>

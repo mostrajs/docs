@@ -1,0 +1,89 @@
+---
+import IllustrationRow from "@/components/illustrations/illustration-row.astro"
+import Illustration from "@/components/illustrations/illustration.astro"
+import { formatHardSide } from "@/lib/illustrations/format-hard-side"
+
+/** The props of a tutorial's graphic. Astro types a component's props by this name. */
+interface Props {
+  /** The use case the tutorial builds. Left out, as on the preview page, it is the one about pages. */
+  slug?: string
+}
+
+/** What each tutorial makes: the model's file, the place in the Admin, and the storefront's file. */
+const RESULTS: Record<
+  string,
+  { model: string; admin: string; storefront: string }
+> = {
+  pages: {
+    model: "content-page.ts",
+    admin: "Pages",
+    storefront: "get-page.ts",
+  },
+  "product-pages": {
+    model: "content-product-page.ts",
+    admin: "Product pages",
+    storefront: "get-product-page.ts",
+  },
+  settings: {
+    model: "content-site-settings.ts",
+    admin: "Site settings",
+    storefront: "get-site-settings.ts",
+  },
+}
+
+const { slug = "pages" } = Astro.props
+const result = RESULTS[slug]
+if (!result) {
+  throw new Error(`No tutorial graphic for the use case "${slug}"`)
+}
+
+const label = `The tutorial has three parts: the data model in ${result.model}, ${result.admin} in the Medusa Admin, and the storefront's ${result.storefront}.`
+
+const STEP_WIDTH = 300
+const STEP_HEIGHT = 36
+const SIDE_DEPTH = 10
+
+/** The steps, each lower and further right than the one before it. */
+const steps = [
+  { name: "Model", value: result.model },
+  { name: "Admin", value: result.admin },
+  { name: "Storefront", value: result.storefront, highlighted: true },
+].map((step, index) => ({ ...step, x: 2 + index * 63, y: 2 + index * 70 }))
+
+/** The connectors, each in the middle of the part where a step and the next one overlap. */
+const connectors = steps.slice(1).map((step, index) => ({
+  x: (step.x + steps[index].x + STEP_WIDTH) / 2,
+  startY: steps[index].y + STEP_HEIGHT + SIDE_DEPTH,
+  endY: step.y,
+}))
+---
+
+<Illustration viewBox="0 0 440 190" label={label}>
+  {steps.map(({ x, y, ...step }) => (
+    <g transform={`translate(${x} ${y})`}>
+      <path
+        d={formatHardSide(STEP_WIDTH, STEP_HEIGHT, SIDE_DEPTH)}
+        class="side"
+      />
+      <IllustrationRow
+        {...step}
+        y={0}
+        width={STEP_WIDTH}
+        height={STEP_HEIGHT}
+        valueX={92}
+      />
+    </g>
+  ))}
+  {connectors.map((connector) => (
+    <>
+      <path
+        d={`M${connector.x} ${connector.startY}V${connector.endY - 8}`}
+        class="connector"
+      />
+      <path
+        d={`M${connector.x} ${connector.endY - 1}l-6 -9h12z`}
+        class="arrowhead"
+      />
+    </>
+  ))}
+</Illustration>

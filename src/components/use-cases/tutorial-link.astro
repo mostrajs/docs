@@ -1,4 +1,5 @@
 ---
+import TutorialIllustration from "@/components/illustrations/tutorial-illustration.astro"
 import NextStep from "@/components/next-step.astro"
 import type { UseCase } from "@/lib/use-cases/types/use-case"
 
@@ -12,4 +13,7 @@ const { useCase } = Astro.props
   heading="Build it in your store"
   text="The tutorial goes step by step from the data model to your storefront, with all of the code."
   link={{ text: "Follow the tutorial", url: useCase.tutorialUrl }}
-/>
+  hasIllustration
+>
+  <TutorialIllustration slot="illustration" slug={useCase.slug} />
+</NextStep>

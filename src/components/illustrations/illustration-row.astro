@@ -1,0 +1,54 @@
+---
+/** The props of a row: a block or a field drawn as one line, with its name and, beside it, its value. */
+interface Props {
+  x?: number
+  y: number
+  width: number
+  height: number
+  name: string
+  value?: string
+  /** Where the value starts, so the values of several rows line up. */
+  valueX?: number
+  /** Whether the row is the one the graphic is about, drawn in blue. */
+  highlighted?: boolean
+}
+
+const {
+  x = 0,
+  y,
+  width,
+  height,
+  name,
+  value,
+  valueX = 0,
+  highlighted = false,
+} = Astro.props
+---
+
+<g transform={`translate(${x} ${y})`}>
+  <rect
+    width={width}
+    height={height}
+    class:list={["box", { moving: highlighted }]}
+  ></rect>
+  <text
+    x="12"
+    y={height / 2}
+    dy=".35em"
+    class:list={["name", { "on-brand": highlighted }]}
+    font-size="13"
+  >
+    {name}
+  </text>
+  {value && (
+    <text
+      x={valueX}
+      y={height / 2}
+      dy=".35em"
+      class:list={["value", { "on-brand": highlighted }]}
+      font-size="13"
+    >
+      {value}
+    </text>
+  )}
+</g>

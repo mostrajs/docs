@@ -1,0 +1,72 @@
+---
+import Illustration from "@/components/illustrations/illustration.astro"
+import { formatHardSide } from "@/lib/illustrations/format-hard-side"
+
+const label =
+  "Mostra is one entry in the plugins of medusa-config.ts, so it deploys with your backend, to Medusa Cloud or to your own servers."
+
+/** The places a backend runs, equal in size, so neither looks preferred. */
+const targets = [
+  { name: "Medusa Cloud", x: 6 },
+  { name: "Your servers", x: 128 },
+]
+const TARGET_WIDTH = 110
+const TARGET_HEIGHT = 28
+const TARGET_Y = 130
+
+/** Where the connector leaves the panel, and where it splits toward the two targets. */
+const SOURCE = { x: 122, y: 103 }
+const JUNCTION_Y = 116
+---
+
+<Illustration viewBox="0 0 256 166" label={label}>
+  <!-- The config, with each line placed on its own, so its indent does not depend on spaces. -->
+  <rect x="2" y="2" width="240" height="102" class="panel"></rect>
+  <text x="12" y="17" dy=".35em" class="file-name" font-size="12">
+    medusa-config.ts
+  </text>
+  <line x1="2" y1="30.5" x2="242" y2="30.5" class="panel-line"></line>
+  <text x="12" y="52" class="code" font-size="12.5">
+    {"plugins: [{"}
+  </text>
+  <text x="27" y="74" class="code" font-size="12.5">
+    resolve:
+  </text>
+  <rect x="97" y="61" width="118" height="18" class="moving"></rect>
+  <text x="100" y="74" class="code on-brand" font-size="12.5">
+    {'"@mostrajs/cms"'}
+  </text>
+  <text x="12" y="96" class="code" font-size="12.5">
+    {"}]"}
+  </text>
+
+  {targets.map((target) => {
+    const middle = target.x + TARGET_WIDTH / 2
+    return (
+      <>
+        <path
+          d={`M${SOURCE.x} ${SOURCE.y}V${JUNCTION_Y}H${middle}V${TARGET_Y - 8}`}
+          class="connector"
+        />
+        <path d={`M${middle} ${TARGET_Y}l-6 -9h12z`} class="arrowhead" />
+        <g transform={`translate(${target.x} ${TARGET_Y})`}>
+          <path
+            d={formatHardSide(TARGET_WIDTH, TARGET_HEIGHT, 6)}
+            class="side"
+          />
+          <rect width={TARGET_WIDTH} height={TARGET_HEIGHT} class="box" />
+          <text
+            x={TARGET_WIDTH / 2}
+            y={TARGET_HEIGHT / 2}
+            dy=".35em"
+            class="name"
+            font-size="12.5"
+            text-anchor="middle"
+          >
+            {target.name}
+          </text>
+        </g>
+      </>
+    )
+  })}
+</Illustration>

@@ -3,6 +3,8 @@ import { createGetUrl } from "fumadocs-core/source"
 export const appName = "Mostra"
 /** Mostra's blue, the background of the logo and of the share images. */
 export const brandBlue = "#1D4ED8"
+/** The dark of the illustrations and of the docs' share images, `--color-brand-ink` in the styles. */
+export const brandInk = "#000319"
 /**
  * The home page's description, the opening sentence of the plugin's README without the Medusa version,
  * which the brand keeps to the texts that state compatibility.
@@ -10,8 +12,9 @@ export const brandBlue = "#1D4ED8"
 export const homeDescription =
   "Mostra is a CMS for Medusa that keeps your content in your store's own project."
 /**
- * The line of the share images of the home page and the docs' overview: the hero's heading. The
- * overview's own description, the README's opening sentence, names the Medusa version.
+ * The line of the share images of the home page and the docs' overview. It does not say "CMS", as the
+ * title over it on the home page's image does. The overview's own description, the README's opening
+ * sentence, names the Medusa version.
  */
 export const shareImageTagline =
   "Content for your Medusa store, kept in your Medusa project."
