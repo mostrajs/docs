@@ -6,6 +6,7 @@ import settingsSeo from "@/assets/use-cases/settings-seo.png"
 import settingsShippingReturns from "@/assets/use-cases/settings-shipping-returns.png"
 import type FeatureRow from "@/components/features/feature-row.astro"
 import ScreenshotCardGrid from "@/components/features/screenshot-card-grid.astro"
+import SettingsIllustration from "@/components/illustrations/settings-illustration.astro"
 import ProductPage from "@/components/product-page.astro"
 import ExampleCards, {
   type ExampleCard,
@@ -106,7 +107,9 @@ const rows: ComponentProps<typeof FeatureRow>[] = [
     poster={chooseHomepagePoster}
     videoLabel="In the Medusa Admin, an editor opens the site settings, edits the homepage, picks About us in place of Home, and saves"
     builtFrom={["singletons", "relationships", "media", "read-content"]}
-  />
+  >
+    <SettingsIllustration />
+  </UseCaseHero>
   <ExampleCards
     heading="Set once, used across the store"
     text="Some content belongs to the whole store, not to one page. These are the settings of an example coffee store."

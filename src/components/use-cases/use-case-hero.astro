@@ -2,12 +2,13 @@
 import type { ImageMetadata } from "astro"
 import { Picture } from "astro:assets"
 import Clip from "@/components/clip.astro"
+import ProductHero from "@/components/product-hero.astro"
 import BuiltFrom from "@/components/use-cases/built-from.astro"
 import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
 import { cmsSetupRoute } from "@/lib/shared"
 import type { UseCase } from "@/lib/use-cases/types/use-case"
 
-/** What the hero shows beside its text: a screenshot or a clip of the use case in the Admin. */
+/** What the hero shows under its text: a 16:9 screenshot or clip of the use case in the Admin. */
 type UseCaseHeroMedia =
   | { image: ImageMetadata; imageAlt: string }
   | {
@@ -19,7 +20,10 @@ type UseCaseHeroMedia =
       videoLabel: string
     }
 
-/** The props of a use case's hero. Astro types a component's props by this name. */
+/**
+ * The props of a use case's hero, whose slot is the graphic beside the text. Astro types a component's
+ * props by this name.
+ */
 type Props = UseCaseHeroMedia & {
   useCase: UseCase
   /** The slugs of the features and capabilities the use case uses, as `features.ts` names them. */
@@ -30,56 +34,58 @@ const { useCase, builtFrom } = Astro.props
 const media = Astro.props
 ---
 
-<section class="border-b border-fd-border bg-brand-surface">
-  <div class="mx-auto w-full max-w-7xl px-6 pt-12 pb-10 md:pt-20 md:pb-14">
-    <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-      <div class="lg:col-span-5">
-        <p class="text-xs font-medium tracking-[0.18em] text-fd-primary uppercase">
-          {useCase.title}
-        </p>
-        <h1 class="mt-3 text-3xl font-semibold tracking-tight text-balance md:text-4xl xl:text-5xl">
-          {formatWithNonBreakingSpaces(useCase.heading)}
-        </h1>
-        <p class="mt-4 text-base text-balance text-fd-muted-foreground md:mt-5 md:text-lg">
-          {formatWithNonBreakingSpaces(useCase.lead)}
-        </p>
-        <div class="mt-6 flex flex-wrap gap-3 md:mt-8">
-          <a
-            href={cmsSetupRoute}
-            class="rounded-full bg-fd-primary px-5 py-2.5 text-sm font-medium text-fd-primary-foreground"
-          >
-            Get started
-          </a>
-          <a
-            href={useCase.docsUrl}
-            class="rounded-full border border-fd-border bg-fd-background px-5 py-2.5 text-sm font-medium"
-          >
-            Read the docs
-          </a>
-        </div>
-      </div>
-      <div class="lg:col-span-7">
-        {"image" in media && (
-          <Picture
-            src={media.image}
-            alt={media.imageAlt}
-            widths={[704, 1152, 1408]}
-            sizes="(min-width: 1280px) 699px, (min-width: 1024px) 56vw, 100vw"
-            formats={["avif", "webp"]}
-            loading="eager"
-            class="h-auto w-full rounded-xl shadow-lg"
-          />
-        )}
-        {"video" in media && (
-          <Clip
-            src={media.video}
-            poster={media.poster}
-            posterWidth={1408}
-            label={media.videoLabel}
-          />
-        )}
-      </div>
-    </div>
+<ProductHero hasIllustration hasMedia>
+  <p class="text-xs font-medium tracking-[0.18em] text-fd-primary uppercase">
+    {useCase.title}
+  </p>
+  <h1 class="mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-balance md:text-5xl">
+    {formatWithNonBreakingSpaces(useCase.heading)}
+  </h1>
+  <p class="mt-4 max-w-2xl text-lg text-balance text-fd-muted-foreground">
+    {formatWithNonBreakingSpaces(useCase.lead)}
+  </p>
+  <div class="mt-6 flex flex-wrap gap-3 md:mt-8">
+    <a
+      href={cmsSetupRoute}
+      class="rounded-full bg-fd-primary px-5 py-2.5 text-sm font-medium text-fd-primary-foreground"
+    >
+      Get started
+    </a>
+    <a
+      href={useCase.docsUrl}
+      class="rounded-full border border-fd-border bg-fd-background px-5 py-2.5 text-sm font-medium"
+    >
+      Read the docs
+    </a>
+  </div>
+
+  <Fragment slot="illustration">
+    <slot />
+  </Fragment>
+
+  <Fragment slot="media">
+    {"image" in media && (
+      <Picture
+        src={media.image}
+        alt={media.imageAlt}
+        widths={[1232, 1920]}
+        sizes="(min-width: 1280px) 1232px, 100vw"
+        formats={["avif", "webp"]}
+        loading="eager"
+        class="h-auto w-full rounded-xl shadow-lg"
+      />
+    )}
+    {"video" in media && (
+      <Clip
+        src={media.video}
+        poster={media.poster}
+        posterWidth={1920}
+        label={media.videoLabel}
+      />
+    )}
+  </Fragment>
+
+  <div slot="after-media" class="pb-14 md:pb-20">
     <BuiltFrom slugs={builtFrom} />
   </div>
-</section>
+</ProductHero>

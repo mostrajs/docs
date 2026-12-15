@@ -5,6 +5,7 @@ import { Picture } from "astro:assets"
 import MarketingLayout from "@/layouts/MarketingLayout.astro"
 import FeatureGrid from "@/components/features/feature-grid.astro"
 import NextStep from "@/components/next-step.astro"
+import ProductHero from "@/components/product-hero.astro"
 import { getFeatureArea } from "@/lib/features/get-feature-area"
 import type { FeatureAreaSlug } from "@/lib/features/types/feature-area"
 import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
@@ -48,55 +49,34 @@ const hasIllustration = Astro.slots.has("illustration")
 >
   <!-- A page with a hero of its own, such as a use case, passes it as the header. -->
   <slot name="header">
-    <section class="border-b border-fd-border">
-      <div class="mx-auto w-full max-w-7xl px-6 pt-14 pb-10 md:pt-20 md:pb-14">
-        <div
-          class:list={[
-            hasIllustration &&
-              "grid items-center gap-x-14 lg:grid-cols-[minmax(0,1fr)_440px]",
-          ]}
-        >
-          <div>
-            <h1 class="max-w-3xl text-3xl font-semibold tracking-tight text-balance md:text-5xl">
-              {page.title}
-            </h1>
-            <p class="mt-4 max-w-2xl text-lg text-balance text-fd-muted-foreground">
-              {formatWithNonBreakingSpaces(lead)}
-            </p>
-          </div>
-          {/* Only beside the text: in one column its labels would be too small to read. */}
-          {hasIllustration && (
-            <div class="hidden lg:block">
-              <slot name="illustration" />
-            </div>
-          )}
-        </div>
-        {/* Room for the part of the screenshot that overlaps the header. */}
-        {headerImage && <div class="pb-[11.25%]" />}
-      </div>
-    </section>
-    <!--
-      The screenshot joins the header and the white section under it: 20% of its height is over the
-      header. A margin in percent counts from the width, and the screenshots are 16:9, so that is 11.25%.
-      The flow-root keeps the margin inside the section, so its background does not move up too.
-    -->
-    {headerImage && (
-      <section class="flow-root bg-brand-surface">
-        <div class="mx-auto w-full max-w-7xl px-6">
-          <div class="relative mt-[-11.25%]">
-            <Picture
-              src={headerImage.src}
-              alt={headerImage.alt}
-              widths={[1232, 1920]}
-              sizes="(min-width: 1280px) 1232px, 100vw"
-              formats={["avif", "webp"]}
-              loading="eager"
-              class="h-auto w-full rounded-xl shadow-lg"
-            />
-          </div>
-        </div>
-      </section>
-    )}
+    <ProductHero
+      hasIllustration={hasIllustration}
+      hasMedia={headerImage !== undefined}
+    >
+      <h1 class="max-w-3xl text-3xl font-semibold tracking-tight text-balance md:text-5xl">
+        {page.title}
+      </h1>
+      <p class="mt-4 max-w-2xl text-lg text-balance text-fd-muted-foreground">
+        {formatWithNonBreakingSpaces(lead)}
+      </p>
+      {hasIllustration && (
+        <Fragment slot="illustration">
+          <slot name="illustration" />
+        </Fragment>
+      )}
+      {headerImage && (
+        <Picture
+          slot="media"
+          src={headerImage.src}
+          alt={headerImage.alt}
+          widths={[1232, 1920]}
+          sizes="(min-width: 1280px) 1232px, 100vw"
+          formats={["avif", "webp"]}
+          loading="eager"
+          class="h-auto w-full rounded-xl shadow-lg"
+        />
+      )}
+    </ProductHero>
   </slot>
 
   <slot />

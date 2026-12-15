@@ -5,6 +5,7 @@ import productPagesBlocks from "@/assets/use-cases/product-pages-blocks.png"
 import productPagesHeader from "@/assets/use-cases/product-pages-header.png"
 import type FeatureRow from "@/components/features/feature-row.astro"
 import ScreenshotCardGrid from "@/components/features/screenshot-card-grid.astro"
+import ProductPagesIllustration from "@/components/illustrations/product-pages-illustration.astro"
 import ProductPage from "@/components/product-page.astro"
 import ExampleCards, {
   type ExampleCard,
@@ -87,7 +88,9 @@ const rows: ComponentProps<typeof FeatureRow>[] = [
       "drafts-and-history",
       "read-content",
     ]}
-  />
+  >
+    <ProductPagesIllustration />
+  </UseCaseHero>
   <ExampleCards
     heading="The product stays in Medusa"
     text="Prices, variants, and categories stay where they are. The page adds what you want to say about the product. This is one coffee of an example store."

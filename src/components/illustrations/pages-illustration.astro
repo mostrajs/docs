@@ -1,0 +1,114 @@
+---
+import IllustrationRow from "@/components/illustrations/illustration-row.astro"
+import IllustrationWindow from "@/components/illustrations/illustration-window.astro"
+import Illustration from "@/components/illustrations/illustration.astro"
+
+/**
+ * How one set of blocks makes different pages. The blocks and the two pages are the demo store's, from
+ * `build-pages.ts` in medusa-backend-demo, with some of the homepage's blocks left out.
+ */
+const label =
+  "One set of blocks makes different pages. The homepage and the brewing guides are built from the same blocks, and both use the Image with text block."
+
+const SHARED_BLOCK = "Image with text"
+
+const BAR_HEIGHT = 34
+const ROW_HEIGHT = 28
+
+/** The blocks of the store, in rows of three cells as wide as their names need. */
+const CELL_WIDTHS = [128, 150, 146]
+const blocks = [
+  "Hero",
+  "Featured products",
+  SHARED_BLOCK,
+  "Text",
+  "Category tiles",
+  "Cards",
+].map((name, index) => {
+  const column = index % CELL_WIDTHS.length
+  return {
+    name,
+    x: CELL_WIDTHS.slice(0, column).reduce((sum, width) => sum + width, 0),
+    y: BAR_HEIGHT + Math.floor(index / CELL_WIDTHS.length) * ROW_HEIGHT,
+    width: CELL_WIDTHS[column],
+  }
+})
+const blockSet = {
+  x: 2,
+  y: 2,
+  width: 424,
+  height: BAR_HEIGHT + 2 * ROW_HEIGHT,
+}
+
+/** The two pages, equal in size, so neither looks preferred. */
+const PAGE_WIDTH = 200
+const PAGE_HEIGHT = BAR_HEIGHT + 4 * ROW_HEIGHT
+const PAGE_Y = 156
+const pages = [
+  {
+    title: "Home",
+    x: 2,
+    blocks: ["Hero", "Category tiles", SHARED_BLOCK, "Cards"],
+  },
+  {
+    title: "Brewing guides",
+    x: 226,
+    blocks: ["Text", SHARED_BLOCK, SHARED_BLOCK, SHARED_BLOCK],
+  },
+]
+
+/** Where the connector leaves the blocks, and where it splits toward the two pages. */
+const SOURCE = { x: 214, y: blockSet.y + blockSet.height + 12 }
+const JUNCTION_Y = 126
+---
+
+<Illustration viewBox="0 0 440 330" label={label}>
+  <IllustrationWindow
+    {...blockSet}
+    title="Your blocks"
+    titleSize={15}
+    barHeight={BAR_HEIGHT}
+    sideDepth={12}
+  >
+    {blocks.map((block) => (
+      <IllustrationRow
+        {...block}
+        height={ROW_HEIGHT}
+        highlighted={block.name === SHARED_BLOCK}
+      />
+    ))}
+  </IllustrationWindow>
+
+  {pages.map((page) => {
+    const middle = page.x + PAGE_WIDTH / 2
+    return (
+      <>
+        <path
+          d={`M${SOURCE.x} ${SOURCE.y}V${JUNCTION_Y}H${middle}V${PAGE_Y - 8}`}
+          class="connector"
+        />
+        <path d={`M${middle} ${PAGE_Y - 1}l-6 -9h12z`} class="arrowhead" />
+        <IllustrationWindow
+          x={page.x}
+          y={PAGE_Y}
+          width={PAGE_WIDTH}
+          height={PAGE_HEIGHT}
+          title={page.title}
+          titleSize={15}
+          barHeight={BAR_HEIGHT}
+          sideDepth={12}
+        >
+          {page.blocks.map((name, index) => (
+            <IllustrationRow
+              y={BAR_HEIGHT + index * ROW_HEIGHT}
+              width={PAGE_WIDTH}
+              height={ROW_HEIGHT}
+              name={name}
+              highlighted={name === SHARED_BLOCK}
+            />
+          ))}
+        </IllustrationWindow>
+      </>
+    )
+  })}
+</Illustration>

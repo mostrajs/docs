@@ -1,0 +1,57 @@
+---
+/**
+ * The hero of the product pages: the text on the left and a graphic beside it, on the page's gray
+ * background. What the slot `media` has, a 16:9 screenshot or clip of the Admin, joins the hero and the
+ * white section under it. The slot `after-media` is for what that section shows under the media.
+ */
+interface Props {
+  /**
+   * Whether the slot `illustration` has a graphic. A prop, as `Astro.slots.has` also counts a slot that a
+   * caller passes on empty.
+   */
+  hasIllustration: boolean
+  /** Whether the slot `media` has a screenshot or a clip. */
+  hasMedia: boolean
+}
+
+const { hasIllustration, hasMedia } = Astro.props
+---
+
+<section class="border-b border-fd-border">
+  <div class="mx-auto w-full max-w-7xl px-6 pt-14 pb-10 md:pt-20 md:pb-14">
+    <div
+      class:list={[
+        hasIllustration &&
+          "grid items-center gap-x-14 lg:grid-cols-[minmax(0,1fr)_440px]",
+      ]}
+    >
+      <div>
+        <slot />
+      </div>
+      <!-- Only beside the text: in one column its labels would be too small to read. -->
+      {hasIllustration && (
+        <div class="hidden lg:block">
+          <slot name="illustration" />
+        </div>
+      )}
+    </div>
+    <!-- Room for the part of the media that overlaps the hero. -->
+    {hasMedia && <div class="pb-[11.25%]" />}
+  </div>
+</section>
+
+<!--
+  20% of the media's height is over the hero. A margin in percent counts from the width, and the media is
+  16:9, so that is 11.25%. The flow-root keeps the margin inside the section, so its background does not
+  move up too.
+-->
+{hasMedia && (
+  <section class="flow-root bg-brand-surface">
+    <div class="mx-auto w-full max-w-7xl px-6">
+      <div class="relative mt-[-11.25%]">
+        <slot name="media" />
+      </div>
+      <slot name="after-media" />
+    </div>
+  </section>
+)}

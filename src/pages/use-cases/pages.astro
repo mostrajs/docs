@@ -5,6 +5,7 @@ import pagesFeaturedProducts from "@/assets/use-cases/pages-featured-products.pn
 import pagesHeader from "@/assets/use-cases/pages-header.png"
 import type FeatureRow from "@/components/features/feature-row.astro"
 import ScreenshotCardGrid from "@/components/features/screenshot-card-grid.astro"
+import PagesIllustration from "@/components/illustrations/pages-illustration.astro"
 import ProductPage from "@/components/product-page.astro"
 import ExampleCards, {
   type ExampleCard,
@@ -95,7 +96,9 @@ const rows: ComponentProps<typeof FeatureRow>[] = [
       "slugs",
       "read-content",
     ]}
-  />
+  >
+    <PagesIllustration />
+  </UseCaseHero>
   <ExampleCards
     heading="One set of blocks, different pages"
     text="Each block is defined once, and editors use it on any page. These are two pages of an example coffee store, block by block."
