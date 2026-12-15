@@ -1,8 +1,19 @@
 ---
+import FirstCollectionIllustration from "@/components/illustrations/first-collection-illustration.astro"
+import TutorialIllustration from "@/components/illustrations/tutorial-illustration.astro"
 import LinkCardGrid from "@/components/link-card-grid.astro"
 import ProductPage from "@/components/product-page.astro"
+import { firstCollectionStep } from "@/lib/developers/constants/first-collection-step"
+import type { IconName } from "@/lib/icons/constants/icons"
 import { tutorialsSource } from "@/lib/source"
 import { tutorialsPage } from "@/lib/tutorials/constants/tutorials-page"
+
+/** The icon of what each tutorial builds, by the tutorial's slug. */
+const ICONS: Record<string, IconName> = {
+  pages: "editing",
+  "product-pages": "product",
+  settings: "settings",
+}
 
 // The cards follow the sidebar's order, which `content/tutorials/meta.json` sets.
 const cards = tutorialsSource.getPageTree().children.flatMap((node) => {
@@ -15,12 +26,20 @@ const cards = tutorialsSource.getPageTree().children.flatMap((node) => {
           title: page.data.title,
           text: page.data.description,
           url: page.url,
+          icon: ICONS[page.slugs.join("/")],
         },
       ]
     : []
 })
 ---
 
-<ProductPage {...tutorialsPage} image="/og/tutorials.webp">
+<ProductPage
+  {...tutorialsPage}
+  image="/og/tutorials.webp"
+  lead="Each tutorial builds one thing, from the data model to your storefront, with all of its code. Pick what your store needs, and follow it step by step."
+  nextStep={firstCollectionStep}
+>
+  <TutorialIllustration slot="illustration" />
   <LinkCardGrid heading="What do you want to build?" cards={cards} surface />
+  <FirstCollectionIllustration slot="next-step-illustration" />
 </ProductPage>
