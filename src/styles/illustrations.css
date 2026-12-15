@@ -99,6 +99,29 @@
   font-family: var(--font-mono);
 }
 
+/* The lines and shapes inside an icon. */
+.illustration .ink-line {
+  fill: none;
+  stroke: var(--color-brand-ink);
+  stroke-width: 2;
+}
+
+.illustration .blue-line {
+  fill: none;
+  stroke: var(--color-brand);
+  stroke-width: 3;
+}
+
+.illustration .white-line {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.5;
+}
+
+.illustration .blue-fill {
+  fill: var(--color-brand);
+}
+
 /* Last, as it turns the text of any part white when the part is blue. */
 .illustration .on-brand {
   fill: #ffffff;

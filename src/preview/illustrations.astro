@@ -19,12 +19,16 @@ import StorefrontIllustration from "@/components/illustrations/storefront-illust
 import FeaturesIllustration from "@/components/illustrations/features-illustration.astro"
 import WorkflowIllustration from "@/components/illustrations/workflow-illustration.astro"
 import FirstCollectionIllustration from "@/components/illustrations/first-collection-illustration.astro"
+import Icon from "@/components/icon.astro"
 import MarketingLayout from "@/layouts/MarketingLayout.astro"
+import { icons, type IconName } from "@/lib/icons/constants/icons"
 
 /**
  * The illustrations by kind, with the widths they show at here, in CSS pixels. A small kind shows at two.
  * A large one shows once, at the smallest width it is readable at, as it takes much of the page.
  */
+const iconNames = Object.keys(icons) as IconName[]
+
 const kinds = [
   {
     name: "Card",
@@ -85,5 +89,19 @@ const kinds = [
         ))}
       </section>
     ))}
+    <section>
+      <h2 class="text-2xl font-semibold tracking-tight">Icon</h2>
+      <ul class="mt-8 flex flex-wrap gap-8">
+        {iconNames.map((name) => (
+          <li class="flex flex-col items-center gap-2">
+            <div class="flex items-end gap-3">
+              <Icon name={name} class="size-12" />
+              <Icon name={name} />
+            </div>
+            <code class="text-xs">{name}</code>
+          </li>
+        ))}
+      </ul>
+    </section>
   </div>
 </MarketingLayout>

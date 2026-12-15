@@ -1,4 +1,6 @@
 ---
+import Icon from "@/components/icon.astro"
+import type { IconName } from "@/lib/icons/constants/icons"
 import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
 
 /** One card of the grid: a title, one or two sentences, and the page it opens. */
@@ -6,6 +8,8 @@ interface LinkCard {
   title: string
   text: string
   url: string
+  /** An icon over the title. */
+  icon?: IconName
 }
 
 /**
@@ -72,6 +76,7 @@ const hasIllustration = Astro.slots.has("illustration")
               surface ? "bg-fd-background" : "bg-fd-card",
             ]}
           >
+            {card.icon && <Icon name={card.icon} class="mb-4 size-12" />}
             <h3 class="font-semibold">
               {formatWithNonBreakingSpaces(card.title)}
             </h3>

@@ -1,0 +1,48 @@
+---
+import "@/styles/illustrations.css"
+import { icons, type IconName } from "@/lib/icons/constants/icons"
+import type { IconShape } from "@/lib/icons/types/icon-shape"
+import { formatHardSide } from "@/lib/illustrations/format-hard-side"
+
+/**
+ * The props of an icon. It stands beside the name of what it shows, so screen readers skip it. Astro types
+ * a component's props by this name.
+ */
+interface Props {
+  name: IconName
+  /** The icon's size, as a class such as `size-10`. */
+  class?: string
+}
+
+const { name, class: className = "size-10" } = Astro.props
+const shapes: IconShape[] = icons[name]
+---
+
+<svg
+  viewBox="0 0 40 40"
+  aria-hidden="true"
+  class:list={["illustration shrink-0", className]}
+>
+  {shapes.map((shape) =>
+    "path" in shape ? (
+      <path d={shape.path} class={shape.style} />
+    ) : (
+      <g transform={`translate(${shape.x} ${shape.y})`}>
+        {shape.depth && (
+          <path
+            d={formatHardSide(shape.width, shape.height, shape.depth)}
+            class="side"
+          />
+        )}
+        <rect
+          width={shape.width}
+          height={shape.height}
+          class:list={[
+            "box",
+            { moving: shape.fill === "blue", tint: shape.fill === "tint" },
+          ]}
+        />
+      </g>
+    )
+  )}
+</svg>
