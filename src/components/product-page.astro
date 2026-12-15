@@ -42,7 +42,7 @@ const page =
   "area" in Astro.props
     ? {
         ...getFeatureArea(Astro.props.area),
-        image: `/og/features/${Astro.props.area}.webp`,
+        image: `/og/features/${Astro.props.area}.png`,
       }
     : Astro.props
 const area = "area" in Astro.props ? Astro.props.area : undefined

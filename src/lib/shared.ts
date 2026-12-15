@@ -6,6 +6,11 @@ export const brandBlue = "#1D4ED8"
 /** The dark of the illustrations and of the docs' share images, `--color-brand-ink` in the styles. */
 export const brandInk = "#000319"
 /**
+ * The size of every share image, in pixels, which the pages' tags name too. It is twice the 1200 by 630 that the
+ * networks ask for, so the image stays sharp on a screen with a pixel ratio of 2.
+ */
+export const shareImageSize = { width: 2400, height: 1260 }
+/**
  * The home page's description, the opening sentence of the plugin's README without the Medusa version,
  * which the brand keeps to the texts that state compatibility.
  */
@@ -83,7 +88,7 @@ const getImageUrl = createGetUrl(docsImageRoute)
  * @returns The route's segments and its URL.
  */
 export function buildPageImageUrl(page: { slugs: string[]; locale?: string }) {
-  const segments = [...page.slugs, "image.webp"]
+  const segments = [...page.slugs, "image.png"]
 
   return { segments, url: getImageUrl(segments, page.locale) }
 }

@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs"
 import path from "node:path"
 import { ImageResponse } from "takumi-js/response"
-import { brandBlue, brandInk } from "@/lib/shared"
+import { brandBlue, brandInk, shareImageSize } from "@/lib/shared"
 
-const OG_WIDTH = 1200
-const OG_HEIGHT = 630
+/** The image is laid out at half its size, 1200 by 630, so the sizes below are in pixels of that layout. */
+const PIXEL_RATIO = 2
 
 const ILLUSTRATIONS_DIR = "src/assets/og/illustrations"
 const ILLUSTRATION_WIDTH = 480
@@ -87,7 +87,8 @@ export function OgImage({
         flexDirection: "column",
         width: "100%",
         height: "100%",
-        padding: "72px",
+        // X covers the bottom left corner with the page's title, so the text ends above it.
+        padding: "72px 72px 120px",
         overflow: "hidden",
         fontFamily: "Inter",
         backgroundColor: isDocs ? brandInk : brandBlue,
@@ -184,16 +185,16 @@ export function OgImage({
 }
 
 /**
- * Renders a link preview as a WebP image of the size Open Graph expects.
+ * Renders a link preview as a PNG, as some networks do not show a WebP.
  *
  * @param props - What the image says.
  * @returns The image response.
  */
 export function buildOgImageResponse(props: OgImageProps): ImageResponse {
   return new ImageResponse(<OgImage {...props} />, {
-    width: OG_WIDTH,
-    height: OG_HEIGHT,
-    format: "webp",
+    ...shareImageSize,
+    devicePixelRatio: PIXEL_RATIO,
+    format: "png",
     fonts,
   })
 }
