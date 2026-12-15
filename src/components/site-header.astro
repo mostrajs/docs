@@ -45,112 +45,69 @@ function isExternal(url: string): boolean {
 
     <nav aria-label="Main" class="hidden lg:block">
       <ul class="flex items-center gap-1">
-        {siteMenus.map((menu, menuIndex) =>
-          menu.columns ? (
-            <li class="group relative flex h-14 items-center" data-dropdown>
-              <div class="flex items-center">
-                {menu.url ? (
-                  <>
-                    <a
-                      href={menu.url}
-                      class="rounded-md py-2 ps-3 pe-1 text-sm text-fd-muted-foreground transition-colors hover:text-fd-foreground"
-                    >
-                      {menu.label}
-                    </a>
-                    <button
-                      type="button"
-                      data-dropdown-toggle
-                      aria-expanded="false"
-                      aria-controls={`site-menu-${menuIndex}`}
-                      aria-label={`${menu.label} menu`}
-                      class="rounded-md py-2 pe-2 text-fd-muted-foreground transition-colors hover:text-fd-foreground"
-                    >
-                      <svg
-                        class="size-3.5 transition-transform group-hover:rotate-180 group-data-open:rotate-180"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="m6 9 6 6 6-6" />
-                      </svg>
-                    </button>
-                  </>
-                ) : (
-                  <button
-                    type="button"
-                    data-dropdown-toggle
-                    aria-expanded="false"
-                    aria-controls={`site-menu-${menuIndex}`}
-                    class="flex items-center gap-1 rounded-md px-3 py-2 text-sm text-fd-muted-foreground transition-colors hover:text-fd-foreground"
-                  >
-                    {menu.label}
-                    <svg
-                      class="size-3.5 transition-transform group-hover:rotate-180 group-data-open:rotate-180"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="m6 9 6 6 6-6" />
-                    </svg>
-                  </button>
-                )}
-              </div>
-
-              <!-- The item is as tall as the bar, so the panel hangs from the header's line, which is its top
-                   border, 1px below the item. The offset to the left sets its text under the item's. -->
-              <div
-                id={`site-menu-${menuIndex}`}
-                class="invisible absolute top-full -left-2.25 pt-px opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-data-open:visible group-data-open:opacity-100"
-              >
-                <div class="flex min-w-112 gap-10 rounded-b-xl border border-t-0 border-fd-border bg-fd-popover p-5 text-fd-popover-foreground shadow-lg">
-                  {menu.columns.map((column) => (
-                    <div class="flex-1">
-                      <p class="text-xs font-medium tracking-[0.18em] whitespace-nowrap text-fd-muted-foreground uppercase">
-                        {column.heading}
-                      </p>
-                      <ul class="mt-3 flex flex-col gap-2.5">
-                        {column.links.map((link) => (
-                          <li>
-                            {"url" in link ? (
-                              <a
-                                href={link.url}
-                                {...(isExternal(link.url)
-                                  ? EXTERNAL_LINK_ATTRIBUTES
-                                  : {})}
-                                class="text-sm font-medium whitespace-nowrap transition-colors hover:text-fd-primary"
-                              >
-                                {link.text}
-                              </a>
-                            ) : (
-                              <ComingSoonLabel text={link.text} />
-                            )}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </li>
-          ) : (
-            <li>
-              <a
-                href={menu.url}
-                class="rounded-md px-3 py-2 text-sm text-fd-muted-foreground transition-colors hover:text-fd-foreground"
+        {siteMenus.map((menu, menuIndex) => (
+          <li class="group relative flex h-14 items-center" data-dropdown>
+            <div class="flex items-center">
+              <button
+                type="button"
+                data-dropdown-toggle
+                aria-expanded="false"
+                aria-controls={`site-menu-${menuIndex}`}
+                class="flex items-center gap-1 rounded-md px-3 py-2 text-sm text-fd-muted-foreground transition-colors hover:text-fd-foreground"
               >
                 {menu.label}
-              </a>
-            </li>
-          )
-        )}
+                <svg
+                  class="size-3.5 transition-transform group-hover:rotate-180 group-data-open:rotate-180"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- The item is as tall as the bar, so the panel hangs from the header's line, which is its top
+                   border, 1px below the item. The offset to the left sets its text under the item's. -->
+            <div
+              id={`site-menu-${menuIndex}`}
+              class="invisible absolute top-full -left-2.25 pt-px opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-data-open:visible group-data-open:opacity-100"
+            >
+              <div class="flex min-w-112 gap-10 rounded-b-xl border border-t-0 border-fd-border bg-fd-popover p-5 text-fd-popover-foreground shadow-lg">
+                {menu.columns.map((column) => (
+                  <div class="flex-1">
+                    <p class="text-xs font-medium tracking-[0.18em] whitespace-nowrap text-fd-muted-foreground uppercase">
+                      {column.heading}
+                    </p>
+                    <ul class="mt-3 flex flex-col gap-2.5">
+                      {column.links.map((link) => (
+                        <li>
+                          {"url" in link ? (
+                            <a
+                              href={link.url}
+                              {...(isExternal(link.url)
+                                ? EXTERNAL_LINK_ATTRIBUTES
+                                : {})}
+                              class="text-sm font-medium whitespace-nowrap transition-colors hover:text-fd-primary"
+                            >
+                              {link.text}
+                            </a>
+                          ) : (
+                            <ComingSoonLabel text={link.text} />
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </li>
+        ))}
       </ul>
     </nav>
 
@@ -245,14 +202,8 @@ function isExternal(url: string): boolean {
     >
       {siteMenus.map((menu) => (
         <div>
-          {menu.url ? (
-            <a href={menu.url} class="text-base font-medium">
-              {menu.label}
-            </a>
-          ) : (
-            <p class="text-base font-medium">{menu.label}</p>
-          )}
-          {menu.columns?.map((column) => (
+          <p class="text-base font-medium">{menu.label}</p>
+          {menu.columns.map((column) => (
             <div class="mt-3">
               <p class="text-xs font-medium tracking-[0.18em] text-fd-muted-foreground uppercase">
                 {column.heading}

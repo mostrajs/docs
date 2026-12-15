@@ -1,5 +1,5 @@
-import { developersPage } from "@/lib/developers/constants/developers-page"
 import { communityLinks } from "@/lib/navigation/constants/community-links"
+import { developerLinks } from "@/lib/navigation/constants/developer-links"
 import { docsLinks } from "@/lib/navigation/constants/docs-links"
 import { featureLinks } from "@/lib/navigation/constants/feature-links"
 import {
@@ -9,7 +9,10 @@ import {
 import type { SiteMenu } from "@/lib/navigation/types/site-menu"
 import { useCases } from "@/lib/use-cases/constants/use-cases"
 
-/** The items of the product pages' navigation, from left to right, which the header and its mobile panel show. */
+/**
+ * The items of the product pages' navigation, from left to right, which the header and its mobile panel
+ * show. Product is what an editor or a client sees in the Admin, and Developers is what is built in code.
+ */
 export const siteMenus: SiteMenu[] = [
   {
     label: "Product",
@@ -29,8 +32,8 @@ export const siteMenus: SiteMenu[] = [
   },
   {
     label: "Developers",
-    url: developersPage.route,
     columns: [
+      { heading: "Build", links: developerLinks },
       { heading: "Docs", links: docsLinks },
       { heading: "Community", links: communityLinks },
     ],
