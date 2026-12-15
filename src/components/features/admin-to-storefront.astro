@@ -4,8 +4,9 @@ import CodePanel from "@/components/code-panel.astro"
 import { cmsDocsRoute } from "@/lib/shared"
 
 /**
- * How the demo store's storefront reads its homepage, from `getSiteSettings` and `getCmsPage` in
- * `apps/storefront/src/lib/data/cms.ts` of medusa-backend-demo, trimmed to the two requests.
+ * The three ways a storefront reads content: a list, a document by its id, and a document by its slug. They
+ * are the requests of `getSiteSettings`, `getCmsPage` and `getCmsPageBySlug` in
+ * `apps/storefront/src/lib/data/cms.ts` of medusa-backend-demo.
  */
 const storefrontCode = `// The site settings are a singleton: one document, read through the list route
 const { documents } = await sdk.client.fetch<{ documents: CmsSiteSettings[] }>(
@@ -14,8 +15,13 @@ const { documents } = await sdk.client.fetch<{ documents: CmsSiteSettings[] }>(
 )
 
 // The homepage is the page that the settings' relationship field points at
-const { document: page } = await sdk.client.fetch<{ document: CmsPage }>(
+const { document: homepage } = await sdk.client.fetch<{ document: CmsPage }>(
   \`/store/cms/page/\${documents[0].homepage_id}\`
+)
+
+// Any other page is read by the slug in its address
+const { document: page } = await sdk.client.fetch<{ document: CmsPage }>(
+  \`/store/cms/page/slug/\${encodeURIComponent(slug)}\`
 )`
 
 /**
@@ -58,7 +64,7 @@ const storeAnswer = `{
       <p
         class="mt-3 text-balance text-fd-muted-foreground"
         set:html={formatWithNonBreakingSpaces(
-          "Every collection gets read-only routes under <code>/store/cms</code>. They serve published documents only, so a draft never reaches your store. A page comes with its blocks, in the order the editor set."
+          "Every collection gets read-only routes under <code>/store/cms</code>. They serve published documents only, so a draft never reaches your store. Read a list, or one document by its id or its slug. A page comes with its blocks, in the order the editor set."
         )}
       />
       <a
