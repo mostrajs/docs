@@ -15,6 +15,28 @@ const ICONS: Record<string, IconName> = {
   settings: "settings",
 }
 
+/**
+ * Writes the text of a tutorial's card: its description, and the tutorial to follow first, if there is one.
+ *
+ * @param data - The tutorial's frontmatter.
+ * @returns The card's text.
+ */
+function formatCardText(data: {
+  description: string
+  buildsOn?: string
+}): string {
+  if (!data.buildsOn) {
+    return data.description
+  }
+  const firstTutorial = tutorialsSource.getPage([data.buildsOn])
+  if (!firstTutorial) {
+    throw new Error(
+      `No tutorial "${data.buildsOn}" for another one to build on`
+    )
+  }
+  return `${data.description} It builds on the ${firstTutorial.data.title} tutorial.`
+}
+
 // The cards follow the sidebar's order, which `content/tutorials/meta.json` sets.
 const cards = tutorialsSource.getPageTree().children.flatMap((node) => {
   const page =
@@ -24,7 +46,7 @@ const cards = tutorialsSource.getPageTree().children.flatMap((node) => {
     ? [
         {
           title: page.data.title,
-          text: page.data.description,
+          text: formatCardText(page.data),
           url: page.url,
           icon: ICONS[page.slugs.join("/")],
         },

@@ -2,6 +2,7 @@
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro"
 import Layout from "@/layouts/Layout.astro"
 import { Docs } from "@/components/docs"
+import TutorialResult from "@/components/tutorials/tutorial-result.astro"
 import { cmsPackage, siteRepository } from "@/lib/shared"
 import { tutorialsSource } from "@/lib/source"
 import { tutorialsPage } from "@/lib/tutorials/constants/tutorials-page"
@@ -50,6 +51,6 @@ const versionLine = `Written for ${cmsPackage.name} ${writtenFor.cms} and Medusa
     githubUrl={`${siteRepository.url}/blob/${siteRepository.editBranch}/content/tutorials/${page.path}`}
   >
     <p class="text-sm text-fd-muted-foreground">{versionLine}</p>
-    <Content />
+    <Content components={{ TutorialResult }} />
   </Docs>
 </Layout>

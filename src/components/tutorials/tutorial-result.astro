@@ -1,0 +1,32 @@
+---
+import BuildPageIllustration from "@/components/illustrations/build-page-illustration.astro"
+import DefaultSeoIllustration from "@/components/illustrations/default-seo-illustration.astro"
+import FirstPublishIllustration from "@/components/illustrations/first-publish-illustration.astro"
+
+/** The props of the graphic of a tutorial's result. Astro types a component's props by this name. */
+interface Props {
+  /** The tutorial's slug. */
+  slug: string
+}
+
+/** The illustration of what each tutorial builds, by the tutorial's slug. */
+const ILLUSTRATIONS: Record<string, typeof BuildPageIllustration> = {
+  pages: BuildPageIllustration,
+  "product-pages": FirstPublishIllustration,
+  settings: DefaultSeoIllustration,
+}
+
+const { slug } = Astro.props
+const ResultIllustration = ILLUSTRATIONS[slug]
+if (!ResultIllustration) {
+  throw new Error(`No illustration of the result of the tutorial "${slug}"`)
+}
+---
+
+<!-- White in the dark theme too, as the illustration's outlines are dark. A phone does not show it, as its
+     labels would be too small to read there. -->
+<div class="not-prose my-6 hidden rounded-xl border border-fd-border bg-brand-surface p-8 sm:block">
+  <div class="mx-auto max-w-[440px]">
+    <ResultIllustration />
+  </div>
+</div>
