@@ -22,12 +22,12 @@ type Props = (
   /** The text under the title, for a page that says more there than its summary. */
   lead?: string
   /**
-   * A 16:9 screenshot of the page's subject, under the header and partly over it. The page's first
-   * section then needs the white surface, which the screenshot stands on.
+   * A 16:9 screenshot of the page's subject, under the header and partly over it. It stands on a
+   * gray section of its own, so the page's first section is then white.
    */
   headerImage?: { src: ImageMetadata; alt: string }
   /**
-   * Whether the page's last section of its own has the white surface. The sections this component adds
+   * Whether the page's last section of its own has the gray background. The sections this component adds
    * after it, the area's features and the next step, then alternate with it.
    */
   endsOnSurface?: boolean
@@ -103,7 +103,7 @@ const hasNextStepIllustration = Astro.slots.has("next-step-illustration")
       <section
         class:list={[
           "border-t border-fd-border",
-          isAreaOnSurface && "bg-brand-surface",
+          isAreaOnSurface && "bg-brand-section",
         ]}
       >
         <div class="mx-auto w-full max-w-7xl px-6 py-14 md:py-20">

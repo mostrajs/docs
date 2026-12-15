@@ -34,7 +34,7 @@ const { heading, text, cards, surface = false, link } = Astro.props
 const hasIllustration = Astro.slots.has("illustration")
 ---
 
-<section class={surface ? "bg-brand-surface" : "border-t border-fd-border"}>
+<section class={surface ? "bg-brand-section" : "border-t border-fd-border"}>
   <div class="mx-auto w-full max-w-7xl px-6 py-14 md:py-20">
     <div
       class:list={[
@@ -71,10 +71,7 @@ const hasIllustration = Astro.slots.has("illustration")
         <li>
           <a
             href={card.url}
-            class:list={[
-              "block h-full rounded-xl border border-fd-border p-5 transition-colors hover:border-fd-primary",
-              surface ? "bg-fd-background" : "bg-fd-card",
-            ]}
+            class="block h-full rounded-xl border border-fd-border bg-fd-card p-5 transition-colors hover:border-fd-primary"
           >
             {card.icon && <Icon name={card.icon} class="mb-4 size-12" />}
             <h3 class="font-semibold">

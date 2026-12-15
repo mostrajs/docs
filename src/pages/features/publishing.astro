@@ -43,7 +43,6 @@ const rows: ComponentProps<typeof FeatureRow>[] = [
 
 <ProductPage
   area="publishing"
-  endsOnSurface
   lead="Editors save drafts while they work, and your storefront keeps the published version until they publish the changes. They can restore an earlier version, and they see errors as they type."
   nextStep={{
     heading: "Publish your first product page",
@@ -60,7 +59,7 @@ const rows: ComponentProps<typeof FeatureRow>[] = [
 >
   <PublishingIllustration slot="illustration" />
   <FirstPublishIllustration slot="next-step-illustration" />
-  <section class="bg-brand-surface">
+  <section>
     <div class="mx-auto grid w-full max-w-7xl gap-20 px-6 py-14 md:py-20">
       {rows.map((row, index) => (
         <FeatureRow {...row} reversed={index % 2 === 1} />

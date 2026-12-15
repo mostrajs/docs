@@ -36,7 +36,7 @@ const wideColumns = cards.length % 3 === 0 ? "lg:grid-cols-3" : ""
 ---
 
 <section
-  class:list={["border-t border-fd-border", surface && "bg-brand-surface"]}
+  class:list={["border-t border-fd-border", surface && "bg-brand-section"]}
 >
   <div class="mx-auto w-full max-w-7xl px-6 py-14 md:py-20">
     <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-balance">
@@ -48,10 +48,7 @@ const wideColumns = cards.length % 3 === 0 ? "lg:grid-cols-3" : ""
         <li>
           <a
             href={card.url}
-            class:list={[
-              "flex h-full flex-col overflow-hidden rounded-xl border border-fd-border transition-colors hover:border-fd-primary",
-              surface ? "bg-fd-background" : "bg-fd-card",
-            ]}
+            class="flex h-full flex-col overflow-hidden rounded-xl border border-fd-border bg-fd-card transition-colors hover:border-fd-primary"
           >
             <Picture
               src={card.image}

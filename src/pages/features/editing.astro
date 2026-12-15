@@ -84,6 +84,7 @@ const rows: ComponentProps<typeof FeatureRow>[] = [
 
 <ProductPage
   area="editing"
+  endsOnSurface
   lead="Editors build pages from your blocks, put them in order, and add blocks inside other blocks. They write rich text, add images, and link to other content."
   nextStep={{
     heading: "Build a page from your own blocks",
@@ -97,7 +98,7 @@ const rows: ComponentProps<typeof FeatureRow>[] = [
 >
   <EditingIllustration slot="illustration" />
   <BuildPageIllustration slot="next-step-illustration" />
-  <section class="bg-brand-surface">
+  <section>
     <div class="mx-auto grid w-full max-w-7xl gap-20 px-6 py-14 md:py-20">
       {rows.map((row, index) => (
         <FeatureRow {...row} reversed={index % 2 === 1} />

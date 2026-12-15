@@ -1,8 +1,8 @@
 ---
 /**
- * The hero of the product pages: the text on the left and a graphic beside it, on the page's gray
- * background. What the slot `media` has, a 16:9 screenshot or clip of the Admin, joins the hero and the
- * white section under it.
+ * The hero of the product pages: the text on the left and a graphic beside it, on the page's white
+ * background. What the slot `media` has, a 16:9 screenshot or clip of the Admin, stands partly on
+ * the hero and partly on a gray section of its own.
  */
 interface Props {
   /**
@@ -12,15 +12,9 @@ interface Props {
   hasIllustration: boolean
   /** Whether the slot `media` has a screenshot or a clip. */
   hasMedia: boolean
-  /**
-   * Leaves space under the media and ends the white section there with a line, for a page whose next
-   * section has another background. Without it, the next section is white too and has the space above its
-   * content.
-   */
-  endsWithMedia?: boolean
 }
 
-const { hasIllustration, hasMedia, endsWithMedia = false } = Astro.props
+const { hasIllustration, hasMedia } = Astro.props
 ---
 
 <section class="border-b border-fd-border">
@@ -52,12 +46,7 @@ const { hasIllustration, hasMedia, endsWithMedia = false } = Astro.props
   move up too.
 -->
 {hasMedia && (
-  <section
-    class:list={[
-      "flow-root bg-brand-surface",
-      endsWithMedia && "border-b border-fd-border pb-14 md:pb-20",
-    ]}
-  >
+  <section class="flow-root border-b border-fd-border bg-brand-section pb-14 md:pb-20">
     <div class="mx-auto w-full max-w-7xl px-6">
       <div class="relative mt-[-11.25%]">
         <slot name="media" />
