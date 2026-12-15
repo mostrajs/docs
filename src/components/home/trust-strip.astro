@@ -1,32 +1,34 @@
 ---
 import MedusaWordmark from "@/assets/medusa/wordmark.svg"
 import { medusaUrl } from "@/lib/shared"
-
-/** The facts after the compatibility, from the docs' "Compatibility" and the package's license. */
-const facts = ["Runs in your Medusa Admin", "Open source under MIT"]
 ---
 
-<section class="border-y border-fd-border">
-  <ul class="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-center gap-x-10 gap-y-3 px-6 py-6 text-sm text-fd-muted-foreground">
-    <!--
+<!--
+  Under the hero's buttons, as wide as the hero's text: the compatibility on the left, the rest on the right.
+  The line keeps it apart from the text. Where the column is narrow, on a phone and beside the graphic at
+  1024 px, it leaves out where Mostra runs, which the hero's text says too, so the strip stays one line.
+-->
+<ul class="mt-6 flex max-w-2xl items-center gap-x-3 border-t border-fd-border pt-3 text-xs text-fd-muted-foreground sm:mt-8 sm:pt-5 sm:text-sm">
+  <!--
       The compatibility carries Medusa's wordmark, in the text color as Medusa draws it. It sits here,
       beside the version, so it reads as "works with" rather than as Medusa's own page.
     -->
-    <li class="inline-flex items-center gap-1.5">
-      For
-      <a
-        href={medusaUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-fd-foreground transition-opacity hover:opacity-70"
-      >
-        <MedusaWordmark class="h-5 w-auto" aria-hidden="true" />
-        <span class="sr-only">Medusa</span>
-      </a>
-      from 2.22.7
-    </li>
-    {facts.map((fact) => (
-      <li>{fact}</li>
-    ))}
-  </ul>
-</section>
+  <li class="me-auto inline-flex items-center gap-1.5">
+    For
+    <a
+      href={medusaUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-fd-foreground transition-opacity hover:opacity-70"
+    >
+      <MedusaWordmark class="h-4 w-auto sm:h-5" aria-hidden="true" />
+      <span class="sr-only">Medusa</span>
+    </a>
+    from 2.22.7
+  </li>
+  <!-- The line between the two facts is on this one, so it goes away together with it. -->
+  <li class="hidden border-e border-fd-border pe-3 leading-4 sm:block lg:hidden xl:block">
+    Right in your Medusa Admin
+  </li>
+  <li>Open source</li>
+</ul>
