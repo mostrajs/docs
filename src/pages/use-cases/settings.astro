@@ -6,6 +6,7 @@ import settingsSeo from "@/assets/use-cases/settings-seo.png"
 import settingsShippingReturns from "@/assets/use-cases/settings-shipping-returns.png"
 import type FeatureRow from "@/components/features/feature-row.astro"
 import ScreenshotCardGrid from "@/components/features/screenshot-card-grid.astro"
+import DefaultSeoIllustration from "@/components/illustrations/default-seo-illustration.astro"
 import SettingsIllustration from "@/components/illustrations/settings-illustration.astro"
 import ProductPage from "@/components/product-page.astro"
 import ExampleCards, {
@@ -20,9 +21,10 @@ import { listUseCaseCards } from "@/lib/use-cases/list-use-case-cards"
 
 const useCase = getUseCase("settings")
 
-/** The demo store's two singletons, with what they hold. */
+/** The demo store's two singletons, with what they have. The shipping and returns texts are shortened. */
 const settingsExamples: ExampleCard[] = [
   {
+    icon: "settings",
     title: "Site settings",
     text: "The homepage, and the SEO the store falls back to",
     items: [
@@ -39,18 +41,19 @@ const settingsExamples: ExampleCard[] = [
     ],
   },
   {
+    icon: "product",
     title: "Product page settings",
     text: "What every product page shows",
     items: [
       {
         label: "Shipping",
         value:
-          "Shipping costs 10 EUR per order. We ship within one working day, and delivery takes 2 to 3 working days.",
+          "Shipping costs 10 EUR per order. We ship within one working day.",
       },
       {
         label: "Returns",
         value:
-          "You can return an order within 30 days: coffee and tea while the bag or tin is sealed, brewing gear unused and in its box. You pay for the return shipping.",
+          "You can return an order within 30 days. You pay for the return shipping.",
       },
     ],
   },
@@ -114,7 +117,9 @@ const rows: ComponentProps<typeof FeatureRow>[] = [
     heading="Set once, used across the store"
     text="Some content belongs to the whole store, not to one page. These are the settings of an example coffee store."
     cards={settingsExamples}
-  />
+  >
+    <DefaultSeoIllustration slot="illustration" />
+  </ExampleCards>
   <UseCaseRows rows={rows} />
   <TutorialLink useCase={useCase} />
   <ScreenshotCardGrid

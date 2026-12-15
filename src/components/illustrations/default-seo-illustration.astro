@@ -1,0 +1,99 @@
+---
+import IllustrationWindow from "@/components/illustrations/illustration-window.astro"
+import Illustration from "@/components/illustrations/illustration.astro"
+
+/**
+ * What the default SEO is for: a page with no SEO title of its own shows the one from the site settings.
+ * The titles are the demo store's.
+ */
+const label =
+  "The site settings have a default SEO title. A page with no SEO title of its own shows the default one, and a page that has one keeps it."
+
+const DEFAULT_TITLE = "Amazing Coffee: coffee and tea, roasted to order"
+
+const BAR_HEIGHT = 28
+const ROW_HEIGHT = 44
+const SIDE_DEPTH = 10
+const WINDOW_WIDTH = 360
+
+/** The two windows, with the default title in blue wherever it shows. */
+const windows = [
+  {
+    title: "Site settings",
+    x: 2,
+    y: 2,
+    rows: [{ name: "Default SEO title", value: DEFAULT_TITLE }],
+  },
+  {
+    title: "Your pages",
+    x: 66,
+    y: 108,
+    rows: [
+      { name: "A page without its own title", value: DEFAULT_TITLE },
+      {
+        name: "A page with its own title",
+        value: "Peru Evening Natural | Amazing Coffee",
+      },
+    ],
+  },
+].map((item) => ({
+  ...item,
+  height: BAR_HEIGHT + item.rows.length * ROW_HEIGHT,
+}))
+const [settings, pages] = windows
+
+/** The middle of the part where the windows overlap. */
+const connectorX = (pages.x + settings.x + WINDOW_WIDTH) / 2
+---
+
+<Illustration viewBox="0 0 440 236" label={label}>
+  {windows.map((item) => (
+    <IllustrationWindow
+      x={item.x}
+      y={item.y}
+      width={WINDOW_WIDTH}
+      height={item.height}
+      title={item.title}
+      titleSize={15}
+      barHeight={BAR_HEIGHT}
+      sideDepth={SIDE_DEPTH}
+    >
+      {item.rows.map((row, index) => {
+        const isDefault = row.value === DEFAULT_TITLE
+        return (
+          <g transform={`translate(0 ${BAR_HEIGHT + index * ROW_HEIGHT})`}>
+            <rect
+              width={WINDOW_WIDTH}
+              height={ROW_HEIGHT}
+              class:list={["box", { moving: isDefault }]}
+            />
+            <text
+              x="12"
+              y="14"
+              dy=".35em"
+              class:list={["name", { "on-brand": isDefault }]}
+              font-size="13"
+            >
+              {row.name}
+            </text>
+            <text
+              x="12"
+              y="31"
+              dy=".35em"
+              class:list={["value", { "on-brand": isDefault }]}
+              font-size="13"
+            >
+              {row.value}
+            </text>
+          </g>
+        )
+      })}
+    </IllustrationWindow>
+  ))}
+
+  <path
+    d={`M${connectorX} ${settings.y + settings.height + SIDE_DEPTH}V${pages.y - 8}`}
+    class="connector"
+  ></path>
+  <path d={`M${connectorX} ${pages.y - 1}l-6 -9h12z`} class="arrowhead"></path>
+</Illustration>

@@ -1,8 +1,11 @@
 ---
+import Icon from "@/components/icon.astro"
+import type { IconName } from "@/lib/icons/constants/icons"
 import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
 
 /** One card: a document or a part of it, and what the demo store keeps there. */
 export type ExampleCard = {
+  icon: IconName
   title: string
   text: string
   items: { label: string; value: string }[]
@@ -10,7 +13,10 @@ export type ExampleCard = {
   ordered?: boolean
 }
 
-/** The props of a section of real content. Astro types a component's props by this name. */
+/**
+ * The props of a section of real content. The slot `illustration` takes a graphic to show beside the
+ * heading and its text. Astro types a component's props by this name.
+ */
 interface Props {
   heading: string
   text: string
@@ -18,29 +24,50 @@ interface Props {
 }
 
 const { heading, text, cards } = Astro.props
+const hasIllustration = Astro.slots.has("illustration")
 ---
 
 <section class="mx-auto w-full max-w-7xl px-6 py-14 md:py-20">
-  <h2 class="text-2xl font-semibold tracking-tight text-balance md:text-3xl">
-    {formatWithNonBreakingSpaces(heading)}
-  </h2>
-  <p class="mt-4 max-w-2xl text-balance text-fd-muted-foreground">
-    {formatWithNonBreakingSpaces(text)}
-  </p>
+  <div
+    class:list={[
+      hasIllustration &&
+        "grid items-center gap-x-14 lg:grid-cols-[minmax(0,1fr)_440px]",
+    ]}
+  >
+    <div>
+      <h2 class="text-2xl font-semibold tracking-tight text-balance md:text-3xl">
+        {formatWithNonBreakingSpaces(heading)}
+      </h2>
+      <p class="mt-4 max-w-2xl text-balance text-fd-muted-foreground">
+        {formatWithNonBreakingSpaces(text)}
+      </p>
+    </div>
+    <!-- Only beside the text, as in the heroes. -->
+    {hasIllustration && (
+      <div class="hidden lg:block">
+        <slot name="illustration" />
+      </div>
+    )}
+  </div>
   <ul class="mt-10 grid items-start gap-6 md:grid-cols-2">
     {cards.map((card) => {
       const List = card.ordered ? "ol" : "ul"
       return (
         <li class="rounded-xl border border-fd-border bg-fd-card p-6">
-          <h3 class="text-lg font-semibold">{card.title}</h3>
-          <p class="mt-1 text-sm text-pretty text-fd-muted-foreground">
-            {formatWithNonBreakingSpaces(card.text)}
-          </p>
-          <List class="mt-5 grid gap-2">
+          <div class="flex items-center gap-4">
+            <Icon name={card.icon} class="size-12" />
+            <div>
+              <h3 class="text-lg font-semibold">{card.title}</h3>
+              <p class="text-sm text-pretty text-fd-muted-foreground">
+                {formatWithNonBreakingSpaces(card.text)}
+              </p>
+            </div>
+          </div>
+          <List class="mt-5 divide-y divide-fd-border border-t border-fd-border text-sm">
             {card.items.map((item) => (
-              <li class="rounded-lg border border-fd-border bg-fd-background px-4 py-3 text-sm">
+              <li class="grid gap-x-4 gap-y-0.5 py-3 last:pb-0 sm:grid-cols-[8.5rem_minmax(0,1fr)]">
                 <p class="font-medium">{item.label}</p>
-                <p class="text-fd-muted-foreground">{item.value}</p>
+                <p class="text-pretty text-fd-muted-foreground">{item.value}</p>
               </li>
             ))}
           </List>

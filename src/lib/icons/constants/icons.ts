@@ -180,6 +180,19 @@ export const icons = {
     { path: "M8 9h6v6h-6zM8 23h6v6h-6z", style: "blue-fill" },
     { path: "M19 12h9M19 26h9", style: "ink-line" },
   ],
+  /** Settings, as sliders. */
+  settings: [
+    { x: 3, y: 3, width: 30, height: 30, depth: 4 },
+    { path: "M8 12.5h20M8 23.5h20", style: "ink-line" },
+    { x: 19, y: 8, width: 5, height: 9, fill: "blue" },
+    { x: 11, y: 19, width: 5, height: 9, fill: "blue" },
+  ],
+  /** A product, as a parcel with its tape. */
+  product: [
+    { x: 3, y: 3, width: 30, height: 30, depth: 4 },
+    { x: 13, y: 3, width: 10, height: 13, fill: "blue" },
+    { path: "M8 27.5h9", style: "ink-line" },
+  ],
 } satisfies Record<string, IconShape[]>
 
 /** The name of an icon. */
