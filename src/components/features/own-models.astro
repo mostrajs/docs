@@ -1,11 +1,12 @@
 ---
+import OwnModelsIllustration from "@/components/illustrations/own-models-illustration.astro"
 import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
 import { cmsDocsRoute } from "@/lib/shared"
 ---
 
 <!-- It opens the Developers page, on the white surface under the gray header, as on the features' pages. -->
 <section class="bg-brand-surface">
-  <div class="mx-auto w-full max-w-7xl px-6 py-14 md:py-20">
+  <div class="mx-auto grid w-full max-w-7xl items-center gap-x-14 px-6 py-14 md:py-20 lg:grid-cols-[440px_minmax(0,1fr)]">
     <div class="max-w-2xl">
       <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-balance">
         {formatWithNonBreakingSpaces("Shaped by your own models")}
@@ -27,6 +28,10 @@ import { cmsDocsRoute } from "@/lib/shared"
       >
         See how a collection's model is defined
       </a>
+    </div>
+    <!-- Only beside the text, as in the heroes, but on its left, so it does not repeat the hero above it. -->
+    <div class="hidden lg:order-first lg:block">
+      <OwnModelsIllustration />
     </div>
   </div>
 </section>
