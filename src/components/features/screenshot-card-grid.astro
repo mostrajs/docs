@@ -20,7 +20,7 @@ interface Props {
   link?: { text: string; url: string }
   /**
    * Sets the section on a background of its own, for a page where the sections around it share the
-   * same one or draw a line of their own. Without it, a line marks where the section starts.
+   * same one.
    */
   surface?: boolean
 }
@@ -35,7 +35,9 @@ const { heading, cards, link, surface = false } = Astro.props
 const wideColumns = cards.length % 3 === 0 ? "lg:grid-cols-3" : ""
 ---
 
-<section class={surface ? "bg-brand-surface" : "border-t border-fd-border"}>
+<section
+  class:list={["border-t border-fd-border", surface && "bg-brand-surface"]}
+>
   <div class="mx-auto w-full max-w-7xl px-6 py-14 md:py-20">
     <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-balance">
       {formatWithNonBreakingSpaces(heading)}

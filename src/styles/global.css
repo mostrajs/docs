@@ -48,7 +48,7 @@
   /* The docs' frame, around the page panel, and the header and the footer of every page. */
   --color-brand-frame: hsl(232, 20%, 95.5%);
   /*
-   * The light blues of the illustrations, which tint a section or a box of the marketing pages: the
+   * The light blues of the illustrations, which tint a box of the marketing pages: the
    * tint as a background, the strong tint as its border or a bar.
    */
   --color-brand-tint: #eef3ff;

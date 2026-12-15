@@ -26,6 +26,11 @@ type Props = (
    * section then needs the white surface, which the screenshot stands on.
    */
   headerImage?: { src: ImageMetadata; alt: string }
+  /**
+   * Whether the page's last section of its own has the white surface. The sections this component adds
+   * after it, the area's features and the next step, then alternate with it.
+   */
+  endsOnSurface?: boolean
   /** What the reader does after this page, which closes it. Left out, the page ends on its content. */
   nextStep?: Omit<
     ComponentProps<typeof NextStep>,
@@ -41,7 +46,14 @@ const page =
       }
     : Astro.props
 const area = "area" in Astro.props ? Astro.props.area : undefined
-const { lead = page.summary, headerImage, nextStep } = Astro.props
+const {
+  lead = page.summary,
+  headerImage,
+  endsOnSurface = false,
+  nextStep,
+} = Astro.props
+const isAreaOnSurface = !endsOnSurface
+const isNextStepOnSurface = area ? !isAreaOnSurface : !endsOnSurface
 const hasIllustration = Astro.slots.has("illustration")
 const hasNextStepIllustration = Astro.slots.has("next-step-illustration")
 ---
@@ -88,7 +100,12 @@ const hasNextStepIllustration = Astro.slots.has("next-step-illustration")
   {
     // An area's page ends on every feature of the area, today's and the coming ones.
     area && (
-      <section class="border-t border-fd-border">
+      <section
+        class:list={[
+          "border-t border-fd-border",
+          isAreaOnSurface && "bg-brand-surface",
+        ]}
+      >
         <div class="mx-auto w-full max-w-7xl px-6 py-14 md:py-20">
           <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <h2 class="text-2xl font-semibold tracking-tight md:text-3xl">
@@ -110,7 +127,11 @@ const hasNextStepIllustration = Astro.slots.has("next-step-illustration")
   }
 
   {nextStep && (
-    <NextStep {...nextStep} surface hasIllustration={hasNextStepIllustration}>
+    <NextStep
+      {...nextStep}
+      surface={isNextStepOnSurface}
+      hasIllustration={hasNextStepIllustration}
+    >
       {hasNextStepIllustration && (
         <Fragment slot="illustration">
           <slot name="next-step-illustration" />
