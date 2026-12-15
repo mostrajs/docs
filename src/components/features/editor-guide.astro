@@ -1,36 +1,47 @@
 ---
+import Icon from "@/components/icon.astro"
 import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
+import type { IconName } from "@/lib/icons/constants/icons"
 import { cmsDocsRoute } from "@/lib/shared"
 
 const guideRoute = `${cmsDocsRoute}/user-guide`
 
 /** The pages of the user guide, each named by what an editor does with its help. */
-const chapters = [
+const chapters: {
+  title: string
+  text: string
+  url: string
+  icon: IconName
+}[] = [
   {
     title: "Edit and publish a document",
     text: "Save a draft, publish it, and restore an earlier version",
     url: `${guideRoute}/documents`,
+    icon: "publishing",
   },
   {
     title: "Build a page from blocks",
     text: "Add blocks, put them in order, and remove them",
     url: `${guideRoute}/blocks`,
+    icon: "editing",
   },
   {
     title: "Write rich text",
     text: "Format text, add links, and use Markdown shortcuts",
     url: `${guideRoute}/rich-text-editor`,
+    icon: "richtext",
   },
   {
     title: "Add images and files",
     text: "Upload a file, or choose one from the library",
     url: `${guideRoute}/media`,
+    icon: "media",
   },
 ]
 ---
 
-<!-- The reader is the developer, who hands the guide over to the people who write the content. The list has
-     no icons, as the grid of features on the same page has them for the same subjects. -->
+<!-- The reader is the developer, who hands the guide over to the people who write the content. The icons are
+     smaller than those of the page's grid of features, so the list does not read as a second grid. -->
 <section class="border-t border-fd-border">
   <div class="mx-auto grid w-full max-w-7xl items-center gap-x-14 gap-y-10 px-6 py-14 md:py-20 lg:grid-cols-2">
     <div class="max-w-2xl">
@@ -52,13 +63,16 @@ const chapters = [
     <ul class="divide-y divide-fd-border border-y border-fd-border">
       {chapters.map((chapter) => (
         <li>
-          <a href={chapter.url} class="group block py-4">
-            <h3 class="font-semibold transition-colors group-hover:text-fd-primary">
-              {formatWithNonBreakingSpaces(chapter.title)}
-            </h3>
-            <p class="mt-1 text-sm text-pretty text-fd-muted-foreground">
-              {formatWithNonBreakingSpaces(chapter.text)}
-            </p>
+          <a href={chapter.url} class="group flex items-center gap-4 py-4">
+            <Icon name={chapter.icon} class="size-10" />
+            <div>
+              <h3 class="font-semibold transition-colors group-hover:text-fd-primary">
+                {formatWithNonBreakingSpaces(chapter.title)}
+              </h3>
+              <p class="mt-1 text-sm text-pretty text-fd-muted-foreground">
+                {formatWithNonBreakingSpaces(chapter.text)}
+              </p>
+            </div>
           </a>
         </li>
       ))}
