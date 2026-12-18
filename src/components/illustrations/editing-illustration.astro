@@ -127,7 +127,7 @@ const tip = {
     </g>
   </IllustrationWindow>
 
-  <!-- The card that moves, the size of its free place. -->
+  {/* The card that moves, the size of its free place. */}
   <g transform={`translate(${movingCard.x} ${movingCard.y})`}>
     <path d={formatHardSide(card.width, BLOCK_HEIGHT, 10)} class="side"></path>
     <rect width={card.width} height={BLOCK_HEIGHT} class="box moving"></rect>

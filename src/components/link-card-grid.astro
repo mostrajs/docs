@@ -52,7 +52,7 @@ const hasIllustration = Astro.slots.has("illustration")
           </p>
         )}
       </div>
-      <!-- Only beside the text, as in the heroes. -->
+      {/* Only beside the text, as in the heroes. */}
       {hasIllustration && (
         <div class="hidden lg:block">
           <slot name="illustration" />
@@ -60,7 +60,7 @@ const hasIllustration = Astro.slots.has("illustration")
       )}
     </div>
 
-    <!-- Four cards sit in one row, so none is left alone on a second row. -->
+    {/* Four cards sit in one row, so none is left alone on a second row. */}
     <ul
       class:list={[
         "mt-10 grid gap-4 sm:grid-cols-2",

@@ -42,7 +42,7 @@ const hasIllustration = Astro.slots.has("illustration")
         {formatWithNonBreakingSpaces(text)}
       </p>
     </div>
-    <!-- Only beside the text, as in the heroes. -->
+    {/* Only beside the text, as in the heroes. */}
     {hasIllustration && (
       <div class="hidden lg:block">
         <slot name="illustration" />

@@ -15,6 +15,7 @@ durable rule.
 
 ## site
 
+- [Astro drops the space between a link and the next line](lessons/astro-drops-the-space-between-a-link-and-the-next-line.md) - area:site; topic:astro,ui
 - [A Fumadocs root folder takes no index page by itself](lessons/a-fumadocs-root-folder-takes-no-index-page-by-itself.md) - area:site; topic:fumadocs
 - [Fumadocs menus open under the whole navigation](lessons/fumadocs-menus-open-under-the-whole-navigation.md) - area:site; module:site; topic:fumadocs,ui
 

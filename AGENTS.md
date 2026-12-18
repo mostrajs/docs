@@ -45,6 +45,8 @@ explicit approval, `Never` has no exception. How a change lands and is deployed 
   - Every other page: https://fumadocs.dev/llms.txt
 - **MUST keep the landing page Astro.** A section is an `.astro` component that ships no JavaScript; a
   React island (`client:*`) is added only for what needs interaction in the browser.
+- **MUST write a comment in an `.astro` template as `{/* */}`, never `<!-- -->`.** Astro keeps an HTML
+  comment in the built page, where every visitor can read it, and drops an expression comment.
 - **Every spec has a `**Task:**` line.** The agent keeps the task in step with taskforce.
 - **MUST record non-obvious findings** as one kebab-case record in `.ai/lessons/` plus one row in the
   [.ai/lessons.md](.ai/lessons.md) catalog, per `codee-lessons`.

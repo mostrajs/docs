@@ -94,7 +94,7 @@ function buildCells(names: string[], widths: number[], row: number) {
 ---
 
 <Illustration viewBox="0 0 520 479" label={label}>
-  <!-- The page, with the blocks already on it and a free place for the next. -->
+  {/* The page, with the blocks already on it and a free place for the next. */}
   <g transform={`translate(${page.x} ${page.y})`}>
     <path d={formatHardSide(page.width, page.height, 14)} class="side" />
     <rect width={page.width} height={page.height} class="box" />
@@ -141,7 +141,7 @@ function buildCells(names: string[], widths: number[], row: number) {
     </g>
   ))}
 
-  <!-- The Hero block, above its free place. The field and both arrows move with it, so they stay joined. -->
+  {/* The Hero block, above its free place. The field and both arrows move with it, so they stay joined. */}
   <g class="drop">
     <g transform={`translate(${hero.x} ${hero.y})`}>
       <text
@@ -202,7 +202,7 @@ function buildCells(names: string[], widths: number[], row: number) {
     />
     <path d={`M${heroTip.x} ${heroTip.y}l-6 -9h12z`} class="arrowhead" />
 
-    <!-- The field, beside its free place in the block. -->
+    {/* The field, beside its free place in the block. */}
     <text x={field.x} y={field.y - 12} class="name" font-size="14">
       Field
     </text>
