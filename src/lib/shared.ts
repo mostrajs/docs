@@ -76,6 +76,16 @@ export const medusaUrl = "https://medusajs.com"
 /** Codee's site in English, which "Built by Codee" in the footer opens. */
 export const codeeUrl = "https://codee.dev/en/"
 
+/**
+ * The demo store's Admin. The query shows a button that signs the visitor in with the demo's account, which
+ * may edit only content and products and is reset every day.
+ */
+export const demoAdminUrl =
+  "https://demo-api.mostrajs.com/app/login?demo-user=true"
+
+/** The demo store's storefront, which shows what a visitor publishes in the demo's Admin. */
+export const demoStoreUrl = "https://demo.mostrajs.com"
+
 /** The CMS's license file, on the branch the docs are edited on. */
 export const cmsLicenseUrl = `${cmsRepository.url}/blob/${cmsRepository.editBranch}/LICENSE`
 

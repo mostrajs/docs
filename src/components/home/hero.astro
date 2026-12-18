@@ -4,7 +4,7 @@ import heroVideoPoster from "@/assets/home/hero-video-poster.png"
 import BlocksIllustration from "@/components/home/blocks-illustration.astro"
 import TrustStrip from "@/components/home/trust-strip.astro"
 import { formatWithNonBreakingSpaces } from "@/lib/format-with-non-breaking-spaces"
-import { cmsRepository, cmsSetupRoute } from "@/lib/shared"
+import { cmsSetupRoute, demoAdminUrl, demoStoreUrl } from "@/lib/shared"
 
 /** What the hero's video shows, for screen readers. */
 const heroVideoLabel =
@@ -41,14 +41,25 @@ const poster = await getImage({
             Get started
           </a>
           <a
-            href={cmsRepository.url}
+            href={demoAdminUrl}
             target="_blank"
             rel="noopener noreferrer"
             class="rounded-full border border-fd-border px-5 py-2.5 text-sm font-medium"
           >
-            View on GitHub
+            Try the Admin demo
           </a>
         </div>
+        <p class="mt-3 text-sm text-fd-muted-foreground">
+          <a
+            href={demoStoreUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-fd-foreground underline underline-offset-4 transition-colors hover:text-fd-primary"
+          >
+            The demo store
+          </a>{" "}
+          shows what you publish.
+        </p>
 
         <TrustStrip />
       </div>
