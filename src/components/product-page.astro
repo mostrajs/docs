@@ -63,7 +63,7 @@ const hasNextStepIllustration = Astro.slots.has("next-step-illustration")
   description={page.summary}
   image={page.image}
 >
-  <!-- A page with a hero of its own, such as a use case, passes it as the header. -->
+  {/* A page with a hero of its own, such as a use case, passes it as the header. */}
   <slot name="header">
     <ProductHero
       hasIllustration={hasIllustration}

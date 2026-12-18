@@ -64,27 +64,27 @@ const poster = await getImage({
         <TrustStrip />
       </div>
 
-      <!-- Only beside the text: in one column the video follows the text, as it shows the product itself. -->
+      {/* Only beside the text: in one column the video follows the text, as it shows the product itself. */}
       <div class="hidden lg:block">
         <BlocksIllustration />
       </div>
     </div>
-    <!-- Room for the part of the video that overlaps the hero. -->
+    {/* Room for the part of the video that overlaps the hero. */}
     <div class="pb-[11.25%]" />
   </div>
 </section>
 
-<!--
+{/*
   As in product-hero.astro, 20% of the video's height is over the hero and the rest is on a gray section of
   its own.
--->
+*/}
 <section class="flow-root border-b border-fd-border bg-brand-section pb-14 md:pb-20">
   <div class="mx-auto w-full max-w-7xl px-6">
-    <!--
+    {/*
     The demo store's recording, from the marketing tools of medusa-backend-demo (the montage
     create-and-publish-page-site). It plays muted in a loop. When it has not started after a moment,
     as when a browser saves power or the visitor asks for less motion, a play button shows over it.
-  -->
+  */}
     <div class="relative mt-[-11.25%] w-full" data-hero-video>
       <video
         autoplay
@@ -98,7 +98,7 @@ const poster = await getImage({
         aria-label={heroVideoLabel}
         class="h-auto w-full rounded-xl shadow-2xl"
       >
-        <!-- MP4 first: every common browser plays H.264, and a browser keeps the first source it takes. -->
+        {/* MP4 first: every common browser plays H.264, and a browser keeps the first source it takes. */}
         <source src="/videos/hero-create-and-publish.mp4" type="video/mp4" />
         <source src="/videos/hero-create-and-publish.webm" type="video/webm" />
       </video>

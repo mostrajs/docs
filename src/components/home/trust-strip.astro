@@ -3,16 +3,16 @@ import MedusaWordmark from "@/assets/medusa/wordmark.svg"
 import { medusaUrl } from "@/lib/shared"
 ---
 
-<!--
+{/*
   Under the hero's buttons, as wide as the hero's text: the compatibility on the left, the rest on the right.
   The line keeps it apart from the text. Where the column is narrow, on a phone and beside the graphic at
   1024 px, it leaves out where Mostra runs, which the hero's text says too, so the strip stays one line.
--->
+*/}
 <ul class="mt-6 flex max-w-2xl items-center gap-x-3 border-t border-fd-border pt-3 text-xs text-fd-muted-foreground sm:mt-8 sm:pt-5 sm:text-sm">
-  <!--
+  {/*
       The compatibility carries Medusa's wordmark, in the text color as Medusa draws it. It sits here,
       beside the version, so it reads as "works with" rather than as Medusa's own page.
-    -->
+    */}
   <li class="me-auto inline-flex items-center gap-1.5">
     For
     <a
@@ -26,7 +26,7 @@ import { medusaUrl } from "@/lib/shared"
     </a>
     from 2.22.7
   </li>
-  <!-- The line between the two facts is on this one, so it goes away together with it. -->
+  {/* The line between the two facts is on this one, so it goes away together with it. */}
   <li class="hidden border-e border-fd-border pe-3 leading-4 sm:block lg:hidden xl:block">
     Right in your Medusa Admin
   </li>

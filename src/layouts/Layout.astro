@@ -76,9 +76,9 @@ const analyticsBeacon = JSON.stringify({ token: cloudflareAnalyticsToken })
       )
     }
     <ClientRouter />
-    <!-- The docs and the tutorials keep the theme with next-themes, under the same `theme` key and the same
+    {/* The docs and the tutorials keep the theme with next-themes, under the same `theme` key and the same
          `dark` class. The other pages are light, whatever the visitor picked there. This runs before the page
-         draws, and again after each page change of ClientRouter, which swaps the attributes of <html>. -->
+         draws, and again after each page change of ClientRouter, which swaps the attributes of <html>. */}
     <script is:inline>
       ;(() => {
         const applyTheme = () => {
