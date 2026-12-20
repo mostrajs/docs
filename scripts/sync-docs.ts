@@ -7,6 +7,9 @@
  * - relative links become site routes, or GitHub pages for files that are not docs pages;
  * - the images and videos they point at are copied to public/docs-assets/cms;
  * - GitHub alerts (`> [!NOTE]`) become callouts, and HTML comments are dropped;
+ * - a list of properties, each item `- **`name`** (type, optional) - description`, becomes rows of
+ *   properties, and each status of a route's **Responses** a row that opens;
+ * - on a page of routes, each section puts its examples in code tabs beside its text;
  * - the HTML elements both render the same way are kept, and what MDX would read as syntax is escaped.
  *
  * It fails, writing nothing, when a link points at a missing file or heading, when a page holds HTML
@@ -126,6 +129,19 @@ const HTML_ATTRIBUTE_PATTERN =
 // What is left of a tag once every readable tag is taken out, such as one with an unquoted value.
 const UNREADABLE_HTML_PATTERN = /<\/?[a-zA-Z][a-zA-Z0-9-]*(?=[\s/>])/
 const ALERT_PATTERN = /^>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*$/
+// `- **`limit`** (number, optional) - Documents per page.`: the names in bold, the type, the description.
+const PROPERTY_ITEM_PATTERN =
+  /^(\s*)- (\*\*[^*]+\*\*(?:, \*\*[^*]+\*\*)*)(?: \(([^()]*)\))?(?: - (.*))?$/
+const BOLD_PATTERN = /\*\*([^*]+)\*\*/g
+const LIST_ITEM_PATTERN = /^\s*- /
+const RESPONSES_LABEL = "**Responses**"
+const STATUS_LINE_PATTERN = /^`(\d{3})`$/
+// A line that ends a route's part: another bold label, such as **Example**, or a heading.
+const PART_END_PATTERN = /^(\*\*[^*]+\*\*|#{1,6}\s.*)$/
+const HEADING_PATTERN = /^#{1,6}\s/
+const ROUTE_LINE_PATTERN = /^`(GET|POST|DELETE) \/[^`]*`$/
+const EXAMPLE_LABEL = "**Example**"
+const TAB_FENCE_PATTERN = /^\s*```\S*.*\btab="[^"]*"/
 
 const ROOT_DIR = path.resolve(import.meta.dirname, "..")
 const OUTPUT_DIR = path.join(ROOT_DIR, "content/docs/cms")
@@ -161,6 +177,19 @@ type MarkdownLine = {
   text: string
   /** True for a line of a fenced code block, its fences included. */
   inFence: boolean
+}
+
+/** An item of a list of properties, with the items nested under it. */
+type PropertyItem = {
+  /** The names in code, such as `limit`, or none for a name in words. */
+  names: string[]
+  /** A name in words, such as "a filterable field". */
+  label?: string
+  type?: string
+  optional: boolean
+  required: boolean
+  description: string
+  children: PropertyItem[]
 }
 
 /** An HTML tag of a page's prose. */
@@ -961,6 +990,183 @@ function prepareLine(line: string, mapHref: (href: string) => string): string {
 }
 
 /**
+ * Formats a value as a JSX attribute expression, which carries any character a string literal could not.
+ *
+ * @param value - The value.
+ * @returns The expression, such as `{"number"}`.
+ */
+function formatJsxValue(value: unknown): string {
+  return `{${JSON.stringify(value)}}`
+}
+
+/**
+ * Finds the end of the list that starts at a line: the first line after it that is not an item.
+ *
+ * @param lines - The page's lines.
+ * @param start - The index of the list's first item.
+ * @returns The index after the list's last item.
+ */
+function findListEnd(lines: MarkdownLine[], start: number): number {
+  let end = start
+
+  while (
+    end < lines.length &&
+    !lines[end].inFence &&
+    LIST_ITEM_PATTERN.test(lines[end].text)
+  ) {
+    end++
+  }
+
+  return end
+}
+
+/**
+ * Splits the type of a property from its flags: `string, optional` gives the type `string`.
+ *
+ * @param typeText - The text in the item's parentheses.
+ * @returns The type, without code marks, and whether the property is optional or required.
+ */
+function splitPropertyType(typeText: string): {
+  type?: string
+  optional: boolean
+  required: boolean
+} {
+  const parts = typeText.replaceAll("`", "").split(", ")
+  const flag = parts.at(-1)
+  const optional = flag === "optional"
+  const required = flag === "required"
+  const typeParts = optional || required ? parts.slice(0, -1) : parts
+  const type = typeParts.join(", ")
+
+  return { type: type || undefined, optional, required }
+}
+
+/**
+ * Reads one item of a list of properties.
+ *
+ * @param match - The item's match of `PROPERTY_ITEM_PATTERN`.
+ * @returns The item, with no children yet.
+ */
+function parsePropertyItem(match: RegExpMatchArray): PropertyItem {
+  const [, , namesText, typeText, description = ""] = match
+  const bolds = [...namesText.matchAll(BOLD_PATTERN)].map((bold) => bold[1])
+  const names = bolds
+    .filter((bold) => /^`[^`]+`$/.test(bold))
+    .map((bold) => bold.slice(1, -1))
+  const label = bolds.find((bold) => !/^`[^`]+`$/.test(bold))
+
+  return {
+    names,
+    label,
+    ...splitPropertyType(typeText ?? ""),
+    description,
+    children: [],
+  }
+}
+
+/**
+ * Reads a list as a list of properties: every item names a property in bold, and every item of the
+ * first level gives its type in parentheses. Two spaces of indent nest an item.
+ *
+ * @param lines - The list's lines.
+ * @returns The items of the first level, or undefined when the list is not a list of properties.
+ */
+function parsePropertyList(lines: MarkdownLine[]): PropertyItem[] | undefined {
+  const items: PropertyItem[] = []
+  const parents: PropertyItem[] = []
+
+  for (const line of lines) {
+    const match = line.text.match(PROPERTY_ITEM_PATTERN)
+    if (!match) return undefined
+
+    const depth = Math.floor(match[1].length / 2)
+    if (depth === 0 && match[3] === undefined) return undefined
+    if (depth > parents.length) return undefined
+
+    const item = parsePropertyItem(match)
+    parents.length = depth
+    if (depth === 0) items.push(item)
+    else parents[depth - 1].children.push(item)
+    parents.push(item)
+  }
+
+  return items
+}
+
+/**
+ * Formats a list of properties as the site's rows of properties.
+ *
+ * @param items - The items.
+ * @param mapHref - Turns a link target into the site's.
+ * @returns The lines of the MDX.
+ */
+function formatPropertyList(
+  items: PropertyItem[],
+  mapHref: (href: string) => string
+): string[] {
+  return [
+    "<PropertyList>",
+    ...items.flatMap((item) => formatProperty(item, mapHref)),
+    "</PropertyList>",
+  ]
+}
+
+/**
+ * Formats one property as a row, with its description and the properties nested under it.
+ *
+ * @param item - The property.
+ * @param mapHref - Turns a link target into the site's.
+ * @returns The lines of the MDX.
+ */
+function formatProperty(
+  item: PropertyItem,
+  mapHref: (href: string) => string
+): string[] {
+  const attributes = [`names=${formatJsxValue(item.names)}`]
+  if (item.label) attributes.push(`label=${formatJsxValue(item.label)}`)
+  if (item.type) attributes.push(`type=${formatJsxValue(item.type)}`)
+  if (item.optional) attributes.push("optional")
+  if (item.required) attributes.push("required")
+
+  const description = item.description
+    ? ["", prepareLine(item.description, mapHref), ""]
+    : []
+  const children = item.children.length
+    ? ["", ...formatPropertyList(item.children, mapHref), ""]
+    : []
+
+  return [
+    `<Property ${attributes.join(" ")}>`,
+    ...description,
+    ...children,
+    "</Property>",
+  ]
+}
+
+/**
+ * Finds the end of a status of a route's responses: the next status, the next part of the route, or
+ * the end of the page.
+ *
+ * @param lines - The page's lines.
+ * @param start - The index of the line after the status.
+ * @returns The index after the status's last line.
+ */
+function findStatusEnd(lines: MarkdownLine[], start: number): number {
+  let end = start
+
+  while (end < lines.length) {
+    const line = lines[end]
+    const endsStatus =
+      !line.inFence &&
+      (STATUS_LINE_PATTERN.test(line.text) || PART_END_PATTERN.test(line.text))
+    if (endsStatus) break
+    end++
+  }
+
+  return end
+}
+
+/**
  * Prepares the body of a page for MDX, line by line, turning each GitHub alert into a callout.
  *
  * @param lines - The page's lines.
@@ -972,9 +1178,41 @@ function prepareBody(
   mapHref: (href: string) => string
 ): string[] {
   const body: string[] = []
+  let inResponses = false
 
   for (let index = 0; index < lines.length; index++) {
     const line = lines[index]
+
+    if (!line.inFence && PART_END_PATTERN.test(line.text)) {
+      inResponses = line.text === RESPONSES_LABEL
+    }
+
+    const status =
+      inResponses && !line.inFence && line.text.match(STATUS_LINE_PATTERN)
+    if (status) {
+      const end = findStatusEnd(lines, index + 1)
+      body.push(
+        `<ApiResponse status=${formatJsxValue(status[1])}>`,
+        "",
+        ...prepareBody(lines.slice(index + 1, end), mapHref),
+        "",
+        "</ApiResponse>"
+      )
+      index = end - 1
+      continue
+    }
+
+    // A list starts at an item of the first level.
+    if (!line.inFence && line.text.startsWith("- ")) {
+      const end = findListEnd(lines, index)
+      const properties = parsePropertyList(lines.slice(index, end))
+      if (properties) {
+        body.push(...formatPropertyList(properties, mapHref))
+        index = end - 1
+        continue
+      }
+    }
+
     const alert = !line.inFence && line.text.match(ALERT_PATTERN)
     if (!alert) {
       body.push(line.inFence ? line.text : prepareLine(line.text, mapHref))
@@ -1001,6 +1239,121 @@ function prepareBody(
   }
 
   return body
+}
+
+/**
+ * Tells whether a page documents routes: a line of it holds a method and a path alone, such as
+ * `GET /store/cms/:collection`.
+ *
+ * @param lines - The page's lines.
+ * @returns True for a page of routes.
+ */
+function isRoutesPage(lines: MarkdownLine[]): boolean {
+  return lines.some(
+    (line) => !line.inFence && ROUTE_LINE_PATTERN.test(line.text)
+  )
+}
+
+/**
+ * Splits a page's lines into sections, each from a heading to the next one. The lines before the
+ * first heading are a section too.
+ *
+ * @param lines - The page's lines.
+ * @returns The sections, in order.
+ */
+function splitSections(lines: MarkdownLine[]): MarkdownLine[][] {
+  const sections: MarkdownLine[][] = [[]]
+
+  for (const line of lines) {
+    if (!line.inFence && HEADING_PATTERN.test(line.text)) sections.push([])
+    sections[sections.length - 1].push(line)
+  }
+
+  return sections.filter((section) => section.length > 0)
+}
+
+/**
+ * Splits a section into its text and its examples. An example is a run of code blocks with a tab,
+ * such as `tab="JS SDK"`. The **Example** label is left out, as the column of examples names them.
+ *
+ * @param section - The section's lines.
+ * @returns The text's lines, and each example's lines.
+ */
+function splitExamples(section: MarkdownLine[]): {
+  text: MarkdownLine[]
+  examples: MarkdownLine[][]
+} {
+  const text: MarkdownLine[] = []
+  const examples: MarkdownLine[][] = []
+  let lastBlockEnd = -1
+
+  for (let index = 0; index < section.length; index++) {
+    const line = section[index]
+    if (!line.inFence && line.text === EXAMPLE_LABEL) continue
+    if (!line.inFence || !TAB_FENCE_PATTERN.test(line.text)) {
+      text.push(line)
+      continue
+    }
+
+    let end = index + 1
+    while (end < section.length && !isFenceLine(section[end].text)) end++
+    const block = section.slice(index, end + 1)
+    const followsBlock = section
+      .slice(lastBlockEnd + 1, index)
+      .every((between) => between.text.trim() === "")
+    if (lastBlockEnd >= 0 && followsBlock)
+      examples[examples.length - 1].push(...block)
+    else examples.push(block)
+    lastBlockEnd = end
+    index = end
+  }
+
+  return { text, examples }
+}
+
+/**
+ * Prepares the body of a page of routes: each section with examples puts its text in one column and
+ * its examples in another, as an API reference does.
+ *
+ * @param lines - The page's lines.
+ * @param mapHref - Turns a link target into the site's.
+ * @returns The lines of the MDX body.
+ */
+function prepareRoutesBody(
+  lines: MarkdownLine[],
+  mapHref: (href: string) => string
+): string[] {
+  return splitSections(lines).flatMap((section) => {
+    const [first, ...rest] = section
+    const hasHeading = !first.inFence && HEADING_PATTERN.test(first.text)
+    const heading = hasHeading ? [prepareLine(first.text, mapHref), ""] : []
+    const { text, examples } = splitExamples(hasHeading ? rest : section)
+    if (examples.length === 0)
+      return [...heading, ...prepareBody(text, mapHref), ""]
+
+    const exampleLines = examples.flatMap((example) => [
+      "<div>",
+      "",
+      ...example.map((line) => line.text),
+      "",
+      "</div>",
+    ])
+
+    return [
+      ...heading,
+      "<ApiSection>",
+      "<ApiSectionText>",
+      "",
+      ...prepareBody(text, mapHref),
+      "",
+      "</ApiSectionText>",
+      "<ApiSectionExample>",
+      ...exampleLines,
+      "</ApiSectionExample>",
+      "</ApiSection>",
+      "",
+    ]
+  })
 }
 
 /**
@@ -1066,9 +1419,11 @@ function preparePageFile(
 ): string {
   const { heading, lines } = splitTitle(page)
   const description = findDescription(lines)
-  const body = prepareBody(lines, (href) =>
-    prepareHref(href, page, pageIndex, source)
-  )
+  const mapHref = (href: string) => prepareHref(href, page, pageIndex, source)
+  const routesPage = isRoutesPage(lines)
+  const body = routesPage
+    ? prepareRoutesBody(lines, mapHref)
+    : prepareBody(lines, mapHref)
 
   const frontMatter = [
     "---",

@@ -142,6 +142,59 @@ html:not(.dark) #nd-sidebar {
 }
 
 /*
+ * A link in the docs text keeps the text's color, with a thin gray line under it, and turns to the
+ * primary color on hover. Fumadocs' heavier text and 1.5px line in full color pulled the eye off the
+ * sentence.
+ */
+.prose a:not([data-card]):not(:where(.not-prose, .not-prose *)) {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(
+    in oklab,
+    var(--color-fd-muted-foreground) 45%,
+    transparent
+  );
+  transition:
+    color 0.2s,
+    text-decoration-color 0.2s;
+}
+
+.prose a:not([data-card]):not(:where(.not-prose, .not-prose *)):hover {
+  opacity: 1;
+  color: var(--color-fd-primary);
+  text-decoration-color: var(--color-fd-primary);
+}
+
+/*
+ * Code in a link is a badge like any other code, with a line of its own under its text in the link's
+ * style. It is an inline-block, which the link's line skips, so the line never runs under the space
+ * beside the badge. Its line height keeps the badge within the text's line.
+ */
+.prose a:not([data-card]):not(:where(.not-prose, .not-prose *)) code {
+  display: inline-block;
+  line-height: 1.4;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  text-decoration-color: color-mix(
+    in oklab,
+    var(--color-fd-muted-foreground) 45%,
+    transparent
+  );
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    text-decoration-color 0.2s;
+}
+
+.prose a:not([data-card]):not(:where(.not-prose, .not-prose *)):hover code {
+  border-color: color-mix(in oklab, var(--color-fd-primary) 40%, transparent);
+  text-decoration-color: var(--color-fd-primary);
+}
+
+/*
  * The docs and the tutorials sit between the site's header and footer. Spacious scrolls the page panel on
  * its own, which would leave the footer behind a second scroll. Here the whole page scrolls, and the
  * sidebar, the panel's bar and the table of contents stay in view under the header.
@@ -170,14 +223,53 @@ html:not(.dark) #nd-sidebar {
     border-radius: 1rem 1rem 0 0;
   }
 
+  /*
+   * The panel's bar is 40px instead of Fumadocs' 56px, and the text starts right under it, so the white
+   * above the title is half of Fumadocs'.
+   */
+  #fd-spacious-layout {
+    --fd-header-height: 2.5rem;
+  }
+
+  /*
+   * Fumadocs centres a 760px column, with the rest of the width as white on both sides. Here the white
+   * by the sidebar is a third of Fumadocs', the white on the right a quarter, and the column takes the
+   * rest.
+   */
   #nd-page-panel > header + div {
     overflow: visible;
+    padding-top: 0;
+    padding-left: max(
+      1rem,
+      calc((100% - var(--fd-page-width) - var(--fd-toc-width)) / 6)
+    );
+    padding-right: max(
+      1rem,
+      calc((100% - var(--fd-page-width) - var(--fd-toc-width)) / 8)
+    );
+  }
+
+  #nd-page {
+    max-width: none;
     padding-top: 0;
   }
 
   #nd-toc {
     top: calc(var(--fd-banner-height) + var(--fd-header-height));
     height: calc(var(--fd-layout-height) - var(--fd-header-height));
+  }
+}
+
+/*
+ * While the table of contents shows, it starts level with the title, 32px from the text instead of
+ * Fumadocs' 64px, and is 32px narrower. Under 64rem Fumadocs folds it to no width, which these rules
+ * would undo.
+ */
+@container (width >= 64rem) {
+  #nd-toc {
+    width: 17rem;
+    padding-top: 0.5rem;
+    padding-inline-start: 2rem;
   }
 }
 

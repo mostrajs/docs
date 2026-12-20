@@ -53,14 +53,21 @@ export function Docs({
     <Provider {...props}>
       <DocsLayout {...baseOptions(section)} tree={data.tree} tabs={layoutTabs}>
         <DocsPage toc={toc}>
-          {/* 26px instead of Fumadocs' 28px, in step with the 15px docs text. */}
-          <DocsTitle className="text-[1.625em]">{title}</DocsTitle>
-          <div className="flex flex-row gap-2 items-center border-b pb-6">
-            <MarkdownCopyButton markdownUrl={markdownUrl} />
-            <ViewOptionsPopover
-              markdownUrl={markdownUrl}
-              githubUrl={githubUrl}
-            />
+          {/* The title and the page's actions share a row, the actions on the right. */}
+          <div className="flex flex-row flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b pb-6">
+            {/* 26px instead of Fumadocs' 28px, in step with the 15px docs text. */}
+            <DocsTitle className="text-[1.625em]">{title}</DocsTitle>
+            <div className="flex flex-row gap-1.5 items-center">
+              <MarkdownCopyButton
+                markdownUrl={markdownUrl}
+                className="h-7 gap-1.5 px-2 py-0"
+              />
+              <ViewOptionsPopover
+                markdownUrl={markdownUrl}
+                githubUrl={githubUrl}
+                className="h-7 gap-1.5 px-2 py-0"
+              />
+            </div>
           </div>
           {children}
         </DocsPage>
