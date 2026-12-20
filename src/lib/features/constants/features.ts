@@ -177,6 +177,11 @@ export const features: Feature[] = [
         status: "available",
       },
       {
+        slug: "many-relationships",
+        title: "Link to several documents, such as a post's tags",
+        status: "available",
+      },
+      {
         slug: "relationship-titles",
         title: "See linked documents by their title in lists",
         status: "available",
@@ -267,7 +272,7 @@ export const features: Feature[] = [
       },
       {
         slug: "relationship-filter",
-        title: "Filter a list by a linked document",
+        title: "Filter a list in the Admin by a linked document",
         status: "coming-soon",
       },
     ],
@@ -364,6 +369,28 @@ export const features: Feature[] = [
       {
         slug: "blocks-in-order",
         title: "Blocks in the order editors set",
+        status: "available",
+      },
+      {
+        slug: "filter-by-relation",
+        title:
+          "Filter a list by a linked document, such as posts with a given tag",
+        status: "available",
+      },
+      {
+        slug: "filter-by-date",
+        title: "Filter by date, such as posts published this month",
+        status: "available",
+      },
+      {
+        slug: "combine-filters",
+        title: "Combine filters with `$and` and `$or`",
+        status: "available",
+      },
+      {
+        slug: "related-documents",
+        title:
+          "Get linked documents in the same request, such as a post with its tags",
         status: "available",
       },
       {
