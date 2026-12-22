@@ -307,9 +307,8 @@ export const features: Feature[] = [
   {
     slug: "routes-and-singletons",
     icon: "menu",
-    title: "Your Content section",
-    summary:
-      "Arrange the Content section and its forms the way your team works",
+    title: "Your Mostra section",
+    summary: "Arrange the Mostra section and its forms the way your team works",
     area: "editing",
     status: "available",
     docsUrl: `${cmsDocsRoute}/admin#routes`,
