@@ -193,6 +193,13 @@ export const icons = {
     { x: 13, y: 3, width: 10, height: 13, fill: "blue" },
     { path: "M8 27.5h9", style: "ink-line" },
   ],
+  /** A terminal where a coding agent works: a prompt and its cursor. */
+  agent: [
+    { x: 3, y: 3, width: 30, height: 30, depth: 4 },
+    { x: 3, y: 3, width: 30, height: 7, fill: "tint" },
+    { path: "M9 16l5 4.5-5 4.5", style: "ink-line" },
+    { path: "M17 25.5h10", style: "blue-line" },
+  ],
 } satisfies Record<string, IconShape[]>
 
 /** The name of an icon. */
