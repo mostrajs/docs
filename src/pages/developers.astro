@@ -12,8 +12,8 @@ import { firstCollectionStep } from "@/lib/developers/constants/first-collection
 import { cmsDocsRoute } from "@/lib/shared"
 
 /**
- * What a developer's own code can do with the CMS, restated from the docs' "Features" and linked to
- * the page that explains each.
+ * What a developer's own code can do with the CMS, restated from the docs' "Features", and the skills
+ * of a coding agent, each linked to the page that explains it.
  */
 const capabilities: ComponentProps<typeof LinkCardGrid>["cards"] = [
   {
@@ -45,6 +45,12 @@ const capabilities: ComponentProps<typeof LinkCardGrid>["cards"] = [
     icon: "storage",
     text: "Files go through Medusa's File Module, or through a media provider of your own",
     url: `${cmsDocsRoute}/media`,
+  },
+  {
+    title: "AI agents",
+    icon: "agent",
+    text: "Mostra's skills teach your coding agent to write the models, the config, and the storefront code",
+    url: `${cmsDocsRoute}/ai-agents`,
   },
 ]
 ---
